@@ -1,0 +1,81 @@
+CROSS-FAMILY PAIRED COMPARISON, KGW (gamma 0.5, delta 2.0)
+A = pod_q7_B  [Qwen/Qwen2.5-7B-Instruct (none)]
+B = pod_mis7_B  [mistralai/Mistral-7B-Instruct-v0.3 (none)]
+1500 pairs (same seed and same source text; different tokenizers); every difference is B minus A.
+H = mean next-token entropy of the unwatermarked branch (nats, each model's own); fert = tokens per word of the language's FLORES prompts under each tokenizer (one value per language and model).
+G = watermarked G/T on the generated ids; G0 = unwatermarked G/T; pu = unbiased P(green) on the watermarked positions; cap = pw - pu.
+
+on-language pairs (both runs, both branches): 1303 of 1500; languages with >= 20: 15
+
+1. per language (on-language pairs; A -> B):
+               n   fert A  fert B    H A    H B     G A    G B    G0 A   G0 B   G-pu A G-pu B  cap A  cap B
+   English      95    1.28    1.40    1.12   0.78   0.691  0.670   0.498  0.519   0.197  0.154   0.198  0.149
+   German       86    1.95    2.14    1.32   1.02   0.702  0.672   0.515  0.508   0.190  0.167   0.185  0.161
+   Romanian     85    2.14    2.26    1.34   1.09   0.685  0.673   0.495  0.506   0.188  0.167   0.182  0.159
+   Hungarian    96    3.03    3.13    1.75   1.03   0.719  0.687   0.490  0.510   0.228  0.175   0.224  0.166
+   Finnish      91    3.35    3.72    1.52   1.83   0.714  0.753   0.496  0.503   0.217  0.248   0.214  0.244
+   Turkish      78    2.53    3.70    1.71   1.18   0.716  0.704   0.505  0.521   0.211  0.183   0.209  0.177
+   Spanish      92    1.62    1.82    1.09   1.00   0.683  0.682   0.511  0.520   0.180  0.157   0.176  0.158
+   French       83    1.71    1.88    1.00   0.89   0.676  0.663   0.510  0.506   0.174  0.153   0.169  0.147
+   Dutch        89    1.87    2.01    1.50   1.19   0.706  0.689   0.506  0.518   0.202  0.181   0.200  0.175
+   Swedish      90    2.08    2.24    1.75   1.22   0.733  0.694   0.496  0.512   0.228  0.188   0.221  0.184
+   Polish       84    2.52    2.87    1.53   1.08   0.699  0.673   0.506  0.506   0.197  0.170   0.194  0.167
+   Czech        96    2.89    2.83    1.30   1.12   0.686  0.677   0.495  0.500   0.188  0.180   0.186  0.174
+   Bulgarian    71    2.88    2.72    1.48   1.15   0.714  0.685   0.507  0.501   0.208  0.184   0.202  0.181
+   Russian      79    2.51    2.84    1.10   1.02   0.663  0.672   0.491  0.507   0.167  0.166   0.165  0.163
+   Ukrainian    88    3.68    3.10    1.28   1.08   0.669  0.678   0.470  0.499   0.193  0.177   0.186  0.171
+
+2. language level (n = 15 languages):
+   dfertility  mean +0.1745 (SE 0.0935, t-test p = 0.083), > 0 in 12/15
+   dentropy H  mean -0.2736 (SE 0.0625, t-test p = 0.00064), > 0 in 1/15
+   dG          mean -0.0122 (SE 0.0052, t-test p = 0.033), > 0 in 3/15
+   dG0         mean +0.0096 (SE 0.0027, t-test p = 0.0034), > 0 in 11/15
+   dG - pu     mean -0.0211 (SE 0.0049, t-test p = 0.00077), > 0 in 1/15
+   dcap        mean -0.0222 (SE 0.0052, t-test p = 0.00071), > 0 in 1/15
+   r(dfert, dH) = -0.13 (p = 0.65)  (collinearity check)
+   dG      : r(dH) +0.85 (p = 6.1e-05), r(dfert) +0.02 (p = 0.95);  joint OLS per SD: dH +0.0167 (p = 8.2e-05), dfert +0.0025 (p = 0.4); intercept -0.0122 (SE 0.0028)
+   dG - pu : r(dH) +0.90 (p = 6.3e-06), r(dfert) +0.05 (p = 0.87);  joint OLS per SD: dH +0.0170 (p = 6.4e-06), dfert +0.0030 (p = 0.21); intercept -0.0211 (SE 0.0022)
+   dcap    : r(dH) +0.90 (p = 4.2e-06), r(dfert) -0.00 (p = 0.99);  joint OLS per SD: dH +0.0177 (p = 6.6e-06), dfert +0.0022 (p = 0.36); intercept -0.0222 (SE 0.0023)
+   A's cross-language slope of G on H (20 languages): 0.0522 (SE 0.0124); predicted mean dG -0.0143 vs observed -0.0122; r(predicted, observed) = +0.85
+
+3. prompt level (on-language pairs; language fixed effects; dfert is constant within a language):
+   dG       on dH: slope +0.0211 per nat (SE 0.0057, p = 0.00022), 1303 pairs
+   dG - pu  on dH: slope +0.0196 per nat (SE 0.0045, p = 1.4e-05), 1303 pairs
+   dcap     on dH: slope +0.0275 per nat (SE 0.0032, p = 2.1e-17), 1303 pairs
+
+4. token level: 240443 (A) and 237908 (B) watermarked word-initial and continuation tokens of the on-language pairs
+   continuation-token share: A 0.537, B 0.559 (mean over languages); r(dfert, d share) = +0.84
+   per language, B minus A (10 entropy bins):     green raw   green std     cap raw     cap std
+   English                                     -0.0230     +0.0155     -0.0479     -0.0032
+   German                                      -0.0379     -0.0117     -0.0234     +0.0031
+   Romanian                                    -0.0127     +0.0120     -0.0220     +0.0033
+   Hungarian                                   -0.0341     +0.0185     -0.0570     +0.0001
+   Finnish                                     +0.0390     -0.0060     +0.0303     -0.0020
+   Turkish                                     -0.0124     +0.0171     -0.0336     +0.0020
+   Spanish                                     -0.0061     +0.0079     -0.0179     -0.0043
+   French                                      -0.0164     -0.0012     -0.0183     -0.0040
+   Dutch                                       -0.0193     +0.0035     -0.0224     +0.0021
+   Swedish                                     -0.0423     -0.0048     -0.0366     +0.0046
+   Polish                                      -0.0333     +0.0013     -0.0279     +0.0098
+   Czech                                       -0.0110     +0.0014     -0.0108     +0.0024
+   Bulgarian                                   -0.0330     -0.0018     -0.0232     +0.0050
+   Russian                                     +0.0058     +0.0073     -0.0007     -0.0006
+   Ukrainian                                   +0.0056     +0.0223     -0.0153     +0.0014
+   green 10 bins          raw gap: mean -0.0154 (SE 0.0055, t-test p = 0.014), > 0 in 3/15
+                          standardised: mean +0.0054 (SE 0.0026, t-test p = 0.055), > 0 in 10/15;  r(dfert, std gap) = -0.04 (p = 0.88)
+   green 50 bins          raw gap: mean -0.0154 (SE 0.0055, t-test p = 0.014), > 0 in 3/15
+                          standardised: mean +0.0062 (SE 0.0028, t-test p = 0.045), > 0 in 10/15;  r(dfert, std gap) = +0.05 (p = 0.85)
+   green 10 bins x class  raw gap: mean -0.0154 (SE 0.0055, t-test p = 0.014), > 0 in 3/15
+                          standardised: mean +0.0024 (SE 0.0023, t-test p = 0.32), > 0 in 7/15;  r(dfert, std gap) = +0.11 (p = 0.68)
+   cap   10 bins          raw gap: mean -0.0218 (SE 0.0052, t-test p = 0.00091), > 0 in 1/15
+                          standardised: mean +0.0013 (SE 0.0010, t-test p = 0.2), > 0 in 10/15;  r(dfert, std gap) = -0.01 (p = 0.96)
+   cap   50 bins          raw gap: mean -0.0218 (SE 0.0052, t-test p = 0.00091), > 0 in 1/15
+                          standardised: mean +0.0018 (SE 0.0011, t-test p = 0.12), > 0 in 10/15;  r(dfert, std gap) = +0.05 (p = 0.87)
+   cap   10 bins x class  raw gap: mean -0.0218 (SE 0.0052, t-test p = 0.00091), > 0 in 1/15
+                          standardised: mean +0.0022 (SE 0.0011, t-test p = 0.059), > 0 in 10/15;  r(dfert, std gap) = -0.00 (p = 1)
+
+5. B against the pooled G-H line of the ladder runs (language means, on-language):
+   G      : ladder line 0.6397 + 0.0601 H (R^2 0.86, 60 points);  B residual mean -0.0216 (SE 0.0028, t-test p = 1.9e-06), > 0 in 1/15;  B offset at equal H -0.0200 (SE 0.0054, p = 0.0004)
+   G - pu : ladder line 0.1516 + 0.0542 H (R^2 0.88, 60 points);  B residual mean -0.0355 (SE 0.0027, t-test p = 3e-09), > 0 in 0/15;  B offset at equal H -0.0332 (SE 0.0046, p = 4.1e-10)
+   cap    : ladder line 0.1456 + 0.0555 H (R^2 0.88, 60 points);  B residual mean -0.0359 (SE 0.0026, t-test p = 1.5e-09), > 0 in 0/15;  B offset at equal H -0.0337 (SE 0.0046, p = 2.5e-10)
+   B alone: r(H, G) across its 15 languages = +0.92; H range 0.78 .. 1.82 (ladder 1.41 .. 3.68)

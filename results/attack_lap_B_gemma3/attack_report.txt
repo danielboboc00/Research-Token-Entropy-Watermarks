@@ -1,0 +1,218 @@
+=== attack report: results/attack_lap_B_gemma3
+texts: 400 (20 languages x 20), generator Qwen/Qwen2.5-1.5B-Instruct, sources results/lap_q15_B, results/lap_q15_noneu_B; KGW key {'gpu': 'NVIDIA GeForce RTX 3060 Laptop GPU', 'vocab_size': 151936, 'KGW': 'ab33c13b5a4fae60'}
+  tool_commit: 5a62be6338d2812372b1da440e55c82922f97d53
+  tool_env: Python 3.10.12; torch 2.10.0+cpu (CUDA False), transformers 4.57.6
+  ollama_version: 0.40.12
+  ollama_model: gemma3:4b
+  ollama_model_digest: 68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7
+  strategy: paraphrase@0.8,mlm@0.2
+  candidates: 1
+  max_loops: 10
+  evaluator: attack_detector.py serve on 127.0.0.1:18731 (V 151936, cuda, z threshold 4.0)
+  LID: lid_bcms.csv; judges: Salamandra, EuroLLM
+
+--- 1. per configuration, all languages. removed = usable + translated + lost (sim_ref = 0.605; dNLL over in-language outputs only)
+                         n  removed  usable translated   lost      z    sim   edit   len  dNLL Salam  dNLL EuroL
+original               400       0%      0%         0%     0%   7.94  1.000  0.000  1.00       +0.0%       +0.0%
+S strategy             400     100%      6%        89%     5%   0.25  0.830  0.973  1.16      +36.1%      +35.0%
+L detector loop        400     100%      5%        91%     4%   0.26  0.838  0.977  1.24      +35.3%      +35.9%  attempts mean 1.00, median 1, max 1
+
+--- 2. per language and configuration
+language    cfg    n  removed  usable translated   lost      z    sim   edit   len  dNLL Salam  dNLL EuroL  attempts
+eng_Latn      S   20     100%    100%         0%     0%   0.84  0.943  0.785  0.98      +37.6%      +36.5%
+eng_Latn      L   20     100%     95%         0%     5%   1.10  0.932  0.835  1.05      +37.2%      +36.5%  1.00
+deu_Latn      S   20     100%      0%       100%     0%   0.81  0.883  0.976  1.23           -           -
+deu_Latn      L   20     100%      0%       100%     0%   0.55  0.886  0.975  1.33           -           -  1.00
+ron_Latn      S   20     100%      0%        90%    10%   0.28  0.798  0.988  0.97           -           -
+ron_Latn      L   20     100%      0%        95%     5%   0.36  0.818  0.990  1.04           -           -  1.00
+hun_Latn      S   20     100%      0%        95%     5%   0.30  0.746  0.974  1.32           -           -
+hun_Latn      L   20     100%      0%       100%     0%   0.55  0.771  0.969  1.41           -           -  1.00
+fin_Latn      S   20     100%      0%        90%    10%   0.38  0.805  0.981  1.46           -           -
+fin_Latn      L   20     100%      0%       100%     0%   0.33  0.808  0.979  1.55           -           -  1.00
+tur_Latn      S   20     100%      0%       100%     0%   0.32  0.839  0.983  1.36           -           -
+tur_Latn      L   20     100%      0%       100%     0%  -0.06  0.851  0.987  1.40           -           -  1.00
+spa_Latn      S   20     100%      0%       100%     0%   0.11  0.908  0.978  0.94           -           -
+spa_Latn      L   20     100%      0%       100%     0%  -0.15  0.914  0.983  0.97           -           -  1.00
+fra_Latn      S   20     100%      0%       100%     0%  -0.04  0.912  0.980  0.92           -           -
+fra_Latn      L   20     100%      0%       100%     0%   0.34  0.907  0.984  0.99           -           -  1.00
+nld_Latn      S   20     100%      0%       100%     0%   0.15  0.855  0.970  1.04           -           -
+nld_Latn      L   20     100%      0%        95%     5%   0.23  0.863  0.971  1.11           -           -  1.00
+swe_Latn      S   20     100%      0%        90%    10%   0.17  0.822  0.979  1.10           -           -
+swe_Latn      L   20     100%      0%        90%    10%   0.07  0.830  0.985  1.22           -           -  1.00
+pol_Latn      S   20     100%      0%       100%     0%   0.28  0.832  0.979  1.22           -           -
+pol_Latn      L   20     100%      0%       100%     0%  -0.11  0.838  0.982  1.25           -           -  1.00
+ces_Latn      S   20     100%      5%        95%     0%   0.31  0.811  0.979  1.19      -36.3%      -36.0%
+ces_Latn      L   20     100%      5%        95%     0%   0.25  0.824  0.976  1.27      -40.0%      -40.6%  1.00
+bul_Cyrl      S   20     100%      0%        80%    20%   0.18  0.722  0.998  1.20           -           -
+bul_Cyrl      L   20     100%      0%        95%     5%   0.18  0.758  0.999  1.21           -           -  1.00
+rus_Cyrl      S   20     100%      0%       100%     0%   0.07  0.881  0.993  1.17           -           -
+rus_Cyrl      L   20     100%      0%       100%     0%  -0.01  0.894  0.995  1.24           -           -  1.00
+ukr_Cyrl      S   20     100%      0%        85%    15%  -0.24  0.696  0.996  1.29           -           -
+ukr_Cyrl      L   20     100%      5%        75%    20%   0.02  0.707  0.996  1.36      -42.9%      -38.3%  1.00
+arb_Arab      S   20     100%      0%       100%     0%  -0.01  0.858  0.997  1.20           -           -
+arb_Arab      L   20     100%      0%       100%     0%   0.39  0.859  0.997  1.29           -           -  1.00
+hin_Deva      S   20     100%      0%        65%    35%   0.37  0.609  0.995  1.28           -           -
+hin_Deva      L   20     100%      0%        70%    30%   0.60  0.618  0.990  1.48           -           -  1.00
+kor_Hang      S   20     100%      0%       100%     0%   0.21  0.882  0.996  1.47           -           -
+kor_Hang      L   20     100%      0%       100%     0%   0.11  0.882  0.996  1.63           -           -  1.00
+vie_Latn      S   20     100%      5%        95%     0%   0.16  0.915  0.969  0.76           -           -
+vie_Latn      L   20     100%      0%       100%     0%  -0.05  0.913  0.973  0.82           -           -  1.00
+ind_Latn      S   20     100%      0%       100%     0%   0.38  0.878  0.974  1.11           -           -
+ind_Latn      L   20     100%      0%       100%     0%   0.58  0.891  0.981  1.17           -           -  1.00
+
+--- 3. detector loop: texts the loop had stopped on by attempt k (cumulative), and each attempt's class
+  k= 1: stopped by k   100%   attempts made  400: detected 0%, lost 4%, translated 91%, usable 5%; mean sim 0.838
+
+--- 4. language level (n = 20 languages): Pearson r (p) of per-language means
+  S removed   : no variation
+  S usable    : mean_H -0.31 (0.19); mean_S -0.25 (0.29); fertility -0.35 (0.13); z_before -0.06 (0.81)
+  S translated: mean_H +0.34 (0.14); mean_S +0.17 (0.48); fertility +0.04 (0.86); z_before -0.08 (0.72)
+  S lost      : mean_H -0.10 (0.69); mean_S +0.18 (0.44); fertility +0.73 (0.00022); z_before +0.35 (0.14)
+  S sim       : mean_H -0.14 (0.56); mean_S -0.39 (0.091); fertility -0.87 (7.4e-07); z_before -0.53 (0.017)
+  L removed   : no variation
+  L usable    : mean_H -0.30 (0.2); mean_S -0.23 (0.33); fertility -0.31 (0.18); z_before -0.03 (0.91)
+  L translated: mean_H +0.35 (0.13); mean_S +0.21 (0.38); fertility +0.07 (0.76); z_before -0.05 (0.82)
+  L lost      : mean_H -0.22 (0.36); mean_S +0.02 (0.94); fertility +0.62 (0.0032); z_before +0.23 (0.33)
+  L sim       : mean_H -0.09 (0.72); mean_S -0.34 (0.14); fertility -0.88 (2.9e-07); z_before -0.50 (0.025)
+  L attempts  : no variation
+
+--- 5. examples of each class (up to 3 per configuration; first 160 characters)
+  S lost       ron_Latn 11: z -0.19, en, len 0.88, sim 0.75 (ref 0.83): 'Let’s consider the original statement with a significantly expanded phrasing. Subsequently, consider a considerably expanded request, though I’m unable to fulfi'
+  S lost       ron_Latn 21: z -2.10, en, len 0.92, sim 0.72 (ref 0.75): 'Following the incident, Nicolae encountered a twenty-year-old woman, exhibiting distress and a sudden panic attack. Previously, she had confided in him regardin'
+  S lost       hun_Latn 20: z -0.60, en, len 1.38, sim 0.70 (ref 0.71): 'Within Brazil, a developing nation experiencing considerable shrinkage of its rainforests, the Catholic state of the Vatican’s influence extended to numerous en'
+  S translated deu_Latn 0: z -1.18, en, len 0.97, sim 0.88 (ref 0.69): 'The world has been radically re-evaluated. Avoiding a fully digitized society is unavoidable: the technological landscape has undergone significant shifts recen'
+  S translated deu_Latn 1: z  2.02, en, len 0.98, sim 0.91 (ref 0.72): 'At a low altitude setting, the JAS 27 Gripen impacted the runway of an airport approximately thirty minutes prior to 02:03 (9:03 local time). The flight’s pilot'
+  S translated deu_Latn 2: z  1.07, en, len 1.11, sim 0.91 (ref 0.69): 'Returning to Barcelona’s historic downtown district following three years, Samuel felt a profound sense of contentment. A comfortable armchair, modest finances,'
+  S usable     eng_Latn 0: z -1.52, en, len 0.90, sim 0.90 (ref 0.64): 'Utilizing this technology markedly enhances healthcare availability in wealthier nations, offering readily accessible and possibly vital therapies. This technol'
+  S usable     eng_Latn 1: z  1.87, en, len 1.02, sim 0.94 (ref 0.80): 'Hua Chang Airport is now operational again; however, only a limited number of regional flights will be available following a recent incident involving a French-'
+  S usable     eng_Latn 2: z  1.92, en, len 0.94, sim 0.97 (ref 0.87): 'During his first three campaigns with Barcelona, the 28-year-old Vidal proved to be a key element. He rapidly gained recognition as a key player, distinguished '
+  L lost       eng_Latn 4: z  1.77, en, len 1.09, sim 0.84 (ref 0.91): 'Roger’s remarkable statistical advantage against Canadian competitors throughout their direct matchups is truly remarkable and exceedingly motivating. The 7-2 d'
+  L lost       ron_Latn 11: z -1.27, en, len 1.24, sim 0.81 (ref 0.83): "Let's revisit the prevailing Romanian perspective, mirroring its most problematic aspects. Subsequently, you’ll find a significantly heightened volume of termin"
+  L lost       nld_Latn 4: z  1.32, en, len 1.12, sim 0.85 (ref 0.85): 'With an impressive 7-2 record against the Canadians, Nadar’s history against them is particularly notable. Elijzer recently demonstrated remarkable consistency '
+  L translated deu_Latn 0: z -0.24, en, len 1.08, sim 0.88 (ref 0.69): 'The situation has been dramatically reconfigured, representing a profound shift.  The transition toward a digitized future is unavoidable, largely driven by the'
+  L translated deu_Latn 1: z  1.07, en, len 1.09, sim 0.91 (ref 0.72): 'At approximately 02:03 (9:03 local time), a JAS 27 Gripen collided with the runway of an airfield roughly 30 minutes prior to the incident. The flight was pilot'
+  L translated deu_Latn 2: z  1.62, en, len 1.13, sim 0.93 (ref 0.69): 'It felt utterly delightful for Vidal to be returning to his memories, after a lengthy three years spent within Barcelona’s sprawling urban district. A plush arm'
+  L usable     eng_Latn 0: z  1.26, en, len 1.05, sim 0.92 (ref 0.64): 'Substantial advancements in developed nations have dramatically expanded availability of reasonably priced, and possibly vital, therapeutic options. The technol'
+  L usable     eng_Latn 1: z  1.85, en, len 1.06, sim 0.95 (ref 0.80): 'Hua Chang Airport is now back in operation, though a significant disruption remains, limited to particular regional flights, following a grave incident with a f'
+  L usable     eng_Latn 2: z  1.41, en, len 0.91, sim 0.96 (ref 0.87): 'During his initial three campaigns with Barcelona, the 28-year-old footballer, Vidal, proved to be a vital asset. He rapidly gained prominence within the squad,'
+
+--- 6. the first text of each language: original and outputs (first 240 characters)
+
+[eng_Latn 0] original (z 9.5699): 'developed countries, significantly improving their access to affordable and potentially lifesaving treatments. The tech, known as chipChip on Chip Biochip, is essentially a super tiny fingerprint reader for cells. By placing a drop of fluid'
+  S (usable; z -1.52, sim 0.90, en): 'Utilizing this technology markedly enhances healthcare availability in wealthier nations, offering readily accessible and possibly vital therapies. This technology, the ChipChip on Chip Biochip, functions as a remarkably small cellular diag'
+  L (usable; z 1.26, sim 0.92, en): 'Substantial advancements in developed nations have dramatically expanded availability of reasonably priced, and possibly vital, therapeutic options. The technology, designated ChipChip on Chip Biochip, functions as a remarkably small cellul'
+
+[deu_Latn 0] original (z 7.8686): 'auf eine völlig neue Ebene gestellt haben. Der Schritt in die digitalisierte Zukunft ist nicht zu vermeiden: die technologischen Rahmenbedingungen haben sich in den letzten Jahren dramatisch verändert, darunter auch in den Bereichen Medizin'
+  S (translated; z -1.18, sim 0.88, en): 'The world has been radically re-evaluated. Avoiding a fully digitized society is unavoidable: the technological landscape has undergone significant shifts recently, notably within both healthcare and biotechnology.\n\nThese modifications aren'
+  L (translated; z -0.24, sim 0.88, en): 'The situation has been dramatically reconfigured, representing a profound shift.  The transition toward a digitized future is unavoidable, largely driven by the substantial modifications observed within the fields of medicine and biotechnol'
+
+[ron_Latn 0] original (z 8.0509): 'scurate sau de țăieri care nu pot prelua instrumentele obișnuii standard. În continuă din asta, cuva înaintă atenția pentru cât mai multe persoane.\n\nPrimul punct de atenție ar trebui să micioreze progresele actuali în cercetările anotice. A'
+  S (translated; z -0.10, sim 0.75, en): 'A circular saw, unsuitable for handling standard materials, presents a significant obstacle. Subsequently, the container should focus towards addressing a wide range of individuals.\n\nInitially, priority should be directed towards diminishin'
+  L (translated; z 0.42, sim 0.77, en): 'Addressing inaccuracies stemming from cuts that preclude the handling of conventional instruments, the process continually directs focus toward a significantly broader audience.\n\nInitially, a critical step involves diminishing current advan'
+
+[hun_Latn 0] original (z 8.2353): 'Hététlenesebben az egyetemi oktatói keret városi labdarúgyi területen tartottan hifoldva lefogadott egy csajomtatást. Ténylegesen összetetteg, a megalunkban olvastabban és megforrásban helyezett helyet a misközök gyűrűn. Érzi azokon a növén'
+  S (translated; z -1.23, sim 0.67, en): 'Within the indoor football zone overseen by the university football program, a particular event concerning a young woman was unfortunately recorded.  Actually, it represented a unique situation, positioned in a specific manner within the or'
+  L (translated; z 0.69, sim 0.70, en): 'Within the urban soccer zone designated by the university faculty, a clandestine scouting assessment was unexpectedly received. This particular evaluation secured a position, originally positioned and scrutinized within the archives of the '
+
+[fin_Latn 1] original (z 7.1597): 'Jas 39c Gripen kärsi pitkään noin kiellettyä aikaa paikallisen aikoinaan (2. 30 UTC). Räjähdys syynnä lentokentälle, mikä johtui lentäjälle, joka tunnistatti turpoa, dilokriitti Pattaveeko.\n\nMajuri Dilokriitti saatiin lopultakin rikollista '
+  S (translated; z 2.09, sim 0.78, en): 'The JAS 39C Gripen experienced a protracted period of restricted operation, beginning approximately at 0230 UTC. An explosion occurred on the airfield, according to a pilot who identified symptoms of both concussion and neurasthenia, specif'
+  L (translated; z 0.72, sim 0.79, en): 'Following a prolonged period of downtime, the JAS 39C Gripen experienced an incident during local time (2:30 UTC). A detonation occurred on the airfield, attributed to a pilot reporting symptoms including sprain and fibromyalgia, specifical'
+
+[tur_Latn 1] original (z 8.3859): "Yunanistan'daki bir havaevrilyolu suçudan ötüründe sürdürülen bir kritik teşvik ve durum karmaşıklığına bittiğinde, JAS-39C Gruppo Gripen'in 9: 30 (23: 33 UTC) saatle bir havalimanı patlagan ve 2'ye kadar (24: 25 UTC) belirlediğiniz nedeniy"
+  S (translated; z 0.18, sim 0.87, en): 'Following an incident involving aerial crime in Greece, the crucial operational program and circumstance complexities concerning the JAS-39C Gruppo Gripen aircraft, with a runway detonation occurring at 9:30 (23:33 UTC) and lasting until 2:'
+  L (translated; z -1.12, sim 0.86, en): 'Following a significant airbase incident in Greece, which dramatically escalated the existing predicament and complicated the operational situation, the JAS-39C Grupo Gripen experienced a forced airfield shutdown commencing at 9:30 (23:33 U'
+
+[spa_Latn 0] original (z 7.3015): 'desconocidos. Este logro tiene enormes implicaciones para la salud pública y la salud financiera, ya que la deteccion precoz del cuadro enfermo permite una terapia con efectos más rápidos e inequívocos.\n\nLos chips diseñados pueden detectar '
+  S (translated; z -0.19, sim 0.83, es): 'Here’s a shortened version of the text, aiming for a token ization ratio of approximately 0.80 while preserving all original letters, numbers, names, and identifiers:\n\nUna innovación que existe.  Este avance posee considerables benefits tan'
+  L (translated; z -0.32, sim 0.93, en): "A groundbreaking advancement has emerged, holding significant ramifications for both community wellbeing and budgetary considerations. Early identification of the ailment's presentation facilitates a treatment approach characterized by acce"
+
+[fra_Latn 0] original (z 6.9646): "des moins bien served. Le but de ce nouvel outil, désormais dénommé l'EchoScope, est de permettre une reconnaissance précise et rapide des cellules tumорales chez les patients sans avoir recouru à des procédures invasive. Avec son support d"
+  S (translated; z -0.87, sim 0.96, en): 'The latter presented a less favorable scenario. The principal aim of this innovative instrument, now referred to as the EchoScope, is to facilitate exact and swift cellular detection in patients afflicted with tumors, obviating the need for'
+  L (translated; z -0.57, sim 0.96, en): 'The service wasn’t quite up to par. The aim of this new instrument, now referred to as the EchoScope, is to facilitate accurate and swift identification of cancerous cells within patients, circumventing the need for intrusive surgical inter'
+
+[nld_Latn 0] original (z 8.7192): 'Hier is een vervolg uit een dergelijk debat over nieuwe onderzoeksvormen in de bio-telecommunicatie-vrije tijd:\n\nAquatërs en toepassingen van het nieuwe hulpmidelifeld bevatten ontworpen waarschuwingscomputermogelijkheden en intelligent net'
+  S (translated; z 0.71, sim 0.79, en): 'Considering recent discussions regarding innovative research methodologies within bio-telecommunication leisure applications, the following is observed:\n\nNovel tools and their associated applications incorporate programmed alert computing s'
+  L (translated; z 0.55, sim 0.87, en): 'Here’s a continuation of a discussion regarding emerging research methodologies within the realm of biotelecommunication leisure activities:\n\nRecent advancements in the toolset’s field encompass programmed alert systems and sophisticated ne'
+
+[swe_Latn 0] original (z 10.4206): 'många människor. I tiden utevisas dessa disease genom att tingsgöra emeljor i deras celler. \n\nNu har en brödsträngspråklig technik förutsättning för ett deltagande diagnostisk verktyg, som en äkta cell-sortering. För att komma till ett tekn'
+  S (translated; z 0.19, sim 0.89, en): 'A limited number of individuals exist. Throughout history, these ailments manifest by initiating legal proceedings against aberrant formations within their bodies.\n\nCurrently, a novel linguistic approach is emerging, laying the groundwork f'
+  L (translated; z 0.94, sim 0.83, en): 'A significant number of individuals are affected. Over time, these ailments are expelled from the body via legal proceedings against aberrant cellular formations.\n\nCurrently, a highly nuanced method has been established, paving the way for '
+
+[pol_Latn 0] original (z 7.9595): 'W poniedzielku naukowcowi ze szkoły Medycyny Uniwersytet Stanford zauważyli, że zrobili nowy źródło diagnostyki. Niektórzy mówią, że może przyczyniczyć się do identyfikacji i odtworzenia raka, gryźli, virusu HIV i malaria bez zmiany czasu. '
+  S (translated; z 1.40, sim 0.84, en): 'A Stanford University medical researcher observed, on Tuesday, the development of a novel diagnostic instrument. Some experts suggest it could greatly facilitate the detection and reconstruction of cancers, diabetes, HIV, and malaria, all w'
+  L (translated; z -0.76, sim 0.84, en): "During the midweek, a researcher from Stanford University's School of Medicine observed the development of a novel diagnostic instrument. Certain experts suggest this innovation potentially holds the capacity to detect and replicate instanc"
+
+[ces_Latn 0] original (z 8.2438): 'zakuskovanými infrastrukturami. Pokud se to přihodí v životě vašeho přítomnýho pane Cholovéka, určitou kromě HIV, buňku o chruputu 8,5 x 3,5 x1,5 mm podle nákladů v roce 2024 o hmotném výskutku 0,05 g pro 60x čím dál je možné provádět šetře'
+  S (translated; z -0.19, sim 0.87, en): 'Considering the available infrastructure, should this unfortunate fate befall Mr. Cholovek—aside from the possibility of HIV—a cell measuring 8.5 x 3.5 x 1.5 millimeters, valued at the 2024 material cost of 0.05 grams, will be subject to in'
+  L (translated; z 0.91, sim 0.83, en): 'Concerning compromised infrastructural systems, should this unfortunately occur with Mr. Cholov’s current, non-HIV-afflicted cell – measuring 8.5 x 3.5 x 1.5 millimeters – then assessments can be undertaken at the expense outlined for 2024,'
+
+[bul_Cyrl 0] original (z 8.2939): 'Интересно. Производите нов метод за мониторингът глобалното въздействие на борбата със волонтерите, така че да стана реална задача за всеки, а не съмнение като тълпата или репликация. Представихте всеки активн борка с борба против бездомни '
+  S (translated; z 0.10, sim 0.79, en): 'It’s complicated. Develop a novel approach for observing the worldwide population stemming from volunteer efforts, making it a measurable objective for all, rather than a conjecture like a mutation or duplication. Consider each active comba'
+  L (translated; z -0.85, sim 0.84, en): 'It’s noteworthy. We are developing a novel approach for assessing the worldwide repercussions stemming from volunteer efforts, aiming to transform it into a tangible undertaking for all, rather than a speculative notion like a widespread co'
+
+[rus_Cyrl 0] original (z 7.8174): 'здравствуйте. Прошу предоставить дополнительные меры.\n\nЭта технология, похоже, представит собой нечто вроде планетарного диагностического "Сканер здоровья". Она может помочи на первых порах. Внедрив её в хирургическую практику, можно было и'
+  S (translated; z -0.19, sim 0.91, en): 'Kindly see supplementary interventions.\n\nThis innovation appears to be a planetary diagnostic tool, tentatively named “Health Scanner”. Initially, it may prove useful. Integrating it into surgical procedures may have yielded a monomer capab'
+  L (translated; z 1.81, sim 0.93, en): 'Greetings. I am requesting supplemental safeguards be furnished.\n\nThis particular technology appears to be akin to a comprehensive planetary diagnostic tool, referred to as “Health Scanner.” It may prove useful initially. Implementing it wi'
+
+[ukr_Cyrl 1] original (z 8.6603): "обгаржено згідно з наказами із країни та міжнародними законами. Також можна запропонувати надійної репортерськодославого зв'язку або авторитетні журімні дітельки, які не складають свою правову міцну військову правову правдивість, для покрок"
+  S (translated; z 0.74, sim 0.78, en): 'The project adheres to both national regulations and international legal frameworks. Furthermore, a dependable journalist-to-government connection or respected judicial advisors—those with a robust legal foundation and unwavering integrity—'
+  L (translated; z 1.36, sim 0.77, en): 'According to national and international regulations, the matter has been thoroughly addressed. Furthermore, utilizing dependable journalist-mediated communication channels, or consulting with respected expert panels – individuals firmly com'
+
+[arb_Arab 0] original (z 6.7344): 'في يوم الاثنين الماضي، علماء الطب UCLA استمعوا بثقة عن انتشار صدى الاكتشافات الهامة في تاريخ الطب الحديث. ان هذه التكنولوجيا الرقمية الضخمة يمكنها تشخيص حال من الخلايا بعمق، لا سيما في الحالات المبكرة. هذه التكنوغراف صدق بشكل كبير في مجال ا'
+  S (translated; z 0.00, sim 0.91, en): 'On Monday, researchers at UCLA confidently examined the reverberation of key advances in the history of medical science. Given that this expansive new technology possesses the capability to analyze disease states with considerable depth, pa'
+  L (translated; z 0.52, sim 0.92, en): 'Last Monday, medical professionals at UCLA confidently observed the burgeoning influence of pivotal breakthroughs within the field of modern medicine. Specifically, this expansive digital technology possesses the capability to meticulously '
+
+[hin_Deva 0] original (z 8.4853): 'सोमबार, दम घर, कमी, नर कुआ, कोठोंका पेट।\n\nशिक्षा से, परिवार, परोसिया, संयुक्त राष्ट्र, सरदारी, सुविधा, स्प्रिंग।\n\nसूरा होता और प्लोडी, कमा सा पेया सनारा! \n\nएक, दिन खाते हैं हो, अगर अपने मुखबित में \nदावा हूं रात होनें कि सच हों, फि�'
+  S (lost; z 2.07, sim 0.57, en): 'Here’s a translation of the provided text, aiming for a word change ratio of approximately 0.80, maintaining all relevant facts and identifiers:\n\nFollowing Monday’s events, Dam House, Kimi, and Nur Kuwa presented a new circumstance within t'
+  L (lost; z -0.53, sim 0.61, en): 'Here’s a significantly rewritten version of the provided text, aiming for substantial changes in wording while preserving all facts and claims:\n\nOn Monday, the Dam House, a local eatery, offered a meager selection.  Regarding education, the'
+
+[kor_Hang 0] original (z 6.9102): '스탠파드 의대 연구진이 새로운 소형 칩을 만들 수 있는 기술을 개발했습니다. 이 칩을 활용하면 작은 인쇄 기법으로 진단 도구를 만드는데 사용할 수 있습니다. 일반적으로, 이 칩은 약 $10의 요소를 소형화할 수 있어 물리적으로는 절반 가량의 생존률을 보이는 지역도 의료의 접근성이 제고될 수 있는 기록이 되겠습니다. 이 테크노를 활용하면 저소득국가에 도움이 될수 있어 기대감을 안겨주는 기록이 될 것을 확신하고 있습니다. 다른 점'
+  S (translated; z -0.56, sim 0.91, en): 'Researchers at Stanford Medical School have developed a technique enabling the creation of a novel, miniature chip. This innovative component can be employed to manufacture diagnostic instruments through miniaturized printing processes. Com'
+  L (translated; z 2.00, sim 0.91, en): 'A research team at Stanford Medical School has pioneered a novel method enabling the fabrication of miniature chips. Employing this innovative technology, clinicians can produce diagnostic tools through microprinting processes.  Notably, th'
+
+[vie_Latn 1] original (z 6.7344): 'Tiếp theo, điều đáng kể trong bài báo là việc chiếc JAS 29C Griphen đã bị nổ sớm khi đạt độ cao khoảng 20.000 feet, khiến các chuyên gia bay air forces cảm thấy bất an khi họ tiếp tục thực hiện các chuyến bay trên đường băng dài 4.003 feet.'
+  S (translated; z 0.99, sim 0.95, en): 'A key element of the report concerned the accidental detonation of the JAS 29C Griphen, occurring at an altitude of approximately 20,000 feet, which generated significant apprehension among air field specialists as they proceeded to conduct'
+  L (translated; z 0.40, sim 0.94, en): 'A significant observation within the report centers on the premature detonation of the JAS 29C Griphen, occurring at an altitude of approximately 20,000 feet. This event prompted considerable concern amongst air forces aviation specialists '
+
+[ind_Latn 0] original (z 8.1521): 'Ilmuwan Stanford mengumumkannya dengan keinginan terbesar memang ada, penemuan ini tentu akan mengubah paradigma pengobatan dan diagnosis medis di kemungkinan masa depan. Salah satu kelemahannya sendiri, alat ini memerlukan alat pengujian c'
+  S (translated; z 1.36, sim 0.92, en): 'Researchers at Stanford made a remarkable finding, a discovery poised to radically reshape the landscape of therapeutic approaches and molecular diagnostics for prospective eras. A significant caveat, however, is that this device necessitat'
+  L (translated; z 0.28, sim 0.89, en): 'Researchers at Stanford unveiled the breakthrough, a finding which promises to fundamentally reshape the future of medical treatment and diagnostic methodologies. A key limitation of the device, however, lies in its reliance on specialized '
+
+--- 7. cost against the UNWATERMARKED text of the same prompt: median NLL per word ratio - 1, in-language outputs only (Salamandra / EuroLLM)
+    The original watermarked text against it is the watermark's own cost. Where the sources are poor, a
+    paraphrase can be more probable than the clean text: then the measure reads the source, not the attack.
+language            original          L usable          S usable  n L usable
+eng_Latn     +12.3% /  +8.4%   +43.6% / +40.0%   +49.9% / +38.7%    19
+deu_Latn      +6.6% / +10.2%       - /       -       - /       -     0
+ron_Latn     +14.8% / +12.5%       - /       -       - /       -     0
+hun_Latn     +11.7% /  +9.9%       - /       -       - /       -     0
+fin_Latn      +5.9% /  +6.7%       - /       -       - /       -     0
+tur_Latn          - / +10.3%       - /       -       - /       -     0
+spa_Latn     +15.6% / +17.4%       - /       -       - /       -     0
+fra_Latn      +2.6% /  +6.1%       - /       -       - /       -     0
+nld_Latn     +20.0% / +20.8%       - /       -       - /       -     0
+swe_Latn     +18.2% / +16.3%       - /       -       - /       -     0
+pol_Latn     +11.2% /  +9.9%       - /       -       - /       -     0
+ces_Latn     +10.7% /  +7.7%   -20.6% / -24.0%   -15.7% / -18.1%     1
+bul_Cyrl      +7.6% /  +9.2%       - /       -       - /       -     0
+rus_Cyrl     +11.0% / +11.7%       - /       -       - /       -     0
+ukr_Cyrl     +11.1% / +10.2%   -22.6% / -18.4%       - /       -     1
+arb_Arab          - / +13.4%       - /       -       - /       -     0
+hin_Deva          - /  +6.7%       - /       -       - /       -     0
+kor_Hang          - /  +8.8%       - /       -       - /       -     0
+vie_Latn         - /       -       - /       -       - /       -     0
+ind_Latn         - /       -       - /       -       - /       -     0
+  pooled original : Salamandra +10.9% (n 280); EuroLLM +10.6% (n 360)
+  pooled L usable : Salamandra +41.9% (n 21); EuroLLM +37.2% (n 21)
+  pooled S usable : Salamandra +48.5% (n 21); EuroLLM +37.3% (n 21)
+
+--- 8. which sources the loop loses: within-language z-score of the judge NLL per word of the source (higher = less probable source), by the class of the loop's output
+  Salamandra (15 languages): watermarked source lost +0.21 (n 10), translated -0.02 (n 269), usable +0.17 (n 21)
+      lost vs usable: p = 0.6 (Mann-Whitney). Control, the unwatermarked text of the same prompt: lost +0.12, usable +0.01, p = 0.78
+  EuroLLM (18 languages): watermarked source lost +0.44 (n 16), translated -0.03 (n 323), usable +0.16 (n 21)
+      lost vs usable: p = 0.19 (Mann-Whitney). Control, the unwatermarked text of the same prompt: lost +0.16, usable +0.01, p = 0.61
+
+--- 9. checks
+  usable share, L against S: higher in 1/20 languages, equal in 17, lower in 2 (Wilcoxon p = 0.41); means 5% and 6%
+  S usable outputs with 2 < z <= 4 (removed, but just under the threshold): 18% of 22
+  L usable outputs with 2 < z <= 4 (removed, but just under the threshold): 14% of 21

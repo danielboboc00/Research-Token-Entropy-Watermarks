@@ -1,0 +1,95 @@
+{
+  "backend": "ollama",
+  "tactic": "paraphrase",
+  "rewrite_level": null,
+  "style": null,
+  "target_margin": 0.0,
+  "selection": "min-divergence",
+  "noop_lex_floor": 0.05,
+  "noop": false,
+  "model": "llama3.2:3b",
+  "base_url": "http://127.0.0.1:11500",
+  "temperature": 0.9,
+  "prompt_chars": 1145,
+  "input_chars": 757,
+  "reasoning_effort": "none",
+  "markllm": {
+    "scheme": "kgw",
+    "before": {
+      "detector": "markllm",
+      "scheme": "kgw",
+      "vendor": "open-llm",
+      "available": true,
+      "is_watermarked": true,
+      "score": 7.533091977898236,
+      "threshold": 4.0,
+      "note": "detected via resident MarkLLM serve worker"
+    },
+    "after": {
+      "detector": "markllm",
+      "scheme": "kgw",
+      "vendor": "open-llm",
+      "available": true,
+      "is_watermarked": false,
+      "score": 2.794002794004191,
+      "threshold": 4.0,
+      "note": "detected via resident MarkLLM serve worker"
+    },
+    "cleared": true,
+    "score_after": 2.794,
+    "margin": 1.206,
+    "note": "MarkLLM detection is only valid against the SAME scheme config + keys used at generation; it does not certify a vendor detector."
+  },
+  "candidates": 1,
+  "max_loops": 10,
+  "evaluator": "markllm",
+  "chunked": false,
+  "chunk_shuffle": false,
+  "mlm": false,
+  "attempts_made": 1,
+  "passed": true,
+  "candidate_scores": [
+    {
+      "loop": 0,
+      "lexical_divergence": 0.8034,
+      "selection_score": 0.8034,
+      "score_after": 2.794,
+      "threshold": 4.0,
+      "margin": 1.206,
+      "raw_margin": 1.2059972059958088,
+      "selected": true,
+      "passed": true,
+      "evaluation": {
+        "detector": "markllm",
+        "scheme": "kgw",
+        "vendor": "open-llm",
+        "available": true,
+        "is_watermarked": false,
+        "score": 2.794002794004191,
+        "threshold": 4.0,
+        "note": "detected via resident MarkLLM serve worker"
+      },
+      "layer_a_after": {
+        "input_length": 973,
+        "output_length": 973,
+        "removed": {},
+        "replaced": {},
+        "removed_count": 0,
+        "replaced_count": 0,
+        "nfkc_changed": false
+      }
+    }
+  ],
+  "layer_a_after": {
+    "input_length": 973,
+    "output_length": 973,
+    "removed": {},
+    "replaced": {},
+    "removed_count": 0,
+    "replaced_count": 0,
+    "nfkc_changed": false
+  },
+  "output_chars": 973,
+  "mode": "rewritten",
+  "note": "Layer B is best-effort against statistical token-sampling watermarks; cannot certify removal against a vendor detector. Cross-model hygiene: rewrite with a model that is neither the generator nor itself watermarked, or the rewritten text can be re-stamped."
+}

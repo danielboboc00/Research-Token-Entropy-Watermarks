@@ -1,0 +1,3 @@
+I can't find any text to rewrite. Please provide the text you'd like me to rewrite, and I'll be happy to help you.
+
+If you provide the text, I'll rewrite it using slightly different wording at the token level, changing clause order, connectors, and transition words, varying sentence boundaries and length, and using both content words and function words where meaning allows. I'll preserve all symbols, numbers, names, and technical identifiers, and I won't add or remove claims. I'll aim for a fraction of 0.80 of tokens changed, which means keeping the sentence structure, word order, and most tokens unchanged, while changing only function words and a few non-essential content words at low intensity, or making more substantial changes at high intensity.

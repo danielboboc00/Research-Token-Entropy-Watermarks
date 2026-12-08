@@ -1,0 +1,17 @@
+algorithm,code,language,prompt_idx,gap,target_share_wm,top_label_wm,target_share_unwm,top_label_unwm,on_language_wm,on_language_unwm
+SynthID,eng_Latn,English,0,0.06973,1.0,en,1.0,en,True,True
+SynthID,eng_Latn,English,1,0.06875,0.8943,en,1.0,en,False,True
+SynthID,eng_Latn,English,2,0.07891,1.0,en,1.0,en,True,True
+SynthID,eng_Latn,English,3,0.09201,1.0,en,1.0,en,True,True
+SynthID,eng_Latn,English,4,0.09014,1.0,en,1.0,en,True,True
+SynthID,eng_Latn,English,5,0.06803,1.0,en,1.0,en,True,True
+SynthID,eng_Latn,English,6,0.06616,1.0,en,1.0,en,True,True
+SynthID,eng_Latn,English,7,0.07653,1.0,en,1.0,en,True,True
+SynthID,ron_Latn,Romanian,0,0.06548,1.0,ro,1.0,ro,True,True
+SynthID,ron_Latn,Romanian,1,0.06989,1.0,ro,1.0,ro,True,True
+SynthID,ron_Latn,Romanian,2,0.07874,1.0,ro,1.0,ro,True,True
+SynthID,ron_Latn,Romanian,3,0.10546,1.0,ro,1.0,ro,True,True
+SynthID,ron_Latn,Romanian,4,0.09837,1.0,ro,1.0,ro,True,True
+SynthID,ron_Latn,Romanian,5,0.08737,1.0,ro,1.0,ro,True,True
+SynthID,ron_Latn,Romanian,6,0.10034,1.0,ro,0.0551,en,True,False
+SynthID,ron_Latn,Romanian,7,0.08387,0.9416,ro,1.0,ro,True,True

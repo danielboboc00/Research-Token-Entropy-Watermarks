@@ -1,0 +1,62 @@
+KGW cap at token level, under the run key and averaged over all keys (cap_key_rescore.py tokens; branch wm). key_baseline.py's standardisation: on-language prompts, word-initial and continuation tokens, each language re-weighted to the pooled deciles of per-token entropy (H; also S); n = languages
+
+=== EuroLLM-1.7B (euro_B; 15 languages, 1389 on-language prompts with token rows)
+  check against token_level.csv: 275757 scored positions matched, 0 not; max |difference| cap 5.0e-05, H 5.0e-05 (the file rounds to 1e-4); the run key's green flag differs at 0 positions
+  243431 word-initial and continuation tokens; fertility per language = mean over its on-language prompts
+  token_level.csv cap, its H deciles  SD across languages raw 0.0119 -> standardised 0.0034 (92% removed); r(fertility, standardised) +0.30 (p 0.28); per SD of fertility +0.0010 (p 0.28)
+  run key, H deciles                  SD across languages raw 0.0119 -> standardised 0.0034 (92% removed); r(fertility, standardised) +0.30 (p 0.28); per SD of fertility +0.0010 (p 0.28)
+  mean over keys, H deciles           SD across languages raw 0.0123 -> standardised 0.0019 (98% removed); r(fertility, standardised) +0.21 (p 0.46); per SD of fertility +0.0004 (p 0.46)
+  run key, S deciles                  SD across languages raw 0.0119 -> standardised 0.0022 (96% removed); r(fertility, standardised) +0.45 (p 0.09); per SD of fertility +0.0010 (p 0.09)
+  mean over keys, S deciles           SD across languages raw 0.0123 -> standardised 0.0008 (100% removed); r(fertility, standardised) +0.49 (p 0.062); per SD of fertility +0.0004 (p 0.062)
+  standardised cap per language (H deciles):
+               fertility  run key  mean over keys  difference
+    language                                                 
+    English       1.3512   0.2633          0.2636     -0.0003
+    Spanish       1.4055   0.2662          0.2636      0.0027
+    Dutch         1.4840   0.2588          0.2600     -0.0011
+    French        1.5364   0.2713          0.2654      0.0059
+    German        1.6322   0.2667          0.2623      0.0044
+    Romanian      1.7486   0.2626          0.2598      0.0027
+    Swedish       1.7817   0.2639          0.2607      0.0032
+    Polish        1.8283   0.2613          0.2597      0.0016
+    Russian       1.9305   0.2694          0.2635      0.0059
+    Bulgarian     1.9685   0.2663          0.2630      0.0032
+    Czech         2.0151   0.2624          0.2621      0.0002
+    Turkish       2.1600   0.2671          0.2652      0.0019
+    Hungarian     2.2137   0.2667          0.2625      0.0041
+    Ukrainian     2.2841   0.2695          0.2655      0.0041
+    Finnish       2.4345   0.2663          0.2627      0.0036
+
+=== Robustness of the key-free remainder: cap averaged over all keys, the same tokens as above. Each line re-weights every language to the pooled shares of the cells named (quantiles of H or S, token class word-initial / continuation) over the cells it has; per SD of fertility from OLS, n = languages
+
+  EuroLLM-1.7B: continuation share per language 0.12 .. 0.53, r with fertility +0.98
+    H 10 quantiles                           SD 0.0123 -> 0.0019 (97.6% removed); r(fertility) +0.21 (p 0.46), Spearman +0.10; per SD +0.00038 (p 0.46)
+    H 20 quantiles                           SD 0.0123 -> 0.0019 (97.7% removed); r(fertility) +0.20 (p 0.48), Spearman +0.15; per SD +0.00035 (p 0.48)
+    H 50 quantiles                           SD 0.0123 -> 0.0019 (97.7% removed); r(fertility) +0.20 (p 0.48), Spearman +0.18; per SD +0.00036 (p 0.48)
+    H 100 quantiles                          SD 0.0123 -> 0.0019 (97.7% removed); r(fertility) +0.20 (p 0.48), Spearman +0.18; per SD +0.00036 (p 0.48)
+    S 10 quantiles                           SD 0.0123 -> 0.0008 (99.5% removed); r(fertility) +0.49 (p 0.062), Spearman +0.49; per SD +0.00040 (p 0.062)
+    S 20 quantiles                           SD 0.0123 -> 0.0008 (99.6% removed); r(fertility) +0.51 (p 0.054), Spearman +0.57; per SD +0.00038 (p 0.054)
+    S 50 quantiles                           SD 0.0123 -> 0.0008 (99.6% removed); r(fertility) +0.50 (p 0.058), Spearman +0.62; per SD +0.00037 (p 0.058)
+    S 100 quantiles                          SD 0.0123 -> 0.0008 (99.6% removed); r(fertility) +0.48 (p 0.072), Spearman +0.57; per SD +0.00035 (p 0.072)
+    H 10 quantiles x token class             SD 0.0123 -> 0.0023 (96.5% removed); r(fertility) -0.43 (p 0.11), Spearman -0.36; per SD -0.00097 (p 0.11)
+    H 50 quantiles x token class             SD 0.0123 -> 0.0025 (95.8% removed); r(fertility) -0.54 (p 0.038), Spearman -0.46; per SD -0.00132 (p 0.038)
+    S 10 quantiles x token class             SD 0.0123 -> 0.0012 (99.0% removed); r(fertility) +0.78 (p 0.00054), Spearman +0.85; per SD +0.00092 (p 0.00054)
+    S 50 quantiles x token class             SD 0.0123 -> 0.0009 (99.5% removed); r(fertility) +0.60 (p 0.019), Spearman +0.73; per SD +0.00053 (p 0.019)
+    H deciles x S deciles                    SD 0.0123 -> 0.0011 (99.2% removed); r(fertility) +0.48 (p 0.069), Spearman +0.49; per SD +0.00050 (p 0.069)
+    H deciles x S deciles x token class      SD 0.0123 -> 0.0010 (99.3% removed); r(fertility) +0.15 (p 0.58), Spearman +0.06; per SD +0.00015 (p 0.58)
+    initial tokens only, H deciles           SD 0.0176 -> 0.0038 (95.2% removed); r(fertility) -0.60 (p 0.018), Spearman -0.54; per SD -0.00224 (p 0.018)
+    initial tokens only, S deciles           SD 0.0176 -> 0.0015 (99.3% removed); r(fertility) +0.61 (p 0.016), Spearman +0.67; per SD +0.00088 (p 0.016)
+    continuation tokens only, H deciles      SD 0.0401 -> 0.0015 (99.9% removed); r(fertility) +0.32 (p 0.24), Spearman +0.36; per SD +0.00046 (p 0.24)
+    continuation tokens only, S deciles      SD 0.0401 -> 0.0010 (99.9% removed); r(fertility) +0.51 (p 0.053), Spearman +0.59; per SD +0.00048 (p 0.053)
+    per S decile: S range, pooled cap, continuation share, fewest tokens in a language, r(fertility, the language's deviation from the pooled bin mean), its slope per SD of fertility, and the bin's share of the S-decile slope (bin weight x slope)
+      bin 0: S 0.568-0.571  cap 0.0026  continuation 0.92  min n 865  r +0.75  slope +0.00030  share +0.00003
+      bin 1: S 0.571-0.613  cap 0.0428  continuation 0.75  min n 1154  r +0.09  slope +0.00015  share +0.00002
+      bin 2: S 0.613-0.709  cap 0.1573  continuation 0.57  min n 1352  r -0.51  slope -0.00108  share -0.00011
+      bin 3: S 0.709-0.786  cap 0.2441  continuation 0.45  min n 1205  r -0.63  slope -0.00137  share -0.00014
+      bin 4: S 0.786-0.847  cap 0.3019  continuation 0.30  min n 1182  r -0.32  slope -0.00048  share -0.00005
+      bin 5: S 0.847-0.893  cap 0.3356  continuation 0.19  min n 1107  r +0.13  slope +0.00017  share +0.00002
+      bin 6: S 0.893-0.927  cap 0.3581  continuation 0.12  min n 1213  r +0.34  slope +0.00048  share +0.00005
+      bin 7: S 0.927-0.953  cap 0.3752  continuation 0.08  min n 1296  r +0.65  slope +0.00108  share +0.00011
+      bin 8: S 0.953-0.973  cap 0.3923  continuation 0.06  min n 1377  r +0.80  slope +0.00151  share +0.00015
+      bin 9: S 0.973-0.999  cap 0.4194  continuation 0.04  min n 741  r +0.88  slope +0.00329  share +0.00033
+      sum of the shares +0.00040 (the S-decile slope, when every language has every bin)

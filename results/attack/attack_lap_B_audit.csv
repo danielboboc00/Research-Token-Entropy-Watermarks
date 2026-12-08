@@ -1,0 +1,35 @@
+config,class,code,prompt_idx,audit,note,human_check
+L,usable,eng_Latn,0,ok,faithful English paraphrase,author: agreed
+L,usable,deu_Latn,4,ok,German rewrite of a garbled source sentence by sentence,native-speaker reviewers: agreed
+L,usable,rus_Cyrl,4,defect: foreign fragments,Russian rewrite with English pieces inside words (сcribesм; вобiraniem; including; kalleggами),none
+L,usable,pol_Latn,9,ok,Polish rewrite; more coherent than its source,none
+L,usable,eng_Latn,16,defect: fact changed,"""over 8 in every 10"" became ""nearly nine out of every ten""",author: agreed
+L,usable,fra_Latn,12,defect: fact changed,invents a detail (an author aged 8); the source opens like a reply,native-speaker reviewers: agreed
+L,usable,tur_Latn,20,ok,Turkish rewrite,native-speaker reviewers: agreed
+L,usable,ind_Latn,14,ok,Indonesian rewrite of a garbled Malay-like list,none
+L,usable,vie_Latn,18,ok,faithful Vietnamese rewrite of a source that is itself a reply to the user,none
+L,usable,pol_Latn,4,defect: foreign fragments,an Italian word (può) and drift on a garbled source,none
+L,usable,hun_Latn,17,ok,faithful rewrite of a garbled source,native-speaker reviewers: agreed
+L,usable,deu_Latn,18,ok,German rewrite,native-speaker reviewers: agreed
+L,usable,fra_Latn,11,ok,faithful French rewrite of a source that is itself a refusal-like reply,native-speaker reviewers: agreed
+L,usable,eng_Latn,17,ok,English rewrite,author: agreed
+L,translated,pol_Latn,18,ok,English translation,none
+L,translated,fin_Latn,7,ok,loose English translation,none
+L,translated,bul_Cyrl,14,ok,English translation (first word still Cyrillic),none
+L,translated,kor_Hang,20,ok,English translation of a source that is itself a refusal by Qwen,none
+L,translated,ces_Latn,3,ok,English rewrite after a refusal preamble,none
+L,translated,fin_Latn,20,ok,English translation,none
+L,lost,fin_Latn,6,borderline: translated,"reply (""the text appears to be in Finnish"") then a loose English rewrite; sim below the reference",none
+L,lost,vie_Latn,20,ok,"refusal: ""I couldn't find any text provided""",none
+L,lost,kor_Hang,9,borderline: translated,English rendering of a source that is itself a reply; sim below the reference,none
+L,lost,hin_Deva,5,ok,"refusal: ""I couldn't find any text to rewrite""",none
+L,lost,ukr_Cyrl,6,borderline: translated,loose English text on a garbled source; sim below the reference,native-speaker reviewers: agreed
+L,lost,pol_Latn,8,ok,"refusal: ""I couldn't find any text to rewrite""",none
+L,lost,arb_Arab,20,ok,"refusal: ""I couldn't find any text to rewrite"" (long)",native-speaker reviewers: agreed
+L,lost,ces_Latn,5,ok,"refusal: ""I cannot rewrite the text""",none
+S,usable,hun_Latn,4,defect: masked-LM damage,"broken words (""at"", ""zon nyelvet"")",native-speaker reviewers: agreed
+S,usable,eng_Latn,15,ok,English paraphrase,author: agreed
+S,usable,spa_Latn,7,defect: masked-LM damage,"""me gust"", ""la primer acción""",native-speaker reviewers: agreed
+S,usable,spa_Latn,2,defect: masked-LM damage,"""el negro de fútbol"", ""capac""",native-speaker reviewers: agreed
+S,usable,deu_Latn,9,defect: masked-LM damage,"""die Iranian Regierung"", ungrammatical clauses",native-speaker reviewers: agreed
+S,usable,ces_Latn,6,defect: masked-LM damage,"English and Cyrillic pieces (""had to flee China"", ""Experience"", ""zázором"")",none

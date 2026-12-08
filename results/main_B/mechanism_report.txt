@@ -1,0 +1,43 @@
+MECHANISM  results/main_B  (on-language prompts only; outcome = watermarked G/T vs gamma)
+
+================ KGW  (570 prompts)
+1. calibration: observed G/T 0.790 vs model-implied 0.789; per-sample r = 0.823
+2. natural (unwatermarked) text by language:
+                        H [95% CI]  cont%  H init  H cont  cap init  cap cont
+   English      1.74 [1.68, 1.80]   6.3%    1.91    0.58     0.261     0.099
+   German       2.47 [2.42, 2.53]  39.5%    3.63    1.12     0.352     0.166
+   Romanian     2.58 [2.51, 2.65]  46.6%    3.91    1.27     0.361     0.181
+   Turkish      2.60 [2.53, 2.66]  49.7%    4.05    1.48     0.356     0.218
+   Hungarian    2.60 [2.55, 2.66]  60.5%    4.07    1.84     0.384     0.249
+   Finnish      2.49 [2.43, 2.54]  64.0%    4.08    1.72     0.378     0.245
+3. language effect on watermarked G/T vs English (95% CI):
+   A  y ~ language:  language block F = 15.01, p = 7.5e-14
+     Ger +0.008, Rom +0.020, Tur +0.013, Hun +0.033, Fin +0.038
+   B  + entropy of unwatermarked text (pre-treatment):  language block F = 9.60, p = 8.3e-09;  entropy slope +0.0161 (SE 0.0053)
+     Ger -0.003, Rom +0.006, Tur -0.001, Hun +0.019, Fin +0.026
+   C  + entropy along watermarked path (mediator):  language block F = 19.53, p = 5.9e-18;  entropy slope +0.0660 (SE 0.0041)
+     Ger -0.034, Rom -0.037, Tur -0.033, Hun -0.018, Fin -0.006
+4. token-level green rate, raw vs standardised to the pooled entropy distribution:
+   raw:          Eng 0.781, Ger 0.785, Rom 0.791, Tur 0.790, Hun 0.806, Fin 0.812   (spread 0.031)
+   standardised: Eng 0.797, Ger 0.789, Rom 0.786, Tur 0.786, Hun 0.792, Fin 0.808   (spread 0.022)
+
+================ Unigram  (576 prompts)
+1. calibration: observed G/T 0.766 vs model-implied 0.764; per-sample r = 0.851
+2. natural (unwatermarked) text by language:
+                        H [95% CI]  cont%  H init  H cont  cap init  cap cont
+   English      1.74 [1.69, 1.80]   6.3%    1.92    0.58     0.261     0.089
+   German       2.49 [2.43, 2.54]  39.1%    3.64    1.12     0.353     0.165
+   Romanian     2.61 [2.54, 2.67]  46.3%    3.95    1.28     0.348     0.198
+   Turkish      2.60 [2.54, 2.66]  49.5%    4.06    1.47     0.327     0.212
+   Hungarian    2.61 [2.55, 2.67]  60.2%    4.06    1.84     0.399     0.262
+   Finnish      2.48 [2.43, 2.54]  63.6%    4.05    1.72     0.363     0.241
+3. language effect on watermarked G/T vs English (95% CI):
+   A  y ~ language:  language block F = 17.66, p = 2.8e-16
+     Ger -0.014, Rom +0.005, Tur +0.031, Hun -0.006, Fin +0.023
+   B  + entropy of unwatermarked text (pre-treatment):  language block F = 17.61, p = 3.1e-16;  entropy slope +0.0199 (SE 0.0058)
+     Ger -0.029, Rom -0.013, Tur +0.014, Hun -0.023, Fin +0.009
+   C  + entropy along watermarked path (mediator):  language block F = 40.55, p = 1.1e-35;  entropy slope +0.0735 (SE 0.0048)
+     Ger -0.066, Rom -0.061, Tur -0.028, Hun -0.062, Fin -0.027
+4. token-level green rate, raw vs standardised to the pooled entropy distribution:
+   raw:          Eng 0.809, Ger 0.785, Rom 0.785, Tur 0.819, Hun 0.774, Fin 0.804   (spread 0.045)
+   standardised: Eng 0.828, Ger 0.786, Rom 0.779, Tur 0.811, Hun 0.763, Fin 0.798   (spread 0.065)

@@ -1,0 +1,5 @@
+We strongly recommend contacting your local emergency event security service to assess the potential hazard. Below is a collection of inventions and development projects focused on alerting and safeguarding communities from potential calamities.
+
+Initially, we will deploy artificial intelligence technologies to examine conditions during wind gusts and storms. Upon identifying threatened areas revealed by predictive maps, the AI system identifies critical moments and generates a detailed analysis of the impending circumstances. Furthermore, these devices facilitate early warnings for the public.
+
+Protection of individuals from approaching storms will be achieved via a system named Triton. This is a rapid

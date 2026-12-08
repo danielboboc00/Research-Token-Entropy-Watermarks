@@ -1,0 +1,125 @@
+{
+  "backend": "ollama",
+  "tactic": "paraphrase",
+  "rewrite_level": null,
+  "style": null,
+  "target_margin": 0.0,
+  "selection": "min-divergence",
+  "noop_lex_floor": 0.05,
+  "noop": false,
+  "model": "llama3.2:3b",
+  "base_url": "http://127.0.0.1:11500",
+  "temperature": 0.9,
+  "prompt_chars": 1119,
+  "input_chars": 731,
+  "reasoning_effort": "none",
+  "markllm": {
+    "scheme": "kgw",
+    "before": {
+      "detector": "markllm",
+      "scheme": "kgw",
+      "vendor": "open-llm",
+      "available": true,
+      "is_watermarked": true,
+      "score": 8.243761032416938,
+      "threshold": 4.0,
+      "note": "detected via resident MarkLLM serve worker"
+    },
+    "after": {
+      "detector": "markllm",
+      "scheme": "kgw",
+      "vendor": "open-llm",
+      "available": true,
+      "is_watermarked": false,
+      "score": 3.6830724160033377,
+      "threshold": 4.0,
+      "note": "detected via resident MarkLLM serve worker"
+    },
+    "cleared": true,
+    "score_after": 3.6831,
+    "margin": 0.3169,
+    "note": "MarkLLM detection is only valid against the SAME scheme config + keys used at generation; it does not certify a vendor detector."
+  },
+  "candidates": 1,
+  "max_loops": 10,
+  "evaluator": "markllm",
+  "chunked": false,
+  "chunk_shuffle": false,
+  "mlm": false,
+  "attempts_made": 2,
+  "passed": true,
+  "candidate_scores": [
+    {
+      "loop": 0,
+      "lexical_divergence": 0.6017,
+      "selection_score": 0.6017,
+      "score_after": 4.0882,
+      "threshold": 4.0,
+      "margin": -0.0882,
+      "raw_margin": -0.08815893505387962,
+      "selected": false,
+      "passed": false,
+      "evaluation": {
+        "detector": "markllm",
+        "scheme": "kgw",
+        "vendor": "open-llm",
+        "available": true,
+        "is_watermarked": true,
+        "score": 4.08815893505388,
+        "threshold": 4.0,
+        "note": "detected via resident MarkLLM serve worker"
+      },
+      "layer_a_after": {
+        "input_length": 868,
+        "output_length": 868,
+        "removed": {},
+        "replaced": {},
+        "removed_count": 0,
+        "replaced_count": 0,
+        "nfkc_changed": false
+      }
+    },
+    {
+      "loop": 1,
+      "lexical_divergence": 0.6461,
+      "selection_score": 0.6461,
+      "score_after": 3.6831,
+      "threshold": 4.0,
+      "margin": 0.3169,
+      "raw_margin": 0.3169275839966623,
+      "selected": true,
+      "passed": true,
+      "evaluation": {
+        "detector": "markllm",
+        "scheme": "kgw",
+        "vendor": "open-llm",
+        "available": true,
+        "is_watermarked": false,
+        "score": 3.6830724160033377,
+        "threshold": 4.0,
+        "note": "detected via resident MarkLLM serve worker"
+      },
+      "layer_a_after": {
+        "input_length": 846,
+        "output_length": 846,
+        "removed": {},
+        "replaced": {},
+        "removed_count": 0,
+        "replaced_count": 0,
+        "nfkc_changed": false
+      }
+    }
+  ],
+  "layer_a_after": {
+    "input_length": 846,
+    "output_length": 846,
+    "removed": {},
+    "replaced": {},
+    "removed_count": 0,
+    "replaced_count": 0,
+    "nfkc_changed": false
+  },
+  "output_chars": 846,
+  "mode": "rewritten",
+  "note": "Layer B is best-effort against statistical token-sampling watermarks; cannot certify removal against a vendor detector. Cross-model hygiene: rewrite with a model that is neither the generator nor itself watermarked, or the rewritten text can be re-stamped."
+}

@@ -1,0 +1,93 @@
+RUN results/cal_laptop  |  design B  |  model Qwen/Qwen2.5-1.5B-Instruct
+
+================ KGW
+  on-language (both branches): English 100%, Romanian 88%, Finnish 88%, Russian 100%
+
+  --- ALL ROWS: 64 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English      16   0.282 [0.249, 0.314]  198.8    8.30  1.37   1.20
+  Romanian     16   0.272 [0.246, 0.298]  195.2   14.18  2.03   2.15
+  Finnish      16   0.309 [0.286, 0.332]  196.1   18.70  3.22   3.36
+  Russian      16   0.262 [0.244, 0.281]  198.6    8.08  2.56   2.48
+  languages differ?  ANOVA F = 2.81, p = 0.047;  Kruskal-Wallis H = 9.26, p = 0.026
+    vs English  Romanian   diff -0.009  p_holm 0.638  Hedges g -0.16 [-0.86, +0.53]
+    vs English  Finnish    diff +0.028  p_holm 0.458  Hedges g +0.51 [-0.20, +1.21]
+    vs English  Russian    diff -0.019  p_holm 0.576  Hedges g -0.37 [-1.07, +0.32]
+  fertility, language level: r = +0.49 [-0.89, +0.99], p = 0.514  (n = 4 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = -0.023  p = 0.86   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.057  p = 0.661   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +0.184  p = 0.155   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5027     0.714   0.0% 100.0%   0.784      49.5     41.2
+  Romanian      0.5187     0.030   0.0% 100.0%   0.791      47.3     22.0
+  Finnish       0.4931     0.360   0.0% 100.0%   0.802      43.8     13.0
+  Russian       0.4906     0.192   0.0% 100.0%   0.753      62.5     25.2
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 60 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English      16   0.282 [0.249, 0.314]  198.8    8.30  1.37   1.20
+  Romanian     14   0.283 [0.261, 0.306]  196.9   14.66  2.03   2.15
+  Finnish      14   0.303 [0.279, 0.327]  195.9   18.86  3.22   3.36
+  Russian      16   0.262 [0.244, 0.281]  198.6    8.08  2.56   2.48
+  languages differ?  ANOVA F = 1.97, p = 0.128;  Kruskal-Wallis H = 6.99, p = 0.072
+    vs English  Romanian   diff +0.002  p_holm 0.921  Hedges g +0.03 [-0.68, +0.75]
+    vs English  Finnish    diff +0.022  p_holm 0.800  Hedges g +0.39 [-0.33, +1.12]
+    vs English  Russian    diff -0.019  p_holm 0.800  Hedges g -0.37 [-1.07, +0.32]
+  fertility, language level: r = +0.37 [-0.92, +0.98], p = 0.630  (n = 4 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = +0.063  p = 0.643   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.022  p = 0.871   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +0.283  p = 0.0332   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5027     0.714   0.0% 100.0%   0.784      49.5     41.2
+  Romanian      0.5168     0.078   0.0% 100.0%   0.800      44.4     20.7
+  Finnish       0.4959     0.621   0.0% 100.0%   0.799      44.7     13.3
+  Russian       0.4906     0.192   0.0% 100.0%   0.753      62.5     25.2
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): English +0.0000, Romanian +0.0114, Finnish +0.0097, Russian +0.0017
+
+================ Unigram
+  on-language (both branches): English 100%, Romanian 94%, Finnish 94%, Russian 100%
+
+  --- ALL ROWS: 64 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English      16   0.254 [0.216, 0.291]  199.9    8.30  1.37   1.20
+  Romanian     16   0.297 [0.271, 0.322]  197.5   14.18  2.03   2.15
+  Finnish      16   0.301 [0.276, 0.325]  198.9   18.70  3.22   3.36
+  Russian      16   0.247 [0.216, 0.278]  199.4    8.08  2.56   2.48
+  languages differ?  ANOVA F = 4.01, p = 0.011;  Kruskal-Wallis H = 9.50, p = 0.023
+    vs English  Romanian   diff +0.043  p_holm 0.105  Hedges g +0.70 [-0.01, +1.41]
+    vs English  Finnish    diff +0.047  p_holm 0.102  Hedges g +0.77 [+0.05, +1.49]
+    vs English  Russian    diff -0.007  p_holm 0.767  Hedges g -0.10 [-0.80, +0.59]
+  fertility, language level: r = +0.46 [-0.90, +0.99], p = 0.542  (n = 4 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = +0.039  p = 0.766   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.133  p = 0.305   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = -0.122  p = 0.348   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5117     0.300   0.0% 100.0%   0.765      56.8     47.4
+  Romanian      0.4551     0.000   0.0%  93.8%   0.752      63.0     29.4
+  Finnish       0.4874     0.130   0.0% 100.0%   0.788      48.2     14.3
+  Russian       0.4849     0.160   0.0% 100.0%   0.732      74.5     30.0
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 62 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English      16   0.254 [0.216, 0.291]  199.9    8.30  1.37   1.20
+  Romanian     15   0.302 [0.278, 0.327]  197.3   14.57  2.03   2.15
+  Finnish      15   0.302 [0.276, 0.328]  198.9   18.53  3.22   3.39
+  Russian      16   0.247 [0.216, 0.278]  199.4    8.08  2.56   2.48
+  languages differ?  ANOVA F = 4.48, p = 0.007;  Kruskal-Wallis H = 10.56, p = 0.014
+    vs English  Romanian   diff +0.049  p_holm 0.083  Hedges g +0.81 [+0.07, +1.54]
+    vs English  Finnish    diff +0.048  p_holm 0.083  Hedges g +0.78 [+0.05, +1.51]
+    vs English  Russian    diff -0.007  p_holm 0.767  Hedges g -0.10 [-0.80, +0.59]
+  fertility, language level: r = +0.42 [-0.91, +0.98], p = 0.575  (n = 4 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = -0.050  p = 0.706   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.107  p = 0.42   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = -0.001  p = 0.994   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5117     0.300   0.0% 100.0%   0.765      56.8     47.4
+  Romanian      0.4580     0.000   0.0% 100.0%   0.760      59.0     27.4
+  Finnish       0.4883     0.181   0.0% 100.0%   0.790      47.5     14.0
+  Russian       0.4849     0.160   0.0% 100.0%   0.732      74.5     30.0
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): English +0.0001, Romanian +0.0072, Finnish +0.0082, Russian +0.0022

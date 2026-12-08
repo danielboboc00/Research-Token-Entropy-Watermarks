@@ -1,0 +1,24 @@
+{
+  "created": "2026-11-12 17:35:59",
+  "git_commit": "f56b424",
+  "source_runs": [
+    "results/lap_q15_B",
+    "results/lap_q15_noneu_B"
+  ],
+  "generator": "Qwen/Qwen2.5-1.5B-Instruct",
+  "kgw_key": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "vocab_size": 151936,
+    "KGW": "ab33c13b5a4fae60"
+  },
+  "algorithm": "KGW",
+  "kgw_config": "MarkLLM/config/KGW.json",
+  "selection": "per language the first 5 prompts, in prompt order, on-language in both branches (lid_bcms.csv if present, else lid.csv) and detected (wm_z > 4.0)",
+  "per_lang": 5,
+  "langs": [
+    "eng_Latn",
+    "ron_Latn",
+    "rus_Cyrl"
+  ],
+  "texts": 15
+}

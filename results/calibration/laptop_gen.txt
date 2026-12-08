@@ -1,0 +1,24 @@
+GENERATION CALIBRATION, KGW: cal_laptop minus main_B,ext_B (same prompts and seeds)
+cal_laptop: NVIDIA GeForce RTX 3060 Laptop GPU (cuda); keys vs reference: KGW DIFFERS, Unigram MATCH
+pairs: 64, on-language in both runs: 58
+
+per language, mean of new minus reference:
+           n      dH     dGp    dcap      dG     dG0
+language                                            
+English   16 -0.1430 -0.0205 -0.0222  0.0079 -0.0008
+Finnish   13 -0.0867 -0.0069 -0.0037 -0.0016 -0.0155
+Romanian  13  0.0832  0.0193  0.0039  0.0248 -0.0002
+Russian   16  0.0372  0.0038 -0.0004  0.0078 -0.0011
+
+pooled over prompts (paired):
+  H (key-free)         mean -0.0300 (SE 0.0571, t-test p = 0.6), > 0 in 31/58
+  G - pu               mean -0.0018 (SE 0.0065, t-test p = 0.78), > 0 in 29/58
+  cap                  mean -0.0062 (SE 0.0048, t-test p = 0.2), > 0 in 27/58
+  G                    mean +0.0095 (SE 0.0067, t-test p = 0.16), > 0 in 28/58
+  G0 (unwatermarked)   mean -0.0040 (SE 0.0058, t-test p = 0.49), > 0 in 26/58
+
+token level (watermarked word-initial and continuation tokens), per language new minus reference:
+  green: raw +0.0063, at equal entropy +0.0126 (languages: English +0.0223, Finnish -0.0091, Romanian +0.0221, Russian +0.0153)
+  cap  : raw -0.0064, at equal entropy -0.0008 (languages: English -0.0069, Finnish +0.0019, Romanian +0.0011, Russian +0.0008)
+
+expected: H, G - pu and cap within sampling noise of 0 (p > .05); G and G0 may move by the key's per-language baseline (about +-0.01) if the KGW key differs

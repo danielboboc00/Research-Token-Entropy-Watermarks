@@ -1,0 +1,11 @@
+The green unicorn is arriving today. The extensive documentation and verifiable proofs of the vegetables had been the indispensable tools of no pushover. This is a crucial text and the company has completed the new English construction. Harry is keeping an eye on the process, as the company has made significant progress.
+
+However, at a low intensity, the revised text could be:
+
+The green unicorn is arriving. The vegetables had verifiable proofs that were indispensable to the authority. The company has completed the new English construction, and this is a crucial text. Harry is keeping an eye, as the company has made progress.
+
+At a high intensity, the revised text could be:
+
+A new era is dawning, and the green unicorn is about to arrive. The vegetables, with their verifiable proofs, had been the backbone of the authority that had no equal. The company has successfully completed the English construction project, and this text is a testament to that. Meanwhile, Harry is keeping a watchful eye on the process, as the company has made significant strides.
+
+Note: The revised texts have changed about 20-30% of the tokens, with a focus on varying sentence structure, word order, and content words, while retaining the facts, numbers, names, and technical identifiers.

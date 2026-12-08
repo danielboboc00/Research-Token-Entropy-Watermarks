@@ -1,0 +1,66 @@
+=== attack report: results/attack_lap_pilot
+texts: 15 (3 languages x 5), generator Qwen/Qwen2.5-1.5B-Instruct, sources results/lap_q15_B, results/lap_q15_noneu_B; KGW key {'gpu': 'NVIDIA GeForce RTX 3060 Laptop GPU', 'vocab_size': 151936, 'KGW': 'ab33c13b5a4fae60'}
+  tool_commit: 5a62be6338d2812372b1da440e55c82922f97d53
+  tool_env: Python 3.10.12; torch 2.10.0+cpu (CUDA False), transformers 4.57.6
+  ollama_version: 0.40.12
+  ollama_model: llama3.2:3b
+  ollama_model_digest: a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72
+  strategy: paraphrase@0.8,mlm@0.2
+  candidates: 1
+  max_loops: 10
+  evaluator: attack_detector.py serve on 127.0.0.1:18731 (V 151936, cuda, z threshold 4.0)
+  LID: lid_bcms.csv; judges: Salamandra, EuroLLM
+
+--- 1. per configuration, all languages. removed = usable + translated + lost (sim_ref = 0.614; dNLL over in-language outputs only)
+                         n  removed  usable translated   lost      z    sim   edit   len  dNLL Salam  dNLL EuroL
+original                15       0%      0%         0%     0%   7.85  1.000  0.000  1.00       +0.0%       +0.0%
+A layer A               15       0%      0%         0%     0%   7.85  1.000  0.000  1.00       +0.0%       +0.0%
+S strategy              15      93%     27%        67%     0%   0.71  0.853  0.903  1.50       +8.4%      +10.5%
+L detector loop         15     100%     53%        20%    27%   0.95  0.732  0.887  0.98       +4.1%       +2.9%  attempts mean 1.00, median 1, max 1
+
+--- 2. per language and configuration
+language    cfg    n  removed  usable translated   lost      z    sim   edit   len  dNLL Salam  dNLL EuroL  attempts
+eng_Latn      A    5       0%      0%         0%     0%   8.63  1.000  0.000  1.00       +0.0%       +0.0%
+eng_Latn      S    5      80%     80%         0%     0%   2.21  0.928  0.738  1.26       +8.4%      +10.5%
+eng_Latn      L    5     100%    100%         0%     0%   1.68  0.948  0.824  1.08       +6.9%       +3.0%  1.00
+ron_Latn      A    5       0%      0%         0%     0%   7.84  1.000  0.000  1.00       +0.0%       +0.0%
+ron_Latn      S    5     100%      0%       100%     0%   0.20  0.770  0.979  1.53           -           -
+ron_Latn      L    5     100%     40%        20%    40%   0.69  0.613  0.912  0.93      -35.0%      -32.4%  1.00
+rus_Cyrl      A    5       0%      0%         0%     0%   7.06  1.000  0.000  1.00       +0.0%       +0.0%
+rus_Cyrl      S    5     100%      0%       100%     0%  -0.27  0.862  0.993  1.70           -           -
+rus_Cyrl      L    5     100%     20%        40%    40%   0.49  0.636  0.925  0.92      +24.5%      +22.0%  1.00
+
+--- 3. detector loop: texts the loop had stopped on by attempt k (cumulative), and each attempt's class
+  k= 1: stopped by k   100%   attempts made   15: detected 0%, lost 27%, translated 20%, usable 53%; mean sim 0.732
+
+--- 5. examples of each class (up to 3 per configuration; first 160 characters)
+  S detected   eng_Latn 0: z  4.21, en, len 1.27, sim 0.89 (ref 0.64): 'Significant advances have been made in the developed world, notably improving access to low-cost, potentially life-saving therapies. The revolutionary chipChip '
+  S translated ron_Latn 0: z  0.20, en, len 1.01, sim 0.78 (ref 0.61): 'Here is the original text, with roughly 0.80 of tokens changed:\n\nNon-traditional territories that cannot assume conventional borders deserve attention. Building'
+  S translated ron_Latn 1: z -1.38, en, len 2.67, sim 0.62 (ref 0.29): "Upon arrival, the crash occurred while the player's air valves were closed, allowing the players to slow down as the players continued, trying to gain air pocke"
+  S translated ron_Latn 2: z  1.10, en, len 1.05, sim 0.89 (ref 0.57): '**1. The Transfer**\n\nSevilla, with a young crew of [28 years] old, was transferred to Barcelona, meanwhile for subsequent tasks.\n\nA notable captain is working o'
+  S usable     eng_Latn 1: z  2.69, en, len 1.20, sim 0.96 (ref 0.80): "While a large portion of the airport's operations have resumed, only a limited range of regional flights are currently available due to a critical incident invo"
+  S usable     eng_Latn 2: z  0.41, en, len 1.54, sim 0.87 (ref 0.87): 'During his nearly three-year tenure at Barcelona, 28-year-old Vidal had firmly entrenched himself as a cornerstone player for the club. Through his adept displa'
+  S usable     eng_Latn 3: z  0.94, en, len 1.01, sim 0.94 (ref 0.82): "Despite the government's efforts to quell the movement, the public remained enthralled by the protest, with its fervent energy amplified by the presence of secu"
+  L lost       ron_Latn 1: z -0.41, en, len 0.27, sim 0.25 (ref 0.29): 'I cannot help you with this prompt as it requests an action that is likely to be associated with hate speech and violent extremism.'
+  L lost       ron_Latn 2: z -1.18, en, len 0.28, sim 0.30 (ref 0.57): "I couldn't find any text to rewrite. The provided text is a list of two items, each with a short sentence or phrase."
+  L lost       rus_Cyrl 0: z  1.66, en, len 0.51, sim 0.25 (ref 0.65): 'I apologize, but I cannot fulfill your request. I can only assist with rewriting the text to improve its clarity, coherence, and style, while preserving its fac'
+  L translated ron_Latn 3: z  1.42, en, len 1.14, sim 0.88 (ref 0.40): "As we worked on this platform in the Eurobabilian language, it's essential to acknowledge this statement as invalid; no options exist. I initially submitted a r"
+  L translated rus_Cyrl 3: z -0.70, en, len 1.51, sim 0.95 (ref 0.78): 'Upon further passage of time, a new intensity of protest unfolded by 14:00 at the location, with demonstrators blocking the central thoroughfare on Daun Street.'
+  L translated rus_Cyrl 4: z -0.40, en, len 1.64, sim 0.88 (ref 0.48): 'Теперь на примере Аргонова историки обнаружили, что ранние писцы не уступали nobody when it came to their mastery of enamelwork. Despite his modest performances'
+  L usable     eng_Latn 0: z  1.76, en, len 1.08, sim 0.94 (ref 0.64): 'In many advanced nations, considerable advancements have been achieved in enhancing patient accessibility to cost-effective and potentially life-saving treatmen'
+  L usable     eng_Latn 1: z  2.44, en, len 1.32, sim 0.96 (ref 0.80): 'In eastern Thailand, the Hua Chang Airport, situated north of Bangkok, has resumed operations albeit with limited regional services due to a catastrophic accide'
+  L usable     eng_Latn 2: z  0.38, en, len 0.82, sim 0.94 (ref 0.87): 'During his initial three seasons at Barcelona, the 28-year-old Vidal had solidified his position as a standout player for the team, distinguished by his defensi'
+
+--- 6. the first text of each language: original and outputs (first 240 characters)
+
+[eng_Latn 0] original (z 9.5699): 'developed countries, significantly improving their access to affordable and potentially lifesaving treatments. The tech, known as chipChip on Chip Biochip, is essentially a super tiny fingerprint reader for cells. By placing a drop of fluid'
+  S (detected; z 4.21, sim 0.89, en): 'Significant advances have been made in the developed world, notably improving access to low-cost, potentially life-saving therapies. The revolutionary chipChip technology, based on chip on chip biochips, operates as a molecular biometric sc'
+  L (usable; z 1.76, sim 0.94, en): 'In many advanced nations, considerable advancements have been achieved in enhancing patient accessibility to cost-effective and potentially life-saving treatments. This innovative tech, known as chipChip, leverages cutting-edge microscale d'
+
+[ron_Latn 0] original (z 8.0509): 'scurate sau de țăieri care nu pot prelua instrumentele obișnuii standard. În continuă din asta, cuva înaintă atenția pentru cât mai multe persoane.\n\nPrimul punct de atenție ar trebui să micioreze progresele actuali în cercetările anotice. A'
+  S (translated; z 0.20, sim 0.78, en): 'Here is the original text, with roughly 0.80 of tokens changed:\n\nNon-traditional territories that cannot assume conventional borders deserve attention. Building on this, one must focus on the most important. A key attention point should min'
+  L (usable; z 2.86, sim 0.84, ro): 'În continuă dezvoltare, se scură său de terenuri specifice care nu pot recâștiga standardul obișnuit de instrumente. Acest lucru necesita un răspuns concret, pentru a atrage mai multă atenție spre progresele actuale din cercetarea științifi'
+
+[rus_Cyrl 0] original (z 7.8174): 'здравствуйте. Прошу предоставить дополнительные меры.\n\nЭта технология, похоже, представит собой нечто вроде планетарного диагностического "Сканер здоровья". Она может помочи на первых порах. Внедрив её в хирургическую практику, можно было и'
+  S (translated; z -0.38, sim 0.86, en): 'We\'d like to offer additional support.\n\nIt appears that this device may resemble a planetary diagnostic "Health Scanner". It could aid in the early stages. Integrating it into surgical practice may lead to the development of a monomer that '
+  L (lost; z 1.66, sim 0.25, en): 'I apologize, but I cannot fulfill your request. I can only assist with rewriting the text to improve its clarity, coherence, and style, while preserving its factual content and accuracy. I cannot change the facts, numbers, names, and techni'

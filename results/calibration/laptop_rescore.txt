@@ -1,0 +1,16 @@
+RE-SCORE CALIBRATION: cal_rescore_laptop (this machine's model on the reference texts) vs main_B
+cal_rescore_laptop: NVIDIA GeForce RTX 3060 Laptop GPU (cuda); keys vs reference: KGW DIFFERS, Unigram MATCH
+
+tokens compared: 38137 (96 (algorithm, prompt) pairs, both branches; token_level rounds H and cap to 1e-4)
+per-token H (key-free): median |d| 2.4e-03, 99th percentile 2.1e-02, max 6.6e-02; |d| > 0.01 in 10.05% of tokens
+KGW      green flags of the realised tokens agree in 50.40%; per-token cap median |d| 7.9e-02, max 4.6e-01
+Unigram  green flags of the realised tokens agree in 100.00%; per-token cap median |d| 3.0e-04, max 9.4e-03
+
+per sample (192 rows): max |d mean_H| 1.5e-03, max |d mean_S| 1.3e-04
+KGW      watermarked reference texts: G 0.7880 under the reference key, 0.5014 as scored here
+Unigram  watermarked reference texts: G 0.7615 under the reference key, 0.7615 as scored here
+
+verdict:
+  model side: OK (median per-token |dH| 2.4e-03; expected < 1e-2 for fp16 on another GPU, 0 on the same GPU)
+  scoring path: OK (Unigram flags agree 100.00%; must be 100%)
+  KGW key: DIFFERS (flags agree 50.40%); this machine uses its own key: score its runs here, compare through G - pu and cap

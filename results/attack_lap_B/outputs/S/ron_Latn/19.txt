@@ -1,0 +1,12 @@
+Înțelegerea , cu privire la modularea reîncărcării textului este următoarea:
+
+- Nivel mediu de modificații: între 0.20 și 0.80 de punct, menținând strukturării sentențiale, ordinea general și a majoritatea cuvintelor care pot rămâne în la fel.
+- Nivel joas sau înalt de modificații: între 0.80 și 1.00 de punct, implicând schimbări semnificative la nivelul minim, cu condiția de a menține toate faptele, date, nume, și identificatorii tehnici, precum și date.
+
+Prin urmare, continuăm cu o versiune redactată în mod mediu:
+
+Există o cerință care ne îndemnă să fac un text continuu, deși întrebarea are loc în limbile franceză și română. Pentru a fi mai înțelept, am decide să preluăm o versiune similară cu cea din limbă Apple, ceea ce ne permite să continuiem așa:
+
+În discursul său de 2 ore, Steve Jobs a dat o combinație de blugi și a fost unul din primii care a prezentat un dispozitiv unic, cel mai viitor iPhone. Acest eveniment de prezentare a fost unul de mare impact și i-a adus extrem de multă atenție. Pentru ca să nu o uităm de aici, conform acestei unități a fost un moment important, care ne așteaptă în zilele noastre.
+
+Nota: În schema originală, cuvintele "lucioasă" și "aușiră" au fost înlocuite cu "deșteptător" și "așa", respectiv "instrumentul principal" a fost "un dispozitiv inteligent", "ceasta de-a lung" a fost "de asemenea", "deuza" a fost "una", și "ceea mai ridicată" a fost "cel mai avansat".

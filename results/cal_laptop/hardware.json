@@ -1,0 +1,44 @@
+[
+  {
+    "time": "2026-11-11 11:41:05",
+    "python": "3.10.12",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.6",
+    "cuda": "12.8",
+    "hip": null,
+    "device": "cuda",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "ram_gib": 15.5,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_capability": "8.6",
+    "gpu_memory_gib": 6.0,
+    "nvidia_driver": "621.14",
+    "vocab_size": 151936,
+    "fingerprints": {
+      "KGW": "ab33c13b5a4fae60",
+      "Unigram": "9ba3461be4aacb8f"
+    }
+  },
+  {
+    "time": "2026-11-11 11:56:31",
+    "python": "3.10.12",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.6",
+    "cuda": "12.8",
+    "hip": null,
+    "device": "cuda",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "ram_gib": 15.5,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_capability": "8.6",
+    "gpu_memory_gib": 6.0,
+    "nvidia_driver": "621.14",
+    "vocab_size": 151936,
+    "fingerprints": {
+      "KGW": "ab33c13b5a4fae60",
+      "Unigram": "9ba3461be4aacb8f"
+    }
+  }
+]

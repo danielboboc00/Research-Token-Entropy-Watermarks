@@ -1,0 +1,124 @@
+Key portability across GPU models (key_compare.py; files results/keytest/*.json from key_fingerprint.py).
+Rule: g(n) = min(G_max, ceil(n / 256)), G_max = SMs x floor(threads per SM / 256); same draw iff same g(n).
+
+GPU                                           CC  SMs thr/SM  G_max       N*  torch           driver     measured
+NVIDIA GeForce GTX 1660 SUPER                7.5   22   1024     88    22528  2.10.0+cu128    610.88     2026-11-12 04:52
+NVIDIA RTX 2000 Ada Generation               8.9   22   1536    132    33792  2.10.0+cu128    595.112.07 2026-11-21 07:59
+NVIDIA GeForce RTX 3060 Laptop GPU           8.6   30   1536    180    46080  2.10.0+cu128    621.14     2026-11-12 07:45
+NVIDIA RTX 4000 Ada Generation               8.9   48   1536    288    73728  2.10.0+cu128    595.112.07 2026-11-21 07:47
+NVIDIA RTX A4000                             8.6   48   1536    288    73728  2.10.0+cu128    595.112.07 2026-11-21 08:00
+NVIDIA L4                                    8.9   58   1536    348    89088  2.10.0+cu128    595.112.07 2026-11-21 07:59
+NVIDIA GeForce RTX 3090                      8.6   82   1536    492   125952  2.10.0+cu128    595.112.07 2026-11-21 07:36
+NVIDIA RTX PRO 4500 Blackwell               12.0   82   1536    492   125952  2.10.0+cu128    595.91.07  2026-11-11 14:33
+NVIDIA A40                                   8.6   84   1536    504   129024  2.10.0+cu128    595.112.07 2026-11-21 07:51
+NVIDIA RTX A6000                             8.6   84   1536    504   129024  2.10.0+cu128    595.112.07 2026-11-21 07:51
+NVIDIA GeForce RTX 4090                      8.9  128   1536    768   196608  2.10.0+cu128    595.112.07 2026-11-21 07:55
+NVIDIA A100 80GB PCIe                        8.0  108   2048    864   221184  2.10.0+cu128    595.112.07 2026-11-21 08:00
+
+1. Unigram's fixed list (no device generator): the same on every GPU?
+   Mistral-7B v0.3 (V=32768)    same on all 12
+   OPT (V=50272)                same on all 12
+   EuroLLM (V=128000)           same on all 12
+   Llama-3 (V=128256)           same on all 12
+   Qwen2.5 0.5B-3B (V=151936)   same on all 12
+   Qwen2.5 7B (V=152064)        same on all 12
+   Gemma-2 (V=256000)           same on all 12
+   Gemma-3 (V=262144)           same on all 12
+
+2. Fingerprint equal iff grid equal, per draw: predicted classes (same grid) against observed classes (same
+   fingerprint)
+   MarkLLM KGW Mistral-7B v0.3 (V=32768): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation = NVIDIA GeForce RTX 3060 Laptop GPU = NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 = NVIDIA L4 = NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell = NVIDIA A40 = NVIDIA RTX A6000 = NVIDIA GeForce RTX 4090 = NVIDIA A100 80GB PCIe
+   MarkLLM KGW OPT (V=50272): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 = NVIDIA L4 = NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell = NVIDIA A40 = NVIDIA RTX A6000 = NVIDIA GeForce RTX 4090 = NVIDIA A100 80GB PCIe
+   MarkLLM KGW EuroLLM (V=128000): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 | NVIDIA L4 | NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell | NVIDIA A40 = NVIDIA RTX A6000 = NVIDIA GeForce RTX 4090 = NVIDIA A100 80GB PCIe
+   MarkLLM KGW Llama-3 (V=128256): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 | NVIDIA L4 | NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell | NVIDIA A40 = NVIDIA RTX A6000 = NVIDIA GeForce RTX 4090 = NVIDIA A100 80GB PCIe
+   MarkLLM KGW Qwen2.5 0.5B-3B (V=151936): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 | NVIDIA L4 | NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell | NVIDIA A40 = NVIDIA RTX A6000 | NVIDIA GeForce RTX 4090 = NVIDIA A100 80GB PCIe
+   MarkLLM KGW Qwen2.5 7B (V=152064): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 | NVIDIA L4 | NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell | NVIDIA A40 = NVIDIA RTX A6000 | NVIDIA GeForce RTX 4090 = NVIDIA A100 80GB PCIe
+   MarkLLM KGW Gemma-2 (V=256000): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 | NVIDIA L4 | NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell | NVIDIA A40 = NVIDIA RTX A6000 | NVIDIA GeForce RTX 4090 | NVIDIA A100 80GB PCIe
+   MarkLLM KGW Gemma-3 (V=262144): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 | NVIDIA L4 | NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell | NVIDIA A40 = NVIDIA RTX A6000 | NVIDIA GeForce RTX 4090 | NVIDIA A100 80GB PCIe
+   transformers KGW lefthash (V=151936): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 | NVIDIA L4 | NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell | NVIDIA A40 = NVIDIA RTX A6000 | NVIDIA GeForce RTX 4090 = NVIDIA A100 80GB PCIe
+   transformers KGW selfhash table (n=1000003): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 | NVIDIA L4 | NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell | NVIDIA A40 = NVIDIA RTX A6000 | NVIDIA GeForce RTX 4090 | NVIDIA A100 80GB PCIe
+   transformers SynthID table (n=65536): held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 = NVIDIA L4 = NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell = NVIDIA A40 = NVIDIA RTX A6000 = NVIDIA GeForce RTX 4090 = NVIDIA A100 80GB PCIe
+   RNG probe, hash of all 524288 numbers: held
+      predicted NVIDIA GeForce GTX 1660 SUPER | NVIDIA RTX 2000 Ada Generation | NVIDIA GeForce RTX 3060 Laptop GPU | NVIDIA RTX 4000 Ada Generation = NVIDIA RTX A4000 | NVIDIA L4 | NVIDIA GeForce RTX 3090 = NVIDIA RTX PRO 4500 Blackwell | NVIDIA A40 = NVIDIA RTX A6000 | NVIDIA GeForce RTX 4090 | NVIDIA A100 80GB PCIe
+
+3. RNG probe value by value: first index where two GPUs differ (predicted min(N*_a, N*_b), or none when
+   G_max is equal), and the share of equal values after it
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA RTX 2000 Ada Generation: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA GeForce RTX 3060 Laptop GPU: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA RTX 4000 Ada Generation: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA RTX A4000: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA L4: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA GeForce RTX 3090: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA RTX PRO 4500 Blackwell: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA A40: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA RTX A6000: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA GeForce RTX 4090: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA GeForce GTX 1660 SUPER vs NVIDIA A100 80GB PCIe: first difference at 22528; predicted 22528; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA GeForce RTX 3060 Laptop GPU: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA RTX 4000 Ada Generation: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA RTX A4000: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA L4: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA GeForce RTX 3090: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA RTX PRO 4500 Blackwell: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA A40: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA RTX A6000: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA GeForce RTX 4090: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA RTX 2000 Ada Generation vs NVIDIA A100 80GB PCIe: first difference at 33792; predicted 33792; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3060 Laptop GPU vs NVIDIA RTX 4000 Ada Generation: first difference at 46080; predicted 46080; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3060 Laptop GPU vs NVIDIA RTX A4000: first difference at 46080; predicted 46080; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3060 Laptop GPU vs NVIDIA L4: first difference at 46080; predicted 46080; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3060 Laptop GPU vs NVIDIA GeForce RTX 3090: first difference at 46080; predicted 46080; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3060 Laptop GPU vs NVIDIA RTX PRO 4500 Blackwell: first difference at 46080; predicted 46080; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3060 Laptop GPU vs NVIDIA A40: first difference at 46080; predicted 46080; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3060 Laptop GPU vs NVIDIA RTX A6000: first difference at 46080; predicted 46080; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3060 Laptop GPU vs NVIDIA GeForce RTX 4090: first difference at 46080; predicted 46080; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3060 Laptop GPU vs NVIDIA A100 80GB PCIe: first difference at 46080; predicted 46080; equal after it 0.0000  held
+   NVIDIA RTX 4000 Ada Generation vs NVIDIA RTX A4000: first difference at none (identical); predicted none; equal after it nan  held
+   NVIDIA RTX 4000 Ada Generation vs NVIDIA L4: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX 4000 Ada Generation vs NVIDIA GeForce RTX 3090: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX 4000 Ada Generation vs NVIDIA RTX PRO 4500 Blackwell: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX 4000 Ada Generation vs NVIDIA A40: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX 4000 Ada Generation vs NVIDIA RTX A6000: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX 4000 Ada Generation vs NVIDIA GeForce RTX 4090: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX 4000 Ada Generation vs NVIDIA A100 80GB PCIe: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX A4000 vs NVIDIA L4: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX A4000 vs NVIDIA GeForce RTX 3090: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX A4000 vs NVIDIA RTX PRO 4500 Blackwell: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX A4000 vs NVIDIA A40: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX A4000 vs NVIDIA RTX A6000: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX A4000 vs NVIDIA GeForce RTX 4090: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA RTX A4000 vs NVIDIA A100 80GB PCIe: first difference at 73728; predicted 73728; equal after it 0.0000  held
+   NVIDIA L4 vs NVIDIA GeForce RTX 3090: first difference at 89088; predicted 89088; equal after it 0.0000  held
+   NVIDIA L4 vs NVIDIA RTX PRO 4500 Blackwell: first difference at 89088; predicted 89088; equal after it 0.0000  held
+   NVIDIA L4 vs NVIDIA A40: first difference at 89088; predicted 89088; equal after it 0.0000  held
+   NVIDIA L4 vs NVIDIA RTX A6000: first difference at 89088; predicted 89088; equal after it 0.0000  held
+   NVIDIA L4 vs NVIDIA GeForce RTX 4090: first difference at 89088; predicted 89088; equal after it 0.0000  held
+   NVIDIA L4 vs NVIDIA A100 80GB PCIe: first difference at 89088; predicted 89088; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3090 vs NVIDIA RTX PRO 4500 Blackwell: first difference at none (identical); predicted none; equal after it nan  held
+   NVIDIA GeForce RTX 3090 vs NVIDIA A40: first difference at 125952; predicted 125952; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3090 vs NVIDIA RTX A6000: first difference at 125952; predicted 125952; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3090 vs NVIDIA GeForce RTX 4090: first difference at 125952; predicted 125952; equal after it 0.0000  held
+   NVIDIA GeForce RTX 3090 vs NVIDIA A100 80GB PCIe: first difference at 125952; predicted 125952; equal after it 0.0000  held
+   NVIDIA RTX PRO 4500 Blackwell vs NVIDIA A40: first difference at 125952; predicted 125952; equal after it 0.0000  held
+   NVIDIA RTX PRO 4500 Blackwell vs NVIDIA RTX A6000: first difference at 125952; predicted 125952; equal after it 0.0000  held
+   NVIDIA RTX PRO 4500 Blackwell vs NVIDIA GeForce RTX 4090: first difference at 125952; predicted 125952; equal after it 0.0000  held
+   NVIDIA RTX PRO 4500 Blackwell vs NVIDIA A100 80GB PCIe: first difference at 125952; predicted 125952; equal after it 0.0000  held
+   NVIDIA A40 vs NVIDIA RTX A6000: first difference at none (identical); predicted none; equal after it nan  held
+   NVIDIA A40 vs NVIDIA GeForce RTX 4090: first difference at 129024; predicted 129024; equal after it 0.0000  held
+   NVIDIA A40 vs NVIDIA A100 80GB PCIe: first difference at 129024; predicted 129024; equal after it 0.0000  held
+   NVIDIA RTX A6000 vs NVIDIA GeForce RTX 4090: first difference at 129024; predicted 129024; equal after it 0.0000  held
+   NVIDIA RTX A6000 vs NVIDIA A100 80GB PCIe: first difference at 129024; predicted 129024; equal after it 0.0000  held
+   NVIDIA GeForce RTX 4090 vs NVIDIA A100 80GB PCIe: first difference at 196608; predicted 196608; equal after it 0.0000  held
+
+Summary: 12 GPUs, 66 pairs; 858 pairwise predictions tested, 858 held, 0 failed

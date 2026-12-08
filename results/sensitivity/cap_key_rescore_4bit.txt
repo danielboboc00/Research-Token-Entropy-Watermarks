@@ -1,0 +1,42 @@
+KGW cap under the run key and other keys on fixed texts (cap_key_rescore.py); on-language prompts, theory_check's language rule; joint OLS per SD, n = languages
+
+=== 1.5B 4-bit (q15_4bit_B,q15_4bit_ext_B; branch wm; 1420 prompts, 15 languages; run key + 20 other keys)
+  check: G0 under the run key vs sample_level.csv, max |difference| 5.3e-08 (should be 0)
+           fertility       S  cap run key  other keys mean  SD over keys     min     max  run key z
+language                                                                                           
+English       1.2790  0.7888       0.2698           0.2731        0.0047  0.2631  0.2799    -0.6840
+Spanish       1.6247  0.7948       0.2658           0.2640        0.0033  0.2562  0.2703     0.5522
+French        1.7068  0.7928       0.2660           0.2651        0.0037  0.2566  0.2718     0.2305
+Dutch         1.8654  0.8502       0.3172           0.3186        0.0049  0.3099  0.3266    -0.2783
+German        1.9530  0.8225       0.2934           0.2926        0.0022  0.2898  0.2977     0.3333
+Swedish       2.0849  0.8678       0.3245           0.3326        0.0030  0.3251  0.3383    -2.7380
+Romanian      2.1394  0.8263       0.2934           0.2984        0.0042  0.2917  0.3053    -1.1907
+Russian       2.5082  0.7889       0.2657           0.2676        0.0018  0.2649  0.2704    -1.0370
+Polish        2.5205  0.8326       0.3078           0.3054        0.0032  0.2986  0.3115     0.7159
+Turkish       2.5295  0.8301       0.3007           0.2997        0.0026  0.2941  0.3038     0.3604
+Bulgarian     2.8837  0.8569       0.3236           0.3268        0.0039  0.3206  0.3350    -0.8082
+Czech         2.8896  0.8343       0.3048           0.3040        0.0044  0.2983  0.3118     0.1759
+Hungarian     3.0368  0.8528       0.3267           0.3250        0.0044  0.3183  0.3337     0.3889
+Finnish       3.3516  0.8494       0.3209           0.3241        0.0036  0.3168  0.3342    -0.8934
+Ukrainian     3.6829  0.8204       0.3028           0.3006        0.0046  0.2945  0.3120     0.4813
+  SD of cap across languages under one key: median 0.0237; SD over keys within a language: rms 0.0037 (2% of the cross-language variance)
+  two keys give a language the same cap offset? r between keys across languages: median -0.08 (IQR -0.24 .. +0.12)
+  does G0 see cap's offset? r(cap offset, G0 offset) across languages under one key: run key -0.71, all keys median -0.79 (range -0.91 .. -0.60)
+  fertility per SD on cap with S:
+    cap alone         : run key +0.0036 (p 0.0069); other keys median +0.0021, SD 0.0013, range +0.0003 .. +0.0053; p < .05 under 4/20; run key rank 18 of 21
+    with G0 (same key): run key +0.0031 (p 0.023); other keys median +0.0023, SD 0.0013, range +0.0006 .. +0.0065; p < .05 under 7/20; run key rank 17 of 21
+    cap averaged over all 21 keys: fertility +0.0023 (p 0.053)
+  fertility per SD on cap with H:
+    cap alone         : run key +0.0064 (p 0.018); other keys median +0.0052, SD 0.0013, range +0.0033 .. +0.0083; p < .05 under 5/20; run key rank 17 of 21
+    with G0 (same key): run key +0.0069 (p 0.022); other keys median +0.0053, SD 0.0020, range +0.0028 .. +0.0110; p < .05 under 3/20; run key rank 18 of 21
+    cap averaged over all 21 keys: fertility +0.0054 (p 0.055)
+  for comparison, r(fertility, G0) under each key: run key -0.38; other keys median -0.11, range -0.62 .. +0.81
+  slope of cap offset on G0 offset under one key: run key -0.22, other keys median -0.29; rms offset over the other keys: G0 0.0101, cap 0.0036
+  fertility coefficient with S = key-free part + key's offset part:
+    run key: +0.0023 + +0.0012; with G0 (same key): +0.0026 + +0.0005
+    other keys: offset part SD 0.0013, with G0 0.0008; key-free part with G0 median +0.0023, SD 0.0007, range +0.0018 .. +0.0052
+    two of the other keys differ by (cap alone): |difference| median 0.0012, 95th percentile 0.0037, max 0.0050
+  fertility coefficient with H = key-free part + key's offset part:
+    run key: +0.0054 + +0.0010; with G0 (same key): +0.0066 + +0.0003
+    other keys: offset part SD 0.0013, with G0 0.0007; key-free part with G0 median +0.0054, SD 0.0015, range +0.0034 .. +0.0099
+    two of the other keys differ by (cap alone): |difference| median 0.0013, 95th percentile 0.0036, max 0.0049

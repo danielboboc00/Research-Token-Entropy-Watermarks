@@ -1,0 +1,31 @@
+KGW cap offsets of one key across sets (cap_key_rescore.py compare; branch wm). Offset = cap under a key minus the mean over the 21 keys, per language; 15 languages in every set; on-language prompts
+
+=== lap 0.5B
+  fertility per SD on cap with S: key-free part (cap averaged over the keys) +0.0005 (p 0.56); key's part: run key -0.0014, other keys SD 0.0015
+  fertility per SD on cap with H: key-free part (cap averaged over the keys) +0.0048 (p 0.11); key's part: run key -0.0014, other keys SD 0.0014
+
+=== lap 1.5B
+  fertility per SD on cap with S: key-free part (cap averaged over the keys) -0.0014 (p 0.25); key's part: run key -0.0012, other keys SD 0.0013
+  fertility per SD on cap with H: key-free part (cap averaged over the keys) +0.0016 (p 0.58); key's part: run key -0.0011, other keys SD 0.0013
+
+=== lap 1.5B 4-bit
+  fertility per SD on cap with S: key-free part (cap averaged over the keys) +0.0004 (p 0.79); key's part: run key -0.0017, other keys SD 0.0015
+  fertility per SD on cap with H: key-free part (cap averaged over the keys) +0.0038 (p 0.19); key's part: run key -0.0016, other keys SD 0.0015
+
+--- lap 0.5B against lap 1.5B
+  r between the two sets' cap offsets under the same key: run key +0.82; other keys median +0.89, range +0.62 .. +0.98
+  under two different keys (null): median -0.03, 95% range -0.57 .. +0.53
+  key's part of the fertility coefficient with S, over the 21 keys: r = +0.92 (Spearman +0.87); run key -0.0014 / -0.0012
+  key's part of the fertility coefficient with H, over the 21 keys: r = +0.93 (Spearman +0.88); run key -0.0014 / -0.0011
+
+--- lap 0.5B against lap 1.5B 4-bit
+  r between the two sets' cap offsets under the same key: run key +0.72; other keys median +0.91, range +0.66 .. +0.97
+  under two different keys (null): median -0.03, 95% range -0.57 .. +0.52
+  key's part of the fertility coefficient with S, over the 21 keys: r = +0.93 (Spearman +0.93); run key -0.0014 / -0.0017
+  key's part of the fertility coefficient with H, over the 21 keys: r = +0.94 (Spearman +0.92); run key -0.0014 / -0.0016
+
+--- lap 1.5B against lap 1.5B 4-bit
+  r between the two sets' cap offsets under the same key: run key +0.81; other keys median +0.91, range +0.78 .. +0.96
+  under two different keys (null): median -0.05, 95% range -0.60 .. +0.57
+  key's part of the fertility coefficient with S, over the 21 keys: r = +0.92 (Spearman +0.84); run key -0.0012 / -0.0017
+  key's part of the fertility coefficient with H, over the 21 keys: r = +0.92 (Spearman +0.87); run key -0.0011 / -0.0016

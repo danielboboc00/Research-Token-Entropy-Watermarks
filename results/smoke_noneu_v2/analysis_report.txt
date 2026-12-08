@@ -1,0 +1,61 @@
+RUN results/smoke_noneu_v2  |  design B  |  model Qwen/Qwen2.5-1.5B-Instruct
+
+================ KGW
+  on-language (both branches): Hindi 75%, Indonesian 88%
+
+  --- ALL ROWS: 16 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Hindi         8   0.274 [0.208, 0.341]  199.0    6.72  4.81   5.00
+  Indonesian    8   0.291 [0.243, 0.338]  198.8    9.49  2.15   2.04
+  languages differ?  ANOVA F = 0.22, p = 0.646;  Kruskal-Wallis H = 0.07, p = 0.793
+  within-language  gap ~ fert_unwm     r = -0.391  p = 0.149   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.179  p = 0.523   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +nan  p = nan   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Hindi         0.4937     0.689   0.0% 100.0%   0.768      55.6     11.1
+  Indonesian    0.4885     0.505   0.0% 100.0%   0.779      51.3     25.1
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 13 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Hindi         6   0.282 [0.200, 0.364]  199.0    6.21  4.81   4.82
+  Indonesian    7   0.294 [0.237, 0.350]  198.7    9.50  2.15   2.04
+  languages differ?  ANOVA F = 0.09, p = 0.774;  Kruskal-Wallis H = 0.05, p = 0.830
+  within-language  gap ~ fert_unwm     r = -0.289  p = 0.362   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.153  p = 0.635   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +nan  p = nan   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Hindi         0.4883     0.566   0.0% 100.0%   0.770      54.7     11.3
+  Indonesian    0.4858     0.475   0.0% 100.0%   0.779      51.3     25.1
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): Hindi +0.0019, Indonesian +0.0028
+
+================ Unigram
+  on-language (both branches): Hindi 75%, Indonesian 88%
+
+  --- ALL ROWS: 16 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Hindi         8   0.259 [0.202, 0.316]  199.6    6.72  4.81   5.00
+  Indonesian    8   0.260 [0.224, 0.297]  199.9    9.49  2.15   2.04
+  languages differ?  ANOVA F = 0.00, p = 0.966;  Kruskal-Wallis H = 0.00, p = 1.000
+  within-language  gap ~ fert_unwm     r = +0.168  p = 0.549   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.263  p = 0.344   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +nan  p = nan   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Hindi         0.5244     0.166   0.0% 100.0%   0.783      49.8     10.0
+  Indonesian    0.4802     0.113   0.0% 100.0%   0.740      69.2     33.9
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 13 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Hindi         6   0.256 [0.183, 0.328]  199.7    6.21  4.81   4.82
+  Indonesian    7   0.269 [0.233, 0.305]  199.9    9.50  2.15   2.04
+  languages differ?  ANOVA F = 0.19, p = 0.669;  Kruskal-Wallis H = 0.08, p = 0.775
+  within-language  gap ~ fert_unwm     r = +0.339  p = 0.281   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.302  p = 0.34   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +nan  p = nan   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Hindi         0.5300     0.154   0.0% 100.0%   0.786      49.1     10.2
+  Indonesian    0.4738     0.043   0.0% 100.0%   0.743      67.9     33.3
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): Hindi +0.0035, Indonesian +0.0008

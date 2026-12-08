@@ -1,0 +1,231 @@
+RUN results/q05_B  |  design B  |  model Qwen/Qwen2.5-0.5B-Instruct
+
+================ KGW
+  on-language (both branches): English 99%, German 97%, Romanian 95%, Hungarian 94%, Finnish 82%, Turkish 91%, Spanish 100%, French 96%, Dutch 94%, Swedish 94%, Polish 96%, Czech 93%, Croatian 0%, Bulgarian 69%, Russian 95%, Ukrainian 93%
+
+  --- ALL ROWS: 1600 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English     100   0.288 [0.278, 0.298]  198.9   11.36  1.28   1.18
+  German      100   0.290 [0.280, 0.300]  197.3   20.06  1.95   1.92
+  Romanian    100   0.291 [0.281, 0.300]  196.4   21.44  2.14   2.30
+  Hungarian   100   0.327 [0.315, 0.338]  196.7   23.64  3.03   3.09
+  Finnish     100   0.306 [0.296, 0.317]  196.8   21.70  3.35   3.33
+  Turkish     100   0.294 [0.283, 0.304]  197.3   23.49  2.53   2.48
+  Spanish     100   0.284 [0.274, 0.295]  198.1   12.49  1.62   1.55
+  French      100   0.261 [0.251, 0.271]  197.6   13.14  1.71   1.67
+  Dutch       100   0.313 [0.303, 0.324]  197.3   25.05  1.87   1.97
+  Swedish     100   0.331 [0.321, 0.341]  196.6   34.59  2.08   2.03
+  Polish      100   0.313 [0.303, 0.323]  197.1   23.68  2.52   2.62
+  Czech       100   0.298 [0.287, 0.308]  197.7   18.60  2.89   3.13
+  Croatian    100   0.329 [0.320, 0.338]  197.1   32.63  2.51   2.74
+  Bulgarian   100   0.321 [0.311, 0.332]  196.9   24.53  2.88   3.15
+  Russian     100   0.279 [0.269, 0.290]  198.1   12.19  2.51   2.51
+  Ukrainian   100   0.315 [0.305, 0.324]  197.1   19.80  3.68   3.90
+  languages differ?  ANOVA F = 15.20, p = 0.000;  Kruskal-Wallis H = 194.21, p = 0.000
+    vs English  German     diff +0.002  p_holm 1.000  Hedges g +0.04 [-0.24, +0.32]
+    vs English  Romanian   diff +0.003  p_holm 1.000  Hedges g +0.06 [-0.22, +0.34]
+    vs English  Hungarian  diff +0.039  p_holm 0.000  Hedges g +0.72 [+0.44, +1.01]
+    vs English  Finnish    diff +0.019  p_holm 0.089  Hedges g +0.35 [+0.07, +0.63]
+    vs English  Turkish    diff +0.006  p_holm 1.000  Hedges g +0.11 [-0.16, +0.39]
+    vs English  Spanish    diff -0.003  p_holm 1.000  Hedges g -0.07 [-0.34, +0.21]
+    vs English  French     diff -0.027  p_holm 0.003  Hedges g -0.52 [-0.80, -0.24]
+    vs English  Dutch      diff +0.026  p_holm 0.004  Hedges g +0.50 [+0.22, +0.78]
+    vs English  Swedish    diff +0.043  p_holm 0.000  Hedges g +0.84 [+0.55, +1.13]
+    vs English  Polish     diff +0.025  p_holm 0.005  Hedges g +0.49 [+0.21, +0.77]
+    vs English  Czech      diff +0.010  p_holm 1.000  Hedges g +0.19 [-0.09, +0.47]
+    vs English  Croatian   diff +0.041  p_holm 0.000  Hedges g +0.86 [+0.57, +1.15]
+    vs English  Bulgarian  diff +0.034  p_holm 0.000  Hedges g +0.64 [+0.36, +0.93]
+    vs English  Russian    diff -0.009  p_holm 1.000  Hedges g -0.17 [-0.45, +0.11]
+    vs English  Ukrainian  diff +0.027  p_holm 0.002  Hedges g +0.55 [+0.27, +0.83]
+  fertility, language level: r = +0.48 [-0.02, +0.79], p = 0.059  (n = 16 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = +0.011  p = 0.658   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.006  p = 0.82   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = -0.045  p = 0.0763   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5092     0.033   0.0% 100.0%   0.797      45.3     38.3
+  German        0.4967     0.376   0.0% 100.0%   0.787      48.7     25.3
+  Romanian      0.5047     0.173   0.0% 100.0%   0.796      45.8     19.9
+  Hungarian     0.4954     0.294   1.0% 100.0%   0.822      38.6     12.5
+  Finnish       0.5177     0.000   0.0% 100.0%   0.824      38.1     11.5
+  Turkish       0.5016     0.701   0.0% 100.0%   0.795      45.9     18.5
+  Spanish       0.4850     0.000   0.0%  99.0%   0.769      55.1     35.5
+  French        0.5053     0.156   0.0% 100.0%   0.766      56.3     33.8
+  Dutch         0.4827     0.000   0.0% 100.0%   0.796      45.6     23.2
+  Swedish       0.5112     0.012   0.0% 100.0%   0.842      34.2     16.8
+  Polish        0.4876     0.002   0.0% 100.0%   0.801      44.3     16.9
+  Czech         0.5039     0.352   0.0% 100.0%   0.802      44.0     14.0
+  Croatian      0.4966     0.373   0.0% 100.0%   0.826      37.7     13.8
+  Bulgarian     0.5046     0.313   0.0% 100.0%   0.826      37.6     11.9
+  Russian       0.4973     0.482   0.0% 100.0%   0.776      52.3     20.9
+  Ukrainian     0.4776     0.000   0.0% 100.0%   0.792      46.9     12.0
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 1388 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English      99   0.288 [0.278, 0.298]  198.9   11.37  1.28   1.18
+  German       97   0.289 [0.278, 0.299]  197.3   20.19  1.95   1.93
+  Romanian     95   0.293 [0.283, 0.303]  196.4   21.76  2.14   2.30
+  Hungarian    94   0.326 [0.314, 0.338]  196.7   23.73  3.03   3.11
+  Finnish      82   0.313 [0.301, 0.325]  197.1   21.70  3.35   3.36
+  Turkish      91   0.294 [0.283, 0.305]  197.3   23.02  2.53   2.48
+  Spanish     100   0.284 [0.274, 0.295]  198.1   12.49  1.62   1.55
+  French       96   0.260 [0.250, 0.271]  197.5   13.17  1.71   1.67
+  Dutch        94   0.315 [0.305, 0.326]  197.4   25.16  1.87   1.97
+  Swedish      94   0.332 [0.322, 0.343]  196.5   33.97  2.08   2.03
+  Polish       96   0.312 [0.302, 0.323]  197.1   23.54  2.52   2.62
+  Czech        93   0.296 [0.285, 0.307]  197.7   18.70  2.89   3.12
+  Bulgarian    69   0.321 [0.308, 0.334]  196.8   23.42  2.88   3.17
+  Russian      95   0.280 [0.270, 0.290]  198.0   12.17  2.51   2.50
+  Ukrainian    93   0.315 [0.305, 0.325]  197.1   19.38  3.68   3.90
+  languages differ?  ANOVA F = 13.65, p = 0.000;  Kruskal-Wallis H = 162.47, p = 0.000
+    vs English  German     diff +0.001  p_holm 1.000  Hedges g +0.02 [-0.26, +0.30]
+    vs English  Romanian   diff +0.005  p_holm 1.000  Hedges g +0.11 [-0.18, +0.39]
+    vs English  Hungarian  diff +0.039  p_holm 0.000  Hedges g +0.71 [+0.42, +1.00]
+    vs English  Finnish    diff +0.025  p_holm 0.010  Hedges g +0.49 [+0.19, +0.78]
+    vs English  Turkish    diff +0.006  p_holm 1.000  Hedges g +0.12 [-0.17, +0.40]
+    vs English  Spanish    diff -0.003  p_holm 1.000  Hedges g -0.06 [-0.34, +0.21]
+    vs English  French     diff -0.027  p_holm 0.002  Hedges g -0.53 [-0.82, -0.25]
+    vs English  Dutch      diff +0.027  p_holm 0.002  Hedges g +0.54 [+0.25, +0.83]
+    vs English  Swedish    diff +0.045  p_holm 0.000  Hedges g +0.87 [+0.58, +1.17]
+    vs English  Polish     diff +0.024  p_holm 0.008  Hedges g +0.48 [+0.19, +0.76]
+    vs English  Czech      diff +0.008  p_holm 1.000  Hedges g +0.16 [-0.12, +0.45]
+    vs English  Bulgarian  diff +0.033  p_holm 0.001  Hedges g +0.63 [+0.31, +0.94]
+    vs English  Russian    diff -0.008  p_holm 1.000  Hedges g -0.15 [-0.43, +0.13]
+    vs English  Ukrainian  diff +0.027  p_holm 0.002  Hedges g +0.55 [+0.26, +0.83]
+  fertility, language level: r = +0.51 [-0.00, +0.81], p = 0.052  (n = 15 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = +0.006  p = 0.837   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.010  p = 0.715   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +0.019  p = 0.476   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5096     0.026   0.0% 100.0%   0.797      45.2     38.2
+  German        0.4971     0.456   0.0% 100.0%   0.786      48.9     25.3
+  Romanian      0.5038     0.283   0.0% 100.0%   0.797      45.4     19.8
+  Hungarian     0.4956     0.333   1.1% 100.0%   0.822      38.6     12.4
+  Finnish       0.5171     0.000   0.0% 100.0%   0.830      36.7     10.9
+  Turkish       0.5010     0.821   0.0% 100.0%   0.795      46.0     18.6
+  Spanish       0.4850     0.000   0.0%  99.0%   0.769      55.1     35.5
+  French        0.5058     0.128   0.0% 100.0%   0.766      56.4     33.9
+  Dutch         0.4824     0.000   0.0% 100.0%   0.798      45.2     22.9
+  Swedish       0.5094     0.036   0.0% 100.0%   0.842      34.2     16.9
+  Polish        0.4881     0.004   0.0% 100.0%   0.800      44.4     16.9
+  Czech         0.5053     0.217   0.0% 100.0%   0.801      44.0     14.1
+  Bulgarian     0.5052     0.355   0.0% 100.0%   0.826      37.6     11.9
+  Russian       0.4957     0.265   0.0% 100.0%   0.776      52.6     21.0
+  Ukrainian     0.4771     0.000   0.0% 100.0%   0.792      47.0     12.0
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): English +0.0003, German +0.0073, Romanian +0.0151, Hungarian +0.0142, Finnish +0.0133, Turkish +0.0133, Spanish +0.0035, French +0.0038, Dutch +0.0114, Swedish +0.0171, Polish +0.0153, Czech +0.0106, Croatian +0.0177, Bulgarian +0.0174, Russian +0.0039, Ukrainian +0.0140
+
+================ Unigram
+  on-language (both branches): English 98%, German 96%, Romanian 93%, Hungarian 94%, Finnish 83%, Turkish 87%, Spanish 100%, French 96%, Dutch 95%, Swedish 93%, Polish 95%, Czech 93%, Croatian 0%, Bulgarian 73%, Russian 97%, Ukrainian 96%
+
+  --- ALL ROWS: 1600 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English     100   0.286 [0.277, 0.296]  199.7   11.36  1.28   1.18
+  German      100   0.292 [0.283, 0.301]  198.3   20.06  1.95   1.92
+  Romanian    100   0.295 [0.285, 0.305]  197.9   21.44  2.14   2.30
+  Hungarian   100   0.348 [0.336, 0.359]  197.6   23.64  3.03   3.09
+  Finnish     100   0.330 [0.320, 0.340]  197.9   21.70  3.35   3.33
+  Turkish     100   0.292 [0.281, 0.304]  198.0   23.49  2.53   2.48
+  Spanish     100   0.280 [0.269, 0.290]  199.6   12.49  1.62   1.55
+  French      100   0.286 [0.275, 0.296]  199.1   13.14  1.71   1.67
+  Dutch       100   0.293 [0.282, 0.304]  198.9   25.05  1.87   1.97
+  Swedish     100   0.349 [0.340, 0.359]  197.8   34.59  2.08   2.03
+  Polish      100   0.318 [0.308, 0.329]  198.4   23.68  2.52   2.62
+  Czech       100   0.327 [0.316, 0.337]  198.4   18.60  2.89   3.13
+  Croatian    100   0.380 [0.368, 0.393]  197.8   32.63  2.51   2.74
+  Bulgarian   100   0.343 [0.333, 0.354]  197.6   24.53  2.88   3.15
+  Russian     100   0.286 [0.276, 0.296]  199.4   12.19  2.51   2.51
+  Ukrainian   100   0.316 [0.306, 0.326]  198.1   19.80  3.68   3.90
+  languages differ?  ANOVA F = 32.05, p = 0.000;  Kruskal-Wallis H = 348.95, p = 0.000
+    vs English  German     diff +0.006  p_holm 1.000  Hedges g +0.13 [-0.15, +0.41]
+    vs English  Romanian   diff +0.008  p_holm 1.000  Hedges g +0.17 [-0.11, +0.45]
+    vs English  Hungarian  diff +0.061  p_holm 0.000  Hedges g +1.12 [+0.82, +1.42]
+    vs English  Finnish    diff +0.044  p_holm 0.000  Hedges g +0.91 [+0.62, +1.20]
+    vs English  Turkish    diff +0.006  p_holm 1.000  Hedges g +0.11 [-0.17, +0.39]
+    vs English  Spanish    diff -0.007  p_holm 1.000  Hedges g -0.13 [-0.41, +0.14]
+    vs English  French     diff -0.001  p_holm 1.000  Hedges g -0.01 [-0.29, +0.26]
+    vs English  Dutch      diff +0.007  p_holm 1.000  Hedges g +0.13 [-0.15, +0.41]
+    vs English  Swedish    diff +0.063  p_holm 0.000  Hedges g +1.33 [+1.02, +1.63]
+    vs English  Polish     diff +0.032  p_holm 0.000  Hedges g +0.63 [+0.34, +0.91]
+    vs English  Czech      diff +0.040  p_holm 0.000  Hedges g +0.79 [+0.50, +1.07]
+    vs English  Croatian   diff +0.094  p_holm 0.000  Hedges g +1.68 [+1.35, +2.00]
+    vs English  Bulgarian  diff +0.057  p_holm 0.000  Hedges g +1.11 [+0.81, +1.41]
+    vs English  Russian    diff +0.000  p_holm 1.000  Hedges g +0.00 [-0.28, +0.28]
+    vs English  Ukrainian  diff +0.030  p_holm 0.000  Hedges g +0.61 [+0.33, +0.89]
+  fertility, language level: r = +0.52 [+0.04, +0.81], p = 0.037  (n = 16 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = +0.068  p = 0.00709   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.015  p = 0.557   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = -0.035  p = 0.163   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5042     0.311   0.0% 100.0%   0.790      47.4     40.1
+  German        0.4733     0.000   0.0% 100.0%   0.766      56.7     29.5
+  Romanian      0.4633     0.000   0.0% 100.0%   0.758      60.1     26.1
+  Hungarian     0.4319     0.000   0.0% 100.0%   0.779      51.2     16.6
+  Finnish       0.4797     0.000   0.0% 100.0%   0.810      41.7     12.5
+  Turkish       0.4988     0.803   0.0% 100.0%   0.791      47.3     19.0
+  Spanish       0.4968     0.415   0.0% 100.0%   0.776      52.4     33.8
+  French        0.4683     0.000   0.0% 100.0%   0.754      62.1     37.2
+  Dutch         0.5149     0.000   1.0% 100.0%   0.808      42.2     21.4
+  Swedish       0.4938     0.088   0.0% 100.0%   0.843      33.9     16.7
+  Polish        0.4752     0.000   0.0% 100.0%   0.794      46.4     17.7
+  Czech         0.3903     0.000   0.0%  94.0%   0.717      85.1     27.1
+  Croatian      0.4092     0.000   0.0% 100.0%   0.789      47.8     17.4
+  Bulgarian     0.4762     0.000   0.0% 100.0%   0.819      39.2     12.4
+  Russian       0.4728     0.000   0.0% 100.0%   0.759      59.6     23.7
+  Ukrainian     0.5093     0.009   0.0% 100.0%   0.825      37.8      9.7
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 1389 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English      98   0.285 [0.275, 0.295]  199.7   11.36  1.28   1.18
+  German       96   0.292 [0.283, 0.301]  198.3   20.34  1.95   1.94
+  Romanian     93   0.291 [0.282, 0.301]  197.8   21.58  2.14   2.30
+  Hungarian    94   0.347 [0.335, 0.359]  197.5   23.70  3.03   3.09
+  Finnish      83   0.328 [0.318, 0.339]  198.2   22.00  3.35   3.35
+  Turkish      87   0.292 [0.281, 0.304]  198.0   23.34  2.53   2.48
+  Spanish     100   0.280 [0.269, 0.290]  199.6   12.49  1.62   1.55
+  French       96   0.284 [0.273, 0.294]  199.1   13.07  1.71   1.67
+  Dutch        95   0.291 [0.281, 0.302]  198.9   25.19  1.87   1.97
+  Swedish      93   0.350 [0.340, 0.359]  197.8   33.91  2.08   2.03
+  Polish       95   0.318 [0.307, 0.328]  198.6   23.14  2.52   2.63
+  Czech        93   0.326 [0.315, 0.337]  198.4   18.45  2.89   3.16
+  Bulgarian    73   0.342 [0.329, 0.355]  197.5   24.40  2.88   3.13
+  Russian      97   0.286 [0.275, 0.296]  199.5   12.16  2.51   2.50
+  Ukrainian    96   0.317 [0.307, 0.327]  198.0   19.49  3.68   3.91
+  languages differ?  ANOVA F = 22.07, p = 0.000;  Kruskal-Wallis H = 244.68, p = 0.000
+    vs English  German     diff +0.007  p_holm 1.000  Hedges g +0.15 [-0.13, +0.44]
+    vs English  Romanian   diff +0.006  p_holm 1.000  Hedges g +0.14 [-0.15, +0.42]
+    vs English  Hungarian  diff +0.062  p_holm 0.000  Hedges g +1.17 [+0.86, +1.48]
+    vs English  Finnish    diff +0.043  p_holm 0.000  Hedges g +0.91 [+0.60, +1.21]
+    vs English  Turkish    diff +0.007  p_holm 1.000  Hedges g +0.15 [-0.14, +0.43]
+    vs English  Spanish    diff -0.006  p_holm 1.000  Hedges g -0.11 [-0.39, +0.17]
+    vs English  French     diff -0.001  p_holm 1.000  Hedges g -0.02 [-0.31, +0.26]
+    vs English  Dutch      diff +0.006  p_holm 1.000  Hedges g +0.13 [-0.16, +0.41]
+    vs English  Swedish    diff +0.065  p_holm 0.000  Hedges g +1.37 [+1.06, +1.69]
+    vs English  Polish     diff +0.033  p_holm 0.000  Hedges g +0.65 [+0.36, +0.94]
+    vs English  Czech      diff +0.041  p_holm 0.000  Hedges g +0.80 [+0.51, +1.10]
+    vs English  Bulgarian  diff +0.057  p_holm 0.000  Hedges g +1.10 [+0.77, +1.42]
+    vs English  Russian    diff +0.001  p_holm 1.000  Hedges g +0.01 [-0.27, +0.30]
+    vs English  Ukrainian  diff +0.032  p_holm 0.000  Hedges g +0.66 [+0.37, +0.95]
+  fertility, language level: r = +0.63 [+0.17, +0.86], p = 0.012  (n = 15 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = +0.011  p = 0.681   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.002  p = 0.945   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = -0.004  p = 0.895   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5047     0.258   0.0% 100.0%   0.790      47.6     40.3
+  German        0.4727     0.000   0.0% 100.0%   0.765      57.0     29.3
+  Romanian      0.4614     0.000   0.0% 100.0%   0.753      62.6     27.2
+  Hungarian     0.4311     0.000   0.0% 100.0%   0.778      51.7     16.7
+  Finnish       0.4871     0.001   0.0% 100.0%   0.815      40.2     12.0
+  Turkish       0.5008     0.867   0.0% 100.0%   0.793      46.5     18.8
+  Spanish       0.4968     0.415   0.0% 100.0%   0.776      52.4     33.8
+  French        0.4691     0.000   0.0% 100.0%   0.753      62.6     37.5
+  Dutch         0.5169     0.000   1.1% 100.0%   0.808      42.0     21.3
+  Swedish       0.4931     0.072   0.0% 100.0%   0.843      34.0     16.8
+  Polish        0.4752     0.000   0.0% 100.0%   0.793      46.6     17.7
+  Czech         0.3888     0.000   0.0%  93.5%   0.715      86.5     27.4
+  Bulgarian     0.4754     0.000   0.0% 100.0%   0.817      39.7     12.7
+  Russian       0.4715     0.000   0.0% 100.0%   0.757      60.4     24.2
+  Ukrainian     0.5092     0.011   0.0% 100.0%   0.826      37.6      9.6
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): English +0.0003, German +0.0060, Romanian +0.0121, Hungarian +0.0099, Finnish +0.0096, Turkish +0.0090, Spanish +0.0023, French +0.0024, Dutch +0.0087, Swedish +0.0120, Polish +0.0100, Czech +0.0102, Croatian +0.0107, Bulgarian +0.0151, Russian +0.0033, Ukrainian +0.0110

@@ -1,0 +1,33 @@
+RUN results/smoke_sid  |  design B  |  model Qwen/Qwen2.5-1.5B-Instruct
+
+================ SynthID
+  on-language (both branches): English 88%, Romanian 88%
+
+  --- ALL ROWS: 16 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English       8   0.076 [0.068, 0.085]  195.9    8.35  1.39   1.21
+  Romanian      8   0.086 [0.074, 0.098]  191.5   11.20  2.08   2.14
+  languages differ?  ANOVA F = 2.51, p = 0.136;  Kruskal-Wallis H = 1.86, p = 0.172
+    vs English  Romanian   diff +0.010  p_holm 0.138  Hedges g +0.75 [-0.27, +1.76]
+  within-language  gap ~ fert_unwm     r = -0.018  p = 0.949   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.082  p = 0.773   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +0.309  p = 0.263   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5011     0.652   0.0% 100.0%   0.577     667.9    554.3
+  Romanian      0.4980     0.408   0.0% 100.0%   0.584     564.8    264.0
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 14 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  English       7   0.077 [0.068, 0.087]  196.0    8.11  1.39   1.19
+  Romanian      7   0.084 [0.071, 0.098]  190.9   11.81  2.08   2.17
+  languages differ?  ANOVA F = 1.03, p = 0.331;  Kruskal-Wallis H = 0.69, p = 0.406
+    vs English  Romanian   diff +0.007  p_holm 0.333  Hedges g +0.51 [-0.56, +1.57]
+  within-language  gap ~ fert_unwm     r = +0.751  p = 0.00308   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.115  p = 0.709   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +0.007  p = 0.983   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  English       0.5003     0.899   0.0% 100.0%   0.578     662.6    556.6
+  Romanian      0.4994     0.797   0.0% 100.0%   0.584     572.1    263.2
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): English +0.0037, Romanian +0.0056

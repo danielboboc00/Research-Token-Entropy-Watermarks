@@ -1,0 +1,26 @@
+THEORY CHECK, KGW (gamma 0.5, delta 2.0): Shannon entropy H vs spike entropy S; Kirchenbauer et al.'s lower bound
+bound: G >= gamma alpha S / (1 + (alpha - 1) gamma) = 0.8808 S; spike modulus z = 0.7616
+H, S: unwatermarked branch (pre-treatment); Sw: S on the watermarked path (for the bound). Language level, n = languages; joint OLS per SD.
+
+=== 1.5B  (main_B,ext_B; 15 languages)   r(H, S) = +0.95
+  G     : r(H) +0.85 (p = 4.9e-05), r(S) +0.93 (p = 4.3e-07) | joint: fertility -0.0021 (p = 0.45), S +0.0225 (p = 2e-06)
+  G - pu: r(H) +0.91 (p = 2.7e-06), r(S) +0.98 (p = 5.5e-10) | joint: fertility +0.0021 (p = 0.14), S +0.0190 (p = 5.5e-09)
+  cap   : r(H) +0.92 (p = 1.7e-06), r(S) +0.98 (p = 1.1e-10) | joint: fertility +0.0019 (p = 0.13), S +0.0195 (p = 1.2e-09)
+  bound: mean G 0.7841, mean bound 0.7227; G - bound +0.0457 (Ukrainian) .. +0.0756 (Finnish); G / bound 1.063 .. 1.103; violated in 0/15
+
+=== 1.5B T0.7  (t07_B; 15 languages)   r(H, S) = +0.98   [T = 0.7: effective delta 2.86, bound 0.9457 S]
+  G     : r(H) +0.84 (p = 7.8e-05), r(S) +0.87 (p = 2.3e-05) | joint: fertility -0.0020 (p = 0.62), S +0.0232 (p = 6.1e-05)
+  G - pu: r(H) +0.93 (p = 4.7e-07), r(S) +0.96 (p = 1.4e-08) | joint: fertility +0.0012 (p = 0.46), S +0.0178 (p = 1.1e-07)
+  cap   : r(H) +0.93 (p = 6.5e-07), r(S) +0.96 (p = 8.1e-09) | joint: fertility +0.0006 (p = 0.73), S +0.0190 (p = 7e-08)
+  bound: mean G 0.7679, mean bound 0.6624; G - bound +0.0783 (Ukrainian) .. +0.1284 (Finnish); G / bound 1.118 .. 1.192; violated in 0/15
+
+pooled over 30 (model, language) points; model dummies with reference 1.5B; offset of 1.5B T0.7 at equal predictor against all other points:
+  G      on H: R^2 0.363;  model dummies F = 22.58, p = 5.9e-05;  1.5B T0.7 offset +0.0649 (SE 0.0137, p = 5.9e-05)
+  G      on S: R^2 0.333;  model dummies F = 66.43, p = 9.4e-09;  1.5B T0.7 offset +0.1062 (SE 0.0130, p = 9.4e-09)
+  G - pu on H: R^2 0.556;  model dummies F = 36.55, p = 1.9e-06;  1.5B T0.7 offset +0.0522 (SE 0.0086, p = 1.9e-06)
+  G - pu on S: R^2 0.515;  model dummies F = 205.00, p = 3.9e-14;  1.5B T0.7 offset +0.0866 (SE 0.0060, p = 3.9e-14)
+  cap    on H: R^2 0.627;  model dummies F = 31.10, p = 6.5e-06;  1.5B T0.7 offset +0.0498 (SE 0.0089, p = 6.5e-06)
+  cap    on S: R^2 0.592;  model dummies F = 203.87, p = 4.2e-14;  1.5B T0.7 offset +0.0856 (SE 0.0060, p = 4.2e-14)
+  bound over all points: violated in 0/30; G - bound +0.0457 .. +0.1284; S (watermarked path) 0.663 .. 0.863
+
+Caveat: generation samples from the top-k 50 after the bias (transformers' order) while S is computed on the full vocabulary, and the green lists come from a fixed key, not drawn at random; the bound is used as an empirical reference, not as a guarantee.

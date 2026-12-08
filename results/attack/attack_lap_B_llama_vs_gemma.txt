@@ -1,0 +1,81 @@
+=== attack comparison: llama3.2 = results/attack_lap_B, gemma3 = results/attack_lap_B_gemma3
+sources.csv identical; classes as in attack_report.py; final output of each configuration
+originals: 400 pairs, same z: True
+
+--- S: 400 texts; rows llama3.2, columns gemma3
+gemma3      detected  lost  translated  usable  All
+llama3.2                                           
+detected           0     1          12       1   14
+lost               0     8          34       0   42
+translated         0    12         250       1  263
+usable             0     0          61      20   81
+All                0    21         357      22  400
+  llama3.2: translated outputs by fastText top label: {'en': 260, 'tr': 1, 'cs': 1, 'ru': 1}
+  gemma3: translated outputs by fastText top label: {'en': 355, 'es': 1, 'id': 1}
+  outside English (n 380): usable llama3.2 16.3%, gemma3 0.5%, either 16.6%; discordant 61 / 1, exact McNemar p = 2.7e-17
+  English (n 20): sim          llama3.2  0.924  gemma3  0.943  paired t p = 0.056
+  English (n 20): word edit    llama3.2  0.772  gemma3  0.785  paired t p = 0.57
+  English (n 20): length ratio llama3.2  1.297  gemma3  0.978  paired t p = 0.0048
+  English (n 20): z after      llama3.2  1.854  gemma3  0.837  paired t p = 0.068
+  English usable: llama3.2 95%, gemma3 100%
+  per language, usable / translated / lost (share of 20):
+    language              llama3.2               gemma3
+    eng_Latn     95% /   0% /   0%   100% /   0% /   0%
+    deu_Latn     20% /  80% /   0%     0% / 100% /   0%
+    ron_Latn     40% /  55% /   5%     0% /  90% /  10%
+    hun_Latn      5% /  80% /  15%     0% /  95% /   5%
+    fin_Latn     25% /  55% /  20%     0% /  90% /  10%
+    tur_Latn      5% /  70% /  10%     0% / 100% /   0%
+    spa_Latn     50% /  40% /  10%     0% / 100% /   0%
+    fra_Latn     50% /  50% /   0%     0% / 100% /   0%
+    nld_Latn     10% /  75% /  10%     0% / 100% /   0%
+    swe_Latn      5% /  85% /  10%     0% /  90% /  10%
+    pol_Latn     10% /  65% /  20%     0% / 100% /   0%
+    ces_Latn     10% /  85% /   0%     5% /  95% /   0%
+    bul_Cyrl     15% /  70% /  10%     0% /  80% /  20%
+    rus_Cyrl      0% /  90% /  10%     0% / 100% /   0%
+    ukr_Cyrl      0% /  65% /  35%     0% /  85% /  15%
+    arb_Arab     25% /  65% /  10%     0% / 100% /   0%
+    hin_Deva      0% /  70% /  30%     0% /  65% /  35%
+    kor_Hang      5% /  75% /  10%     0% / 100% /   0%
+    vie_Latn     20% /  60% /   5%     5% /  95% /   0%
+    ind_Latn     15% /  80% /   0%     0% / 100% /   0%
+
+--- L: 400 texts; rows llama3.2, columns gemma3
+gemma3      detected  lost  translated  usable  All
+llama3.2                                           
+detected           0     0           0       0    0
+lost               0    13          89       1  103
+translated         0     1         126       1  128
+usable             0     2         148      19  169
+All                0    16         363      21  400
+  llama3.2: translated outputs by fastText top label: {'en': 124, 'sv': 1, 'ru': 1, 'es': 1}
+  gemma3: translated outputs by fastText top label: {'en': 362, 'vi': 1}
+  outside English (n 380): usable llama3.2 39.2%, gemma3 0.5%, either 39.7%; discordant 149 / 2, exact McNemar p = 8.0e-42
+  English (n 20): sim          llama3.2  0.944  gemma3  0.932  paired t p = 0.26
+  English (n 20): word edit    llama3.2  0.749  gemma3  0.835  paired t p = 0.0046
+  English (n 20): length ratio llama3.2  1.161  gemma3  1.051  paired t p = 0.063
+  English (n 20): z after      llama3.2  1.648  gemma3  1.095  paired t p = 0.16
+  English usable: llama3.2 100%, gemma3 95%
+  per language, usable / translated / lost (share of 20):
+    language              llama3.2               gemma3
+    eng_Latn    100% /   0% /   0%    95% /   0% /   5%
+    deu_Latn     50% /  30% /  20%     0% / 100% /   0%
+    ron_Latn     65% /  15% /  20%     0% /  95% /   5%
+    hun_Latn     25% /  40% /  35%     0% / 100% /   0%
+    fin_Latn     45% /  45% /  10%     0% / 100% /   0%
+    tur_Latn     45% /  20% /  35%     0% / 100% /   0%
+    spa_Latn     60% /  25% /  15%     0% / 100% /   0%
+    fra_Latn     75% /  25% /   0%     0% / 100% /   0%
+    nld_Latn     45% /  45% /  10%     0% /  95% /   5%
+    swe_Latn     20% /  75% /   5%     0% /  90% /  10%
+    pol_Latn     45% /  25% /  30%     0% / 100% /   0%
+    ces_Latn     10% /  35% /  55%     5% /  95% /   0%
+    bul_Cyrl     45% /  30% /  25%     0% /  95% /   5%
+    rus_Cyrl     20% /  45% /  35%     0% / 100% /   0%
+    ukr_Cyrl     10% /  25% /  65%     5% /  75% /  20%
+    arb_Arab     25% /  25% /  50%     0% / 100% /   0%
+    hin_Deva     25% /  15% /  60%     0% /  70% /  30%
+    kor_Hang     10% /  70% /  20%     0% / 100% /   0%
+    vie_Latn     45% /  40% /  15%     0% / 100% /   0%
+    ind_Latn     80% /  10% /  10%     0% / 100% /   0%

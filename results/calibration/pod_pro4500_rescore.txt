@@ -1,0 +1,16 @@
+RE-SCORE CALIBRATION: cal_rescore_pod_pro4500 (this machine's model on the reference texts) vs main_B
+cal_rescore_pod_pro4500: NVIDIA RTX PRO 4500 Blackwell (cuda); keys vs reference: KGW DIFFERS, Unigram MATCH
+
+tokens compared: 38137 (96 (algorithm, prompt) pairs, both branches; token_level rounds H and cap to 1e-4)
+per-token H (key-free): median |d| 2.5e-03, 99th percentile 2.2e-02, max 9.0e-02; |d| > 0.01 in 10.35% of tokens
+KGW      green flags of the realised tokens agree in 49.46%; per-token cap median |d| 8.2e-02, max 4.6e-01
+Unigram  green flags of the realised tokens agree in 100.00%; per-token cap median |d| 4.0e-04, max 1.6e-02
+
+per sample (192 rows): max |d mean_H| 1.8e-03, max |d mean_S| 1.3e-04
+KGW      watermarked reference texts: G 0.7880 under the reference key, 0.4998 as scored here
+Unigram  watermarked reference texts: G 0.7615 under the reference key, 0.7615 as scored here
+
+verdict:
+  model side: OK (median per-token |dH| 2.5e-03; expected < 1e-2 for fp16 on another GPU, 0 on the same GPU)
+  scoring path: OK (Unigram flags agree 100.00%; must be 100%)
+  KGW key: DIFFERS (flags agree 49.46%); this machine uses its own key: score its runs here, compare through G - pu and cap

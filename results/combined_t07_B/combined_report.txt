@@ -1,0 +1,98 @@
+COMBINED  results/t07_B  (on-language prompts only; outcome = watermarked G/T)
+language ID from: results/t07_B/lid.csv
+
+================ KGW  (1448 prompts, 15 languages)
+1. per language (sorted by watermarked G/T):
+                 n  fert   H natural [95% CI]  unwm G/T        wm G/T [95% CI]
+   Russian      99  2.51   0.88 [0.85, 0.92]     0.500    0.718 [0.710, 0.725]
+   Spanish     100  1.62   0.95 [0.93, 0.98]     0.495    0.733 [0.725, 0.740]
+   French       99  1.71   0.83 [0.80, 0.86]     0.499    0.738 [0.731, 0.745]
+   Ukrainian    98  3.68   1.15 [1.11, 1.19]     0.476    0.739 [0.732, 0.747]
+   English      99  1.28   0.87 [0.85, 0.90]     0.511    0.757 [0.749, 0.764]
+   Polish       98  2.52   1.23 [1.18, 1.27]     0.489    0.764 [0.756, 0.771]
+   German       97  1.95   1.21 [1.18, 1.24]     0.499    0.767 [0.760, 0.774]
+   Romanian     87  2.14   1.20 [1.16, 1.24]     0.505    0.773 [0.765, 0.781]
+   Czech        98  2.89   1.21 [1.18, 1.25]     0.499    0.776 [0.768, 0.783]
+   Turkish      96  2.53   1.20 [1.16, 1.23]     0.492    0.776 [0.767, 0.785]
+   Dutch        91  1.87   1.35 [1.31, 1.38]     0.484    0.781 [0.773, 0.788]
+   Bulgarian    93  2.88   1.27 [1.23, 1.32]     0.507    0.792 [0.786, 0.799]
+   Finnish      98  3.35   1.21 [1.17, 1.25]     0.507    0.797 [0.789, 0.805]
+   Hungarian    97  3.03   1.33 [1.29, 1.37]     0.496    0.799 [0.792, 0.807]
+   Swedish      98  2.08   1.43 [1.39, 1.47]     0.504    0.809 [0.802, 0.816]
+2. language level (n = 15 languages):
+   r(fertility, wm G/T) = +0.24 [-0.31, +0.67]  p = 0.39
+   r(entropy H, wm G/T) = +0.84 [+0.58, +0.95]  p = 7.8e-05
+   r(log ppl  , wm G/T) = +0.87 [+0.66, +0.96]  p = 2e-05
+   r(fertility, entropy H) = +0.39 [-0.15, +0.75]  p = 0.15  (collinearity check)
+   joint OLS, G/T per 1 SD:  fertility -0.0028 (SE 0.0043, p = 0.53)   entropy H +0.0229 (SE 0.0043, p = 0.00018)
+   leave one language out (15 fits):  fertility -0.0060 .. +0.0024 (min p = 0.15);  entropy H +0.0193 .. +0.0248 (max p = 0.0014)
+3. sample level (each prompt; language dummies vs natural-text entropy):
+   y ~ language:              R^2 = 0.332;  language block F = 50.87, p = 7.5e-115
+   y ~ entropy H only:        R^2 = 0.179
+   y ~ entropy H + language:  R^2 = 0.344;  language block F = 25.81, p = 1.4e-60
+4. token level, green rate raw vs standardised to the pooled entropy deciles:
+   Russian    raw 0.719   standardised 0.766
+   Spanish    raw 0.734   standardised 0.757
+   French     raw 0.740   standardised 0.765
+   Ukrainian  raw 0.737   standardised 0.743
+   English    raw 0.763   standardised 0.770
+   Polish     raw 0.764   standardised 0.765
+   German     raw 0.771   standardised 0.768
+   Romanian   raw 0.771   standardised 0.774
+   Czech      raw 0.776   standardised 0.773
+   Turkish    raw 0.778   standardised 0.770
+   Dutch      raw 0.779   standardised 0.757
+   Bulgarian  raw 0.789   standardised 0.779
+   Finnish    raw 0.800   standardised 0.796
+   Hungarian  raw 0.798   standardised 0.767
+   Swedish    raw 0.810   standardised 0.778
+   spread (max-min): raw 0.092 -> standardised 0.052;  SD across languages: raw 0.0265 -> standardised 0.0117
+   does fertility explain what entropy leaves?  r(fertility, standardised rate) = +0.09 [-0.44, +0.58], p = 0.74
+
+================ Unigram  (1449 prompts, 15 languages)
+1. per language (sorted by watermarked G/T):
+                 n  fert   H natural [95% CI]  unwm G/T        wm G/T [95% CI]
+   Czech        97  2.89   1.23 [1.19, 1.26]     0.392    0.673 [0.665, 0.681]
+   Russian      98  2.51   0.89 [0.86, 0.92]     0.467    0.713 [0.703, 0.722]
+   French       99  1.71   0.83 [0.81, 0.86]     0.492    0.718 [0.710, 0.726]
+   German       99  1.95   1.22 [1.18, 1.25]     0.464    0.722 [0.714, 0.731]
+   Spanish      99  1.62   0.96 [0.94, 0.98]     0.503    0.729 [0.722, 0.736]
+   Hungarian    98  3.03   1.33 [1.30, 1.37]     0.428    0.739 [0.730, 0.748]
+   Romanian     88  2.14   1.21 [1.17, 1.25]     0.460    0.740 [0.730, 0.750]
+   English      99  1.28   0.88 [0.85, 0.90]     0.503    0.740 [0.732, 0.749]
+   Polish       96  2.52   1.23 [1.19, 1.28]     0.478    0.755 [0.747, 0.763]
+   Finnish      98  3.35   1.21 [1.17, 1.25]     0.486    0.759 [0.751, 0.768]
+   Turkish      97  2.53   1.20 [1.17, 1.24]     0.490    0.767 [0.759, 0.776]
+   Bulgarian    92  2.88   1.27 [1.23, 1.32]     0.476    0.782 [0.773, 0.790]
+   Dutch        95  1.87   1.35 [1.31, 1.38]     0.517    0.788 [0.781, 0.795]
+   Ukrainian    96  3.68   1.15 [1.12, 1.19]     0.514    0.798 [0.790, 0.805]
+   Swedish      98  2.08   1.44 [1.40, 1.48]     0.503    0.808 [0.798, 0.817]
+2. language level (n = 15 languages):
+   r(fertility, wm G/T) = +0.19 [-0.36, +0.64]  p = 0.5
+   r(entropy H, wm G/T) = +0.50 [-0.02, +0.81]  p = 0.058
+   r(log ppl  , wm G/T) = +0.48 [-0.04, +0.80]  p = 0.07
+   r(fertility, entropy H) = +0.39 [-0.15, +0.75]  p = 0.15  (collinearity check)
+   joint OLS, G/T per 1 SD:  fertility -0.0003 (SE 0.0095, p = 0.98)   entropy H +0.0175 (SE 0.0095, p = 0.089)
+   leave one language out (15 fits):  fertility -0.0112 .. +0.0040 (min p = 0.24);  entropy H +0.0104 .. +0.0233 (max p = 0.33)
+3. sample level (each prompt; language dummies vs natural-text entropy):
+   y ~ language:              R^2 = 0.412;  language block F = 71.82, p = 3.4e-154
+   y ~ entropy H only:        R^2 = 0.081
+   y ~ entropy H + language:  R^2 = 0.419;  language block F = 59.40, p = 1.9e-131
+4. token level, green rate raw vs standardised to the pooled entropy deciles:
+   Czech      raw 0.693   standardised 0.693
+   Russian    raw 0.746   standardised 0.783
+   French     raw 0.753   standardised 0.778
+   German     raw 0.765   standardised 0.765
+   Spanish    raw 0.760   standardised 0.784
+   Hungarian  raw 0.763   standardised 0.746
+   Romanian   raw 0.761   standardised 0.761
+   English    raw 0.791   standardised 0.801
+   Polish     raw 0.788   standardised 0.786
+   Finnish    raw 0.783   standardised 0.771
+   Turkish    raw 0.799   standardised 0.788
+   Bulgarian  raw 0.806   standardised 0.783
+   Dutch      raw 0.811   standardised 0.793
+   Ukrainian  raw 0.820   standardised 0.823
+   Swedish    raw 0.830   standardised 0.802
+   spread (max-min): raw 0.137 -> standardised 0.130;  SD across languages: raw 0.0348 -> standardised 0.0298
+   does fertility explain what entropy leaves?  r(fertility, standardised rate) = -0.15 [-0.61, +0.40], p = 0.61

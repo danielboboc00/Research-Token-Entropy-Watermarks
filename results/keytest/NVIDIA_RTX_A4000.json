@@ -1,0 +1,77 @@
+{
+  "time": "2026-11-21 08:00:56",
+  "python": "3.10.22",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+  "torch": "2.10.0+cu128",
+  "transformers": "4.57.6",
+  "cuda": "12.8",
+  "hip": null,
+  "device": "cuda",
+  "cpu": "AMD EPYC 7702 64-Core Processor",
+  "ram_gib": 503.5,
+  "gpu": "NVIDIA RTX A4000",
+  "gpu_capability": "8.6",
+  "gpu_memory_gib": 15.6,
+  "nvidia_driver": "595.112.07",
+  "sms": 48,
+  "max_threads_per_sm": 1536,
+  "grid_max": 288,
+  "markllm": {
+    "Mistral-7B v0.3 (V=32768)": {
+      "KGW": "8889566baffb848d",
+      "Unigram": "adead59ed89a595a",
+      "grid": 128
+    },
+    "OPT (V=50272)": {
+      "KGW": "54a6b163a178db30",
+      "Unigram": "a928d3c39206a37d",
+      "grid": 197
+    },
+    "EuroLLM (V=128000)": {
+      "KGW": "b029089cb92c0c20",
+      "Unigram": "ed9e010d8e130031",
+      "grid": 288
+    },
+    "Llama-3 (V=128256)": {
+      "KGW": "a5120be62492664e",
+      "Unigram": "ec45bbf45484d5cc",
+      "grid": 288
+    },
+    "Qwen2.5 0.5B-3B (V=151936)": {
+      "KGW": "8339480c549f5806",
+      "Unigram": "9ba3461be4aacb8f",
+      "grid": 288
+    },
+    "Qwen2.5 7B (V=152064)": {
+      "KGW": "5375465dd6f83af9",
+      "Unigram": "cb21acceee879d93",
+      "grid": 288
+    },
+    "Gemma-2 (V=256000)": {
+      "KGW": "616ad2bb8d050d82",
+      "Unigram": "8559534f5627e97e",
+      "grid": 288
+    },
+    "Gemma-3 (V=262144)": {
+      "KGW": "64d5aea79ccf11f2",
+      "Unigram": "5b0c86d39758718f",
+      "grid": 288
+    }
+  },
+  "transformers_kgw": {
+    "lefthash_greenlists": "dab2441fa1f2e6b7",
+    "grid": 288,
+    "selfhash_table": "f9312624427b8d00",
+    "table_grid": 288
+  },
+  "transformers_synthid": {
+    "sampling_table": "cb6af87dfb841417",
+    "size": 65536,
+    "grid": 256
+  },
+  "rand_probe": {
+    "n": 524288,
+    "sha": "73c5d729783315ed",
+    "grid": 288
+  }
+}

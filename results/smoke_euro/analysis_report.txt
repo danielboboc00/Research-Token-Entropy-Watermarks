@@ -1,0 +1,69 @@
+RUN results/smoke_euro  |  design B  |  model utter-project/EuroLLM-1.7B-Instruct
+
+================ KGW
+  on-language (both branches): Romanian 100%, Swedish 88%, Ukrainian 88%
+
+  --- ALL ROWS: 24 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Romanian      8   0.244 [0.203, 0.286]  198.6    8.71  1.74   1.65
+  Swedish       8   0.263 [0.233, 0.292]  198.2   10.36  1.84   1.65
+  Ukrainian     8   0.263 [0.230, 0.295]  198.9    9.91  2.36   2.27
+  languages differ?  ANOVA F = 0.51, p = 0.605;  Kruskal-Wallis H = 1.08, p = 0.582
+  within-language  gap ~ fert_unwm     r = -0.026  p = 0.909   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.263  p = 0.238   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +0.124  p = 0.584   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Romanian      0.4965     0.794   0.0% 100.0%   0.741      69.0     41.9
+  Swedish       0.5191     0.147   0.0% 100.0%   0.782      50.4     30.6
+  Ukrainian     0.4949     0.622   0.0% 100.0%   0.757      60.4     26.5
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 22 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Romanian      8   0.244 [0.203, 0.286]  198.6    8.71  1.74   1.65
+  Swedish       7   0.267 [0.235, 0.300]  198.4    9.86  1.84   1.59
+  Ukrainian     7   0.258 [0.221, 0.296]  198.9   10.14  2.36   2.29
+  languages differ?  ANOVA F = 0.57, p = 0.576;  Kruskal-Wallis H = 1.25, p = 0.534
+  within-language  gap ~ fert_unwm     r = +0.108  p = 0.652   (unwatermarked text)
+  within-language  gap ~ perplexity    r = +0.389  p = 0.0904   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = -0.368  p = 0.11   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Romanian      0.4965     0.794   0.0% 100.0%   0.741      69.0     41.9
+  Swedish       0.5086     0.201   0.0% 100.0%   0.776      52.5     33.1
+  Ukrainian     0.4887     0.257   0.0% 100.0%   0.747      65.5     28.6
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): Romanian -0.0002, Swedish +0.0071, Ukrainian +0.0008
+
+================ Unigram
+  on-language (both branches): Romanian 100%, Swedish 88%, Ukrainian 88%
+
+  --- ALL ROWS: 24 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Romanian      8   0.235 [0.201, 0.269]  199.8    8.71  1.74   1.65
+  Swedish       8   0.248 [0.201, 0.295]  196.4   10.36  1.84   1.65
+  Ukrainian     8   0.283 [0.235, 0.332]  199.5    9.91  2.36   2.27
+  languages differ?  ANOVA F = 1.83, p = 0.185;  Kruskal-Wallis H = 3.22, p = 0.200
+  within-language  gap ~ fert_unwm     r = -0.053  p = 0.816   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.150  p = 0.505   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = -0.240  p = 0.283   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Romanian      0.5642     0.005   0.0% 100.0%   0.799      44.7     27.1
+  Swedish       0.5235     0.006   0.0% 100.0%   0.771      54.3     32.9
+  Ukrainian     0.4922     0.711   0.0% 100.0%   0.776      52.6     23.1
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 22 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Romanian      8   0.235 [0.201, 0.269]  199.8    8.71  1.74   1.65
+  Swedish       7   0.260 [0.213, 0.306]  199.3   10.54  1.84   1.71
+  Ukrainian     7   0.291 [0.237, 0.345]  199.4   10.14  2.36   2.29
+  languages differ?  ANOVA F = 2.37, p = 0.120;  Kruskal-Wallis H = 3.97, p = 0.138
+  within-language  gap ~ fert_unwm     r = -0.326  p = 0.161   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.262  p = 0.265   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +0.129  p = 0.587   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Romanian      0.5642     0.005   0.0% 100.0%   0.799      44.7     27.1
+  Swedish       0.5247     0.011   0.0% 100.0%   0.784      49.5     29.0
+  Ukrainian     0.4940     0.804   0.0% 100.0%   0.785      49.2     21.5
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): Romanian -0.0010, Swedish +0.0173, Ukrainian +0.0024

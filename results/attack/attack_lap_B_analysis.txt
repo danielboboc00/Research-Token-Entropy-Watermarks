@@ -1,0 +1,115 @@
+=== attack analysis: results/attack_lap_B
+400 texts (20 languages x 20), generator Qwen/Qwen2.5-1.5B-Instruct, paraphraser llama3.2:3b (Ollama 0.40.12), tool 5a62be6
+classes as in attack_report.py: detected / lost / translated / usable; L = detector loop, S = strategy
+
+--- 1. removal and attempts
+  S: removed 96.5% (386/400); mean z 7.94 -> 0.96
+  L: removed 100.0% (400/400); mean z 7.94 -> 1.11
+  L attempts: 1: 382, 2: 11, 3: 3, 4: 2, 5: 2
+  retried texts (18): arb_Arab 13 (z 8.0, 3 attempts, lost); bul_Cyrl 22 (z 10.8, 5 attempts, usable); deu_Latn 2 (z 9.0, 2 attempts, translated); deu_Latn 3 (z 8.0, 3 attempts, usable); eng_Latn 14 (z 8.9, 2 attempts, usable); hin_Deva 16 (z 6.7, 5 attempts, usable); ind_Latn 0 (z 8.2, 2 attempts, usable); pol_Latn 12 (z 8.4, 2 attempts, usable); spa_Latn 6 (z 7.9, 2 attempts, usable); swe_Latn 2 (z 8.8, 2 attempts, translated); swe_Latn 19 (z 8.8, 2 attempts, translated); tur_Latn 3 (z 7.9, 4 attempts, usable); tur_Latn 8 (z 8.3, 2 attempts, usable); tur_Latn 9 (z 8.4, 4 attempts, usable); tur_Latn 20 (z 6.8, 3 attempts, usable); vie_Latn 5 (z 7.7, 2 attempts, lost); vie_Latn 16 (z 8.2, 2 attempts, usable); vie_Latn 21 (z 9.0, 2 attempts, lost)
+  their z before: 8.31 against 7.92 for the others (Mann-Whitney p = 0.18)
+
+--- 2. L outcome per language, share of 20 with Wilson 95% interval
+  language             usable        translated              lost
+  eng_Latn   100% [ 84%-100%]    0% [ -0%- 16%]    0% [ -0%- 16%]
+  deu_Latn    50% [ 30%- 70%]   30% [ 15%- 52%]   20% [  8%- 42%]
+  ron_Latn    65% [ 43%- 82%]   15% [  5%- 36%]   20% [  8%- 42%]
+  hun_Latn    25% [ 11%- 47%]   40% [ 22%- 61%]   35% [ 18%- 57%]
+  fin_Latn    45% [ 26%- 66%]   45% [ 26%- 66%]   10% [  3%- 30%]
+  tur_Latn    45% [ 26%- 66%]   20% [  8%- 42%]   35% [ 18%- 57%]
+  spa_Latn    60% [ 39%- 78%]   25% [ 11%- 47%]   15% [  5%- 36%]
+  fra_Latn    75% [ 53%- 89%]   25% [ 11%- 47%]    0% [ -0%- 16%]
+  nld_Latn    45% [ 26%- 66%]   45% [ 26%- 66%]   10% [  3%- 30%]
+  swe_Latn    20% [  8%- 42%]   75% [ 53%- 89%]    5% [  1%- 24%]
+  pol_Latn    45% [ 26%- 66%]   25% [ 11%- 47%]   30% [ 15%- 52%]
+  ces_Latn    10% [  3%- 30%]   35% [ 18%- 57%]   55% [ 34%- 74%]
+  bul_Cyrl    45% [ 26%- 66%]   30% [ 15%- 52%]   25% [ 11%- 47%]
+  rus_Cyrl    20% [  8%- 42%]   45% [ 26%- 66%]   35% [ 18%- 57%]
+  ukr_Cyrl    10% [  3%- 30%]   25% [ 11%- 47%]   65% [ 43%- 82%]
+  arb_Arab    25% [ 11%- 47%]   25% [ 11%- 47%]   50% [ 30%- 70%]
+  hin_Deva    25% [ 11%- 47%]   15% [  5%- 36%]   60% [ 39%- 78%]
+  kor_Hang    10% [  3%- 30%]   70% [ 48%- 85%]   20% [  8%- 42%]
+  vie_Latn    45% [ 26%- 66%]   40% [ 22%- 61%]   15% [  5%- 36%]
+  ind_Latn    80% [ 58%- 92%]   10% [  3%- 30%]   10% [  3%- 30%]
+  homogeneity across languages, usable: chi2 96.5, df 19, p = 2.3e-12
+  homogeneity across languages, translated: chi2 59.0, df 19, p = 5.5e-06
+  homogeneity across languages, lost: chi2 76.0, df 19, p = 9.1e-09
+
+--- 3. residual watermark in the usable outputs (green fraction on the re-tokenised text)
+  G0 = the language's unwatermarked baseline under this key (on-language prompts of the source run);
+  excess = mean G after - G0; T4 = tokens a detector would need for E[z] = 4 at that excess, (2 / excess)^2
+  language  G before     G0  L n L G after  excess     T4   z>2    S n S G after
+  eng_Latn     0.777  0.505   20     0.554  +0.049   1667   45%     19     0.545
+  deu_Latn     0.796  0.504   10     0.596  +0.092    471   80%      4     0.543
+  ron_Latn     0.792  0.503   13     0.548  +0.045   1966   23%      8     0.534
+  hun_Latn     0.817  0.522    5     0.579  +0.058   1207   80%      1     0.562
+  fin_Latn     0.796  0.509    9     0.580  +0.071    790   67%      5     0.570
+  tur_Latn     0.785  0.502    9     0.606  +0.105    365   89%      1     0.604
+  spa_Latn     0.749  0.498   12     0.544  +0.045   1945   33%     10     0.564
+  fra_Latn     0.750  0.509   15     0.562  +0.054   1385   53%     10     0.564
+  nld_Latn     0.783  0.496    9     0.584  +0.088    511   78%      2     0.596
+  swe_Latn     0.823  0.500    4     0.576  +0.076    696   50%      1     0.520
+  pol_Latn     0.797  0.502    9     0.563  +0.061   1073   22%      2     0.551
+  ces_Latn     0.786  0.507    2     0.550  +0.042   2234    0%      2     0.578
+  bul_Cyrl     0.815  0.501    9     0.535  +0.033   3584   22%      3     0.544
+  rus_Cyrl     0.755  0.495    4     0.563  +0.068    867   50%      0         -
+  ukr_Cyrl     0.814  0.527    2     0.568  +0.042   2317   50%      0         -
+  arb_Arab     0.780  0.491    5     0.547  +0.057   1250   40%      5     0.531
+  hin_Deva     0.768  0.494    5     0.581  +0.087    526  100%      0         -
+  kor_Hang     0.760  0.483    2     0.595  +0.113    316   50%      1     0.619
+  vie_Latn     0.758  0.501    9     0.589  +0.088    519   78%      4     0.561
+  ind_Latn     0.751  0.494   16     0.570  +0.076    692   69%      3     0.565
+  pooled L usable (n 169): G after 0.567, excess over G0 +0.065 (95% CI +0.060 .. +0.071; one-sample t p = 7e-52); T4 at the pooled excess 936 tokens
+  L translated (n 128): G after 0.516, excess over the source language's G0 +0.015 (in another language the green lists of the source's bigrams do not apply)
+  L lost       (n 103): G after 0.546, excess over the source language's G0 +0.043 (in another language the green lists of the source's bigrams do not apply)
+  language level (17 languages with >= 3 usable outputs): r(excess, H) = +0.05 (p = 0.86)
+
+--- 4. fidelity against removal, within language (usable outputs; values demeaned per language)
+  L (n 169): r(z after, x): sim +0.12 (p 0.13); word_edit -0.23 (p 0.0027); len_ratio +0.10 (p 0.19); wm_z +0.34 (p 8.2e-06)
+  S (n 81): r(z after, x): sim +0.35 (p 0.0015); word_edit -0.39 (p 0.00034); len_ratio +0.03 (p 0.82); wm_z +0.31 (p 0.0043)
+
+--- 5. which texts end in which class (L): within-language z-scores of the source text's properties
+  property                         usable translated       lost   Kruskal-Wallis p
+  judge NLL/word, EuroLLM           -0.06      -0.16      +0.29   0.0085
+  judge NLL/word, Salamandra        -0.02      -0.13      +0.22   0.16
+  same, unwatermarked text          +0.02      -0.05      +0.03   0.67
+  z before                          -0.01      +0.04      -0.03   0.89
+  H (unwm)                          -0.03      -0.08      +0.15   0.19
+  words                             +0.09      +0.07      -0.23   0.017
+  tokens per word                   -0.06      -0.13      +0.26   0.0058
+
+--- 6. language level (n = 20)
+  L usable    : supported +0.47 (0.037); fert -0.61 (0.0044); mean_H -0.23 (0.34); wm_z -0.33 (0.16)
+  L lost      : supported -0.20 (0.39); fert +0.70 (0.00052); mean_H -0.05 (0.82); wm_z +0.22 (0.35)
+  L translated: supported -0.42 (0.066); fert +0.07 (0.75); mean_H +0.36 (0.12); wm_z +0.20 (0.39)
+  S usable    : supported +0.58 (0.0076); fert -0.60 (0.0055); mean_H -0.33 (0.16); wm_z -0.28 (0.23)
+  OLS L usable = 0.37 + +0.22 supported (p 0.038) -0.137 per SD of fertility (p 0.0051); R2 0.52
+  OLS L lost   = 0.27 + -0.04 supported (p 0.58) +0.135 per SD of fertility (p 0.00093); R2 0.51
+  supported languages: deu_Latn, eng_Latn, fra_Latn, hin_Deva, spa_Latn. Fertility and support: r = -0.15
+
+--- 7. sensitivity of the classes to their thresholds (overall usable share; Spearman of the 20-language ranking against the default)
+  LID >= 0.9  len >= 0.5 sim > ref: L usable 42.2%, S usable 20.2%; rho +1.00 (default)
+  LID >= 0.8  len >= 0.5 sim > ref: L usable 42.5%, S usable 20.2%; rho +0.99
+  LID >= 0.95 len >= 0.5 sim > ref: L usable 42.2%, S usable 20.0%; rho +1.00
+  LID >= 0.9  len >= 0.3 sim > ref: L usable 42.2%, S usable 20.2%; rho +1.00
+  LID >= 0.9  len >= 0.7 sim > ref: L usable 42.0%, S usable 20.0%; rho +1.00
+  LID >= 0.9  len >= 0.5 sim > 0.7: L usable 41.5%, S usable 20.2%; rho +0.98
+  LID >= 0.9  len >= 0.5 sim > 0.8: L usable 37.2%, S usable 17.5%; rho +0.90
+  LID >= 0.9  len >= 0.5 sim > 0.6: L usable 42.8%, S usable 20.5%; rho +1.00
+
+--- 8. what the translations and the lost outputs are
+  L translated (n 128): top fastText label en 124, sv 1, ru 1, es 1, vi 1; mean sim 0.85
+  L lost (n 103): short or unscorable 69 (of them in English 64), full-length but no closer than the reference 34 (in the language 2)
+  S translated (n 263): top fastText label en 260, tr 1, cs 1, ru 1; mean sim 0.82
+  S lost (n 42): short or unscorable 14 (of them in English 12), full-length but no closer than the reference 28 (in the language 1)
+  per language, L translated: swe_Latn 75%, kor_Hang 70%, fin_Latn 45%, nld_Latn 45%, rus_Cyrl 45%, vie_Latn 40%, hun_Latn 40%, ces_Latn 35%, bul_Cyrl 30%, deu_Latn 30%, arb_Arab 25%, fra_Latn 25%, ukr_Cyrl 25%, spa_Latn 25%, pol_Latn 25%, tur_Latn 20%, hin_Deva 15%, ron_Latn 15%, ind_Latn 10%, eng_Latn 0%
+
+--- 9. reading audit (results/attack/attack_lap_B_audit.csv): a random sample per class (pandas sample, random_state 20261112),
+  read in full and labelled by an LLM (Claude Opus 5.5, 2026-11-12)
+  checked by author: 4 labels (eng_Latn): agreed 4
+  checked by native-speaker reviewers: 12 labels (arb_Arab, deu_Latn, fra_Latn, hun_Latn, spa_Latn, tur_Latn, ukr_Cyrl): agreed 12
+  not checked by a person: 18 labels (the LLM's alone)
+  L usable     n 14: ok 10, defect: foreign fragments 2, defect: fact changed 2
+  L translated n  6: ok 6
+  L lost       n  8: ok 5, borderline: translated 3
+  S usable     n  6: defect: masked-LM damage 5, ok 1

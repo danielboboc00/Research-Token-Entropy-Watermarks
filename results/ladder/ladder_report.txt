@@ -1,0 +1,71 @@
+MODEL LADDER, KGW (gamma 0.5, delta 2.0): watermarked G/T against the generator's entropy
+Same tokenizer, prompts and seeds; on-language prompts only. H = mean next-token entropy of the unwatermarked branch (nats, each model's own).
+  0.5B         q05_B                  Qwen/Qwen2.5-0.5B-Instruct (quant: none); dropped: Croatian
+  1.5B         main_B,ext_B           Qwen/Qwen2.5-1.5B-Instruct (quant: none); dropped: Croatian
+  1.5B 4-bit   q15_4bit_B             Qwen/Qwen2.5-1.5B-Instruct (quant: 4bit)
+  3B 4-bit     q3b4_B                 Qwen/Qwen2.5-3B-Instruct (quant: 4bit)
+
+1. per model and language (on-language prompts):
+           H 0.5B  H 1.5B  H 1.5B 4-bit  H 3B 4-bit  G 0.5B  G 1.5B  G 1.5B 4-bit  G 3B 4-bit
+language                                                                                     
+Bulgarian   3.069   2.624         2.851       1.984   0.842   0.810         0.811       0.772
+Czech       2.698   2.428         2.729       1.831   0.812   0.782         0.807       0.750
+Dutch       3.015   2.684         3.106       1.996   0.809   0.794         0.829       0.751
+English     2.252   1.738         1.866       1.463   0.798   0.772         0.778       0.742
+Finnish     3.014   2.485         2.960       1.936   0.845   0.810         0.836       0.777
+French      2.259   1.807         2.136       1.489   0.770   0.756         0.773       0.729
+German      2.885   2.473         2.752       1.782   0.793   0.780         0.795       0.736
+Hungarian   3.033   2.605         3.004       2.083   0.836   0.805         0.826       0.774
+Polish      3.142   2.629         2.934       2.103   0.816   0.780         0.809       0.742
+Romanian    2.829   2.579         2.923       1.951   0.811   0.791         0.814       0.742
+Russian     2.357   1.869         2.218       1.411   0.780   0.749         0.765       0.712
+Spanish     2.418   1.904         2.183       1.544   0.773   0.743         0.761       0.726
+Swedish     3.683   3.090         3.478       2.197   0.859   0.829         0.838       0.781
+Turkish     3.015   2.596         2.866       2.093   0.808   0.785         0.809       0.751
+Ukrainian   2.683   2.347         2.472       1.699   0.805   0.775         0.803       0.719
+
+   per model:  languages, prompts, mean H, mean G/T, r(H, G/T) across languages, OLS slope of G/T on H
+   0.5B          15  1388   H 2.824   G/T 0.8104   r +0.85 (p = 6.6e-05)   slope 0.0574 (SE 0.0100)
+   1.5B          15  1423   H 2.391   G/T 0.7841   r +0.85 (p = 4.9e-05)   slope 0.0528 (SE 0.0089)
+   1.5B 4-bit    15   459   H 2.699   G/T 0.8036   r +0.91 (p = 3.2e-06)   slope 0.0516 (SE 0.0067)
+   3B 4-bit      15  1454   H 1.838   G/T 0.7468   r +0.76 (p = 0.0011)   slope 0.0621 (SE 0.0149)
+
+2. pooled over 60 (model, language) points: G/T = 0.6397 + 0.0601 H, r = +0.927, R^2 = 0.860
+   adding model dummies (reference 0.5B): F = 0.89, p = 0.45; R^2 0.860 -> 0.866
+     1.5B         offset at equal H: -0.0026 (SE 0.0052)
+     1.5B 4-bit   offset at equal H: -0.0000 (SE 0.0048)
+     3B 4-bit     offset at equal H: -0.0096 (SE 0.0066)
+   mean residual from the pooled line per model: 0.5B +0.0010, 1.5B +0.0007, 1.5B 4-bit +0.0017, 3B 4-bit -0.0033
+
+3. token level (862400 watermarked word-initial and continuation tokens), pooled entropy 20-quantile bins:
+   model         tokens   mean H   raw green   standardised
+   0.5B          250642   2.994     0.8123       0.7844
+   1.5B          260761   2.557     0.7855       0.7833
+   1.5B 4-bit     84467   2.890     0.8049       0.7811
+   3B 4-bit      266530   1.970     0.7482       0.7850
+   spread across models: raw 0.0641 -> standardised 0.0039
+   green rate per bin (rows: bin, mean H of the pooled bin):
+         H   0.5B   1.5B  1.5B 4-bit  3B 4-bit
+bin                                           
+0    0.009  0.549  0.517       0.507     0.523
+1    0.067  0.535  0.525       0.528     0.526
+2    0.213  0.571  0.565       0.564     0.573
+3    0.455  0.623  0.622       0.622     0.627
+4    0.736  0.680  0.667       0.679     0.674
+5    1.023  0.724  0.727       0.709     0.725
+6    1.320  0.753  0.752       0.751     0.762
+7    1.624  0.778  0.786       0.785     0.785
+8    1.934  0.804  0.806       0.806     0.808
+9    2.248  0.823  0.826       0.815     0.819
+10   2.562  0.841  0.839       0.827     0.838
+11   2.880  0.849  0.848       0.848     0.850
+12   3.201  0.864  0.866       0.863     0.859
+13   3.525  0.865  0.872       0.870     0.870
+14   3.856  0.872  0.881       0.880     0.883
+15   4.196  0.886  0.888       0.891     0.892
+16   4.545  0.899  0.899       0.899     0.902
+17   4.910  0.909  0.916       0.911     0.914
+18   5.330  0.923  0.923       0.924     0.926
+19   6.068  0.939  0.941       0.942     0.942
+
+figure: results/ladder/figures/ladder_entropy.png/.pdf (colour = model size; hollow markers and dashed lines = NF4 4-bit)

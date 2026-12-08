@@ -1,0 +1,41 @@
+{
+  "design": "B",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quant": "none",
+  "algorithms": [
+    "SynthID"
+  ],
+  "langs": [
+    "eng_Latn",
+    "deu_Latn",
+    "ron_Latn",
+    "hun_Latn",
+    "fin_Latn",
+    "tur_Latn",
+    "spa_Latn",
+    "fra_Latn",
+    "nld_Latn",
+    "swe_Latn",
+    "pol_Latn",
+    "ces_Latn",
+    "bul_Cyrl",
+    "rus_Cyrl",
+    "ukr_Cyrl"
+  ],
+  "gen": {
+    "max_new_tokens": 200,
+    "min_new_tokens": 180,
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "no_repeat_ngram_size": 4
+  },
+  "base_seed": 20260816,
+  "batch_size": 8,
+  "prompt_rule": "same text as A, chat template + native instruction",
+  "synthid": "transformers 4.57.6 SynthIDTextWatermarkingConfig (synthid_text.py), keys / ngram_len / sampling table from third_party/MarkLLM/config/SynthID.json; score = mean g-value",
+  "git_commit": "4a60511",
+  "created": "2026-11-11 16:17:59"
+}

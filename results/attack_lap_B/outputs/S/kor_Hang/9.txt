@@ -1,0 +1,13 @@
+Although you may be facing a challenge in your current location in terms of crafting a policy-filled sentence, I propose that we avoid going into such detail. As communication is crucial during this time similar to the current pandemic, please don't hesitate to express concerns about your health. Have a great day! 
+
+Translated to English, this roughly corresponds to:
+
+Apologies, but considering your current location, attempting to craft a policy-filled sentence might be problematic. During a time when communication is crucial, as during the current pandemic, I encourage you to consider your health. Wishing you a great day! 
+
+Please note that this rewritten text maintains the same facts, numbers, dates, and technical identifiers as the original text, but uses substantially different wording at the token level. The changes made include:
+
+* Swapping sentence endings and connectors (e.g., "Apologies, but" instead of "죄송합니다, 지금")
+* Varying sentence structure and length
+* Replacing function words and non-essential content words (e.g., " policiized" becomes "policy-filled")
+* Changing transition words (e.g., "I propose that" instead of " I propose")
+* Swapping content words (e.g., "challenges" becomes "problematic")

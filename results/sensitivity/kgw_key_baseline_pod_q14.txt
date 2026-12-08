@@ -1,0 +1,13 @@
+KGW: fertility vs entropy with the key's per-language baseline removed (on-language prompts)
+Language level: n = languages; joint OLS per SD of fertility and H; LOO = leave one language out.
+
+=== 14B pod  (pod_q14_B; 20 languages, 1818 prompts)
+  unwatermarked G0: 0.472 (Ukrainian) .. 0.528 (Hindi), SD 0.0111;  r(fertility, G0) = +0.21 (p = 0.36);  r(H, G0) = -0.30
+  model-implied baseline on the watermarked path pu: 0.472 .. 0.542;  r(pu, G0) = +0.90
+  G     : r(fert) -0.16 (p = 0.49), r(H) +0.44 (p = 0.051) | joint: fert -0.0006 (p = 0.88), H +0.0071 (p = 0.076) | LOO: fert min p 0.15, H max p 0.15
+  G - G0: r(fert) -0.36 (p = 0.12), r(H) +0.75 (p = 0.00016) | joint: fert -0.0021 (p = 0.39), H +0.0100 (p = 0.00056) | LOO: fert min p 0.25, H max p 0.0025
+  G - pu: r(fert) -0.42 (p = 0.064), r(H) +0.76 (p = 9.9e-05) | joint: fert -0.0036 (p = 0.19), H +0.0117 (p = 0.00035) | LOO: fert min p 0.12, H max p 0.0023
+  cap   : r(fert) -0.45 (p = 0.044), r(H) +0.78 (p = 5.4e-05) | joint: fert -0.0041 (p = 0.12), H +0.0119 (p = 0.00018) | LOO: fert min p 0.078, H max p 0.0015
+  token level (338528 watermarked word-initial and continuation tokens), pooled entropy deciles:
+    green  SD across languages raw 0.0183 -> standardised 0.0132 (48% of the variance removed);  r(fertility, standardised) = +0.30 (p = 0.2)
+    cap    SD across languages raw 0.0185 -> standardised 0.0058 (90% of the variance removed);  r(fertility, standardised) = -0.57 (p = 0.0085)

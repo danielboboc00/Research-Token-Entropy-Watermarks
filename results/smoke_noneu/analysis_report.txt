@@ -1,0 +1,89 @@
+RUN results/smoke_noneu  |  design B  |  model Qwen/Qwen2.5-1.5B-Instruct
+
+================ KGW
+  on-language (both branches): Arabic 88%, Hindi 75%, Korean 88%, Vietnamese 75%, Indonesian 100%
+
+  --- ALL ROWS: 40 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Arabic        8   0.313 [0.296, 0.331]  198.8   11.92  2.36   2.20
+  Hindi         8   0.274 [0.229, 0.319]  199.1    7.65  4.81   4.90
+  Korean        8   0.255 [0.223, 0.288]  196.2   10.34  3.12   2.65
+  Vietnamese    8   0.239 [0.214, 0.264]  195.6   10.49  1.33   1.25
+  Indonesian    8   0.233 [0.191, 0.276]  198.6    9.29  2.15   2.06
+  languages differ?  ANOVA F = 4.97, p = 0.003;  Kruskal-Wallis H = 14.96, p = 0.005
+  fertility, language level: r = +0.30 [-0.79, +0.94], p = 0.619  (n = 5 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = -0.270  p = 0.111   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.381  p = 0.022   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +0.213  p = 0.212   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Arabic        0.4760     0.101   0.0% 100.0%   0.789      47.8     21.8
+  Hindi         0.4840     0.360   0.0% 100.0%   0.758      60.3     12.3
+  Korean        0.5151     0.378   0.0% 100.0%   0.770      54.7     20.6
+  Vietnamese    0.4951     0.807   0.0% 100.0%   0.734      73.0     58.4
+  Indonesian    0.5112     0.409   0.0% 100.0%   0.745      66.9     32.4
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 34 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Arabic        7   0.313 [0.292, 0.334]  198.7   12.92  2.36   2.22
+  Hindi         6   0.272 [0.213, 0.331]  199.2    7.39  4.81   4.90
+  Korean        7   0.251 [0.214, 0.287]  196.1   10.34  3.12   2.67
+  Vietnamese    6   0.245 [0.210, 0.279]  194.7   11.05  1.33   1.25
+  Indonesian    8   0.233 [0.191, 0.276]  198.6    9.29  2.15   2.06
+  languages differ?  ANOVA F = 3.96, p = 0.011;  Kruskal-Wallis H = 12.59, p = 0.013
+  fertility, language level: r = +0.23 [-0.82, +0.93], p = 0.704  (n = 5 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = -0.129  p = 0.496   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.482  p = 0.00701   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = -0.166  p = 0.381   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Arabic        0.4775     0.173   0.0% 100.0%   0.791      47.3     21.3
+  Hindi         0.4800     0.094   0.0% 100.0%   0.752      62.9     12.8
+  Korean        0.5118     0.537   0.0% 100.0%   0.762      58.1     21.8
+  Vietnamese    0.5000     1.000   0.0% 100.0%   0.745      66.9     53.5
+  Indonesian    0.5112     0.409   0.0% 100.0%   0.745      66.9     32.4
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): Arabic +0.0034, Hindi +0.0031, Korean +0.0011, Vietnamese +0.0009, Indonesian +0.0024
+
+================ Unigram
+  on-language (both branches): Arabic 88%, Hindi 50%, Korean 100%, Vietnamese 62%, Indonesian 100%
+
+  --- ALL ROWS: 40 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Arabic        8   0.296 [0.248, 0.343]  199.5   11.92  2.36   2.20
+  Hindi         8   0.308 [0.234, 0.382]  199.8    7.65  4.81   4.90
+  Korean        8   0.322 [0.263, 0.380]  199.5   10.34  3.12   2.65
+  Vietnamese    8   0.255 [0.181, 0.329]  198.9   10.49  1.33   1.25
+  Indonesian    8   0.285 [0.266, 0.304]  199.8    9.29  2.15   2.06
+  languages differ?  ANOVA F = 1.06, p = 0.389;  Kruskal-Wallis H = 2.52, p = 0.642
+  fertility, language level: r = +0.75 [-0.40, +0.98], p = 0.148  (n = 5 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = -0.319  p = 0.0579   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.106  p = 0.536   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = +0.384  p = 0.0209   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Arabic        0.4495     0.020   0.0% 100.0%   0.745      66.6     30.3
+  Hindi         0.4954     0.818   0.0% 100.0%   0.803      43.4      8.9
+  Korean        0.4251     0.006   0.0% 100.0%   0.747      65.6     24.8
+  Vietnamese    0.4952     0.784   0.0% 100.0%   0.750      64.0     51.2
+  Indonesian    0.4854     0.363   0.0% 100.0%   0.770      54.7     26.5
+
+  --- ON-LANGUAGE ROWS (fastText >= 0.9 in both branches): 32 rows ---
+                n           gap [95% CI]      T     ppl  fert fert_s
+  Arabic        7   0.299 [0.244, 0.355]  199.4   12.92  2.36   2.22
+  Hindi         4   0.263 [0.191, 0.335]  199.8    6.24  4.81   4.90
+  Korean        8   0.322 [0.263, 0.380]  199.5   10.34  3.12   2.65
+  Vietnamese    5   0.260 [0.140, 0.380]  200.0   11.62  1.33   1.25
+  Indonesian    8   0.285 [0.266, 0.304]  199.8    9.29  2.15   2.06
+  languages differ?  ANOVA F = 1.06, p = 0.395;  Kruskal-Wallis H = 3.49, p = 0.479
+  fertility, language level: r = -0.02 [-0.89, +0.88], p = 0.980  (n = 5 languages; more samples per language do not add power here)
+  within-language  gap ~ fert_unwm     r = +0.272  p = 0.162   (unwatermarked text)
+  within-language  gap ~ perplexity    r = -0.175  p = 0.373   (unwatermarked text)
+  within-language  gap ~ en_share_unwm r = -0.125  p = 0.528   (unwatermarked text)
+  detection view (detector tests against gamma = 0.5; threshold z > 4):
+              unwm G/T p(=gamma)    FPR    TPR  wm G/T tokens@z4 words@z4
+  Arabic        0.4452     0.027   0.0% 100.0%   0.744      67.0     30.2
+  Hindi         0.5181     0.092   0.0% 100.0%   0.781      50.7     10.3
+  Korean        0.4251     0.006   0.0% 100.0%   0.747      65.6     24.8
+  Vietnamese    0.5070     0.772   0.0% 100.0%   0.767      56.1     44.9
+  Indonesian    0.4854     0.363   0.0% 100.0%   0.770      54.7     26.5
+  re-tokenization loss (G/T on generated ids - on re-tokenized text): Arabic +0.0006, Hindi -0.0003, Korean +0.0006, Vietnamese +0.0000, Indonesian +0.0021

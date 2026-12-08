@@ -1,0 +1,22 @@
+a. Qwen line (fitted to 60 Qwen points): G/T = 0.6397 + 0.0601 H, R^2 0.860; EuroLLM 1.7B residual mean -0.0039 (SD 0.0102, n = 15)
+b. token curves, 20 pooled entropy bins: max |EuroLLM 1.7B - Qwen2.5 1.5B| per bin 0.0130
+c. per language: dfert, raw green gap, standardised gap (10 deciles)
+            dfert     raw     std
+language                         
+Bulgarian -0.9144 -0.0436 -0.0026
+Czech     -0.8735 -0.0227  0.0023
+Dutch     -0.3827  0.0129  0.0190
+English    0.0713 -0.0052 -0.0059
+Finnish   -0.9133 -0.0364 -0.0185
+French    -0.1704  0.0059 -0.0088
+German    -0.3199 -0.0071  0.0017
+Hungarian -0.8210 -0.0467 -0.0167
+Polish    -0.6914 -0.0122  0.0133
+Romanian  -0.3870 -0.0435  0.0025
+Russian   -0.5790  0.0050 -0.0020
+Spanish   -0.2192  0.0253  0.0029
+Swedish   -0.3033 -0.0559 -0.0101
+Turkish   -0.3700  0.0011  0.0182
+Ukrainian -1.3992 -0.0139  0.0221
+   r(dfert, raw) = +0.38, r(dfert, standardised) = -0.16
+figure: results/family/figures/family_entropy.png/.pdf

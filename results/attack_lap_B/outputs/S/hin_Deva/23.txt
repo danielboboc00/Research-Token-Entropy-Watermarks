@@ -1,0 +1,9 @@
+We will run these passages at an intensity of approximately 0.80, preserving approximately 80% of the original wording while making substantial changes at the token level.
+
+* "The topic is fascinating, with 4 different energy projects exploring the intricacies of a new technology."
+
+About this:
+
+As a long-time proponent of the psephology field, I have written 80 articles, including 'Fiz Branching', which features 25 articles showcasing the application of 20-25 languages.
+
+Note: I've changed the text substantially, varying sentence boundaries and length, and replaced both content words and context words where meaning allows, while preserving all letters, numbers, names, and technical identifiers.

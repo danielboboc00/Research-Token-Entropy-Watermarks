@@ -1,0 +1,29 @@
+{
+  "design": "A",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "algorithms": [
+    "KGW"
+  ],
+  "langs": [
+    "eng_Latn",
+    "deu_Latn",
+    "ron_Latn",
+    "hun_Latn",
+    "fin_Latn",
+    "tur_Latn"
+  ],
+  "gen": {
+    "max_new_tokens": 200,
+    "min_new_tokens": 180,
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "no_repeat_ngram_size": 4
+  },
+  "base_seed": 20260816,
+  "prompt_rule": "sentences 1-2 + first half of sentence 3 of each FLORES dev article",
+  "git_commit": "723e08e",
+  "created": "2026-11-08 12:24:59"
+}

@@ -1,0 +1,11 @@
+{
+  "input_length": 665,
+  "output_length": 664,
+  "removed": {
+    "U+200C ZERO WIDTH NON-JOINER (Cf)": 1
+  },
+  "replaced": {},
+  "removed_count": 1,
+  "replaced_count": 0,
+  "nfkc_changed": false
+}

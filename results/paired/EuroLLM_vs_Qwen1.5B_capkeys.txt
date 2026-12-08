@@ -1,0 +1,75 @@
+KGW cap at token level within language, two tokenizers (cap_key_pair.py): every gap is B minus A
+A = main_B + ext_B  [Qwen/Qwen2.5-1.5B-Instruct (none)]
+B = euro_B  [utter-project/EuroLLM-1.7B-Instruct (none)]
+1500 pairs (same seed and source text); on-language in both runs and branches: 1316, in 15 languages with >= 20 pairs
+  check against token_level.csv (rounded to 1e-4): A: 261131 scored positions matched, 0 not; max |difference| cap 5.0e-05, H 5.0e-05; B: 261269 scored positions matched, 0 not; max |difference| cap 5.0e-05, H 5.0e-05
+  241113 (A) and 230690 (B) word-initial and continuation tokens; continuation share A 0.511, B 0.351 (mean over languages)
+  fertility = tokens per word of the FLORES prompts under each tokenizer (mean over the pairs); cells are pooled over both sides and all languages; slope = OLS of the per-language gap on dfert (per token per word); n = languages
+
+  token_level.csv cap, H deciles
+    raw gap: mean -0.0162 (SE 0.0057, t-test p = 0.013), > 0 in 4/15
+    standardised gap: mean +0.0024 (SE 0.0011, t-test p = 0.043), > 0 in 11/15
+    r(dfert, standardised gap) +0.35 (p 0.21); slope +0.00381 per token per word (SE 0.00286, p 0.21), intercept +0.00451 (SE 0.00190)
+
+  run key, H deciles
+    raw gap: mean -0.0162 (SE 0.0057, t-test p = 0.013), > 0 in 4/15
+    standardised gap: mean +0.0024 (SE 0.0011, t-test p = 0.043), > 0 in 11/15
+    r(dfert, standardised gap) +0.35 (p 0.21); slope +0.00381 per token per word (SE 0.00286, p 0.21), intercept +0.00450 (SE 0.00190)
+
+  mean over keys, H deciles
+    raw gap: mean -0.0179 (SE 0.0058, t-test p = 0.0082), > 0 in 3/15
+    standardised gap: mean +0.0005 (SE 0.0008, t-test p = 0.58), > 0 in 9/15
+    r(dfert, standardised gap) +0.24 (p 0.39); slope +0.00201 per token per word (SE 0.00228, p 0.39), intercept +0.00158 (SE 0.00151)
+
+  mean over keys, H deciles x token class
+    raw gap: mean -0.0179 (SE 0.0058, t-test p = 0.0082), > 0 in 3/15
+    standardised gap: mean +0.0032 (SE 0.0010, t-test p = 0.0086), > 0 in 12/15
+    r(dfert, standardised gap) +0.02 (p 0.96); slope +0.00017 per token per word (SE 0.00296, p 0.96), intercept +0.00329 (SE 0.00196)
+
+  run key, S deciles
+    raw gap: mean -0.0162 (SE 0.0057, t-test p = 0.013), > 0 in 4/15
+    standardised gap: mean -0.0002 (SE 0.0008, t-test p = 0.84), > 0 in 8/15
+    r(dfert, standardised gap) +0.25 (p 0.36); slope +0.00204 per token per word (SE 0.00218, p 0.36), intercept +0.00096 (SE 0.00144)
+
+  mean over keys, S deciles
+    raw gap: mean -0.0179 (SE 0.0058, t-test p = 0.0082), > 0 in 3/15
+    standardised gap: mean -0.0019 (SE 0.0004, t-test p = 0.0001), > 0 in 2/15
+    r(dfert, standardised gap) +0.12 (p 0.67); slope +0.00043 per token per word (SE 0.00099, p 0.67), intercept -0.00166 (SE 0.00066)
+
+  mean over keys, S 50 quantiles
+    raw gap: mean -0.0179 (SE 0.0058, t-test p = 0.0082), > 0 in 3/15
+    standardised gap: mean -0.0014 (SE 0.0003, t-test p = 0.00079), > 0 in 2/15
+    r(dfert, standardised gap) +0.06 (p 0.82); slope +0.00021 per token per word (SE 0.00092, p 0.82), intercept -0.00127 (SE 0.00061)
+
+  mean over keys, S deciles x token class
+    raw gap: mean -0.0179 (SE 0.0058, t-test p = 0.0082), > 0 in 3/15
+    standardised gap: mean -0.0026 (SE 0.0005, t-test p = 6.5e-05), > 0 in 1/15
+    r(dfert, standardised gap) +0.25 (p 0.36); slope +0.00118 per token per word (SE 0.00125, p 0.36), intercept -0.00192 (SE 0.00083)
+
+  mean over keys, H deciles x S deciles
+    raw gap: mean -0.0179 (SE 0.0058, t-test p = 0.0082), > 0 in 3/15
+    standardised gap: mean -0.0009 (SE 0.0004, t-test p = 0.038), > 0 in 3/15
+    r(dfert, standardised gap) +0.10 (p 0.74); slope +0.00040 per token per word (SE 0.00115, p 0.74), intercept -0.00072 (SE 0.00077)
+
+  per language, cap averaged over the keys, S deciles (pooled cells):
+                 n  fert A  fert B   dfert  cont A  cont B   cap A   cap B     gap
+    language                                                                      
+    Ukrainian   94  3.6833  2.2841 -1.3992  0.7197  0.4804  0.2726  0.2728  0.0003
+    Bulgarian   78  2.8829  1.9685 -0.9144  0.6465  0.4113  0.2744  0.2711 -0.0032
+    Finnish     90  3.3478  2.4345 -0.9133  0.6990  0.5318  0.2748  0.2716 -0.0033
+    Czech       83  2.8886  2.0151 -0.8735  0.6679  0.4393  0.2723  0.2703 -0.0021
+    Hungarian   77  3.0347  2.2137 -0.8210  0.6637  0.4923  0.2740  0.2709 -0.0030
+    Polish      77  2.5197  1.8283 -0.6914  0.5709  0.3505  0.2721  0.2701 -0.0020
+    Russian     91  2.5095  1.9305 -0.5790  0.5319  0.3754  0.2735  0.2706 -0.0029
+    Romanian    79  2.1356  1.7486 -0.3870  0.5081  0.3477  0.2717  0.2693 -0.0025
+    Dutch       88  1.8667  1.4840 -0.3827  0.4307  0.2233  0.2733  0.2711 -0.0022
+    Turkish     88  2.5300  2.1600 -0.3700  0.5555  0.4641  0.2706  0.2714  0.0007
+    German      94  1.9521  1.6322 -0.3199  0.4522  0.2729  0.2723  0.2703 -0.0020
+    Swedish     91  2.0850  1.7817 -0.3033  0.5073  0.3576  0.2741  0.2701 -0.0040
+    Spanish     93  1.6247  1.4055 -0.2192  0.3098  0.1676  0.2706  0.2698 -0.0009
+    French      93  1.7068  1.5364 -0.1704  0.3359  0.2289  0.2712  0.2705 -0.0007
+    English    100  1.2799  1.3512  0.0713  0.0698  0.1221  0.2716  0.2709 -0.0007
+
+  the tokenizer account against the language account (cap averaged over the keys):
+    S deciles: A across its languages +0.00064 per SD of fertility (p 0.059), i.e. +0.00098 per token per word; within language +0.00043 (SE 0.00099); difference z = -0.5. Predicted gap from A's slope: mean -0.00054 (range -0.00137 .. +0.00007); observed mean -0.00189
+    H deciles: A across its languages +0.00102 per SD of fertility (p 0.27), i.e. +0.00156 per token per word; within language +0.00201 (SE 0.00228); difference z = +0.2. Predicted gap from A's slope: mean -0.00086 (range -0.00219 .. +0.00011); observed mean +0.00047

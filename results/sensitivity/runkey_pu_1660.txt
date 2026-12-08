@@ -1,0 +1,33 @@
+The run key's pu and cap on its own watermarked texts against the other keys (runkey_pu.py; cap_keys_wm.csv of cap_key_rescore.py, sample_level.csv); on-language prompts, cap_key_rescore.py's language rule; n = languages
+
+=== 0.5B (q05_B; 15 languages, 1388 on-language prompts; run key + 20 other keys)
+  check: pu under the run key vs sample_level.csv (wm), max |difference| 0.0e+00 (should be 0)
+  pu : run key mean z +0.59 (z > 0 in 9/15 languages), rank 21 of 21 from the lowest; other keys' mean z: median +0.01, SD 0.30, range -0.85 .. +0.36
+  cap: run key mean z -0.18 (z > 0 in 8/15 languages), rank 7 of 21 from the lowest; other keys' mean z: median -0.02, SD 0.31, range -0.61 .. +0.69
+  means over languages: G0 under the run key 0.4986; pu under the run key: unwatermarked 0.4976, watermarked 0.5054; other keys' pu on the watermarked text 0.5002
+  excess of the run key's pu on the watermarked text over its offset on the clean text: mean +0.0076, > 0 in 13/15 languages (min -0.0019, max +0.0206)
+  excess vs fertility: r +0.34 (p 0.21); per SD with S: fertility +0.0003 (p 0.83), S +0.0038 (p 0.024); r(excess, run key's cap minus the other keys' mean) -0.32
+
+=== 1.5B (main_B,ext_B; 15 languages, 1423 on-language prompts; run key + 20 other keys)
+  check: pu under the run key vs sample_level.csv (wm), max |difference| 0.0e+00 (should be 0)
+  pu : run key mean z +0.10 (z > 0 in 7/15 languages), rank 13 of 21 from the lowest; other keys' mean z: median -0.01, SD 0.31, range -0.68 .. +0.37
+  cap: run key mean z +0.19 (z > 0 in 10/15 languages), rank 17 of 21 from the lowest; other keys' mean z: median +0.05, SD 0.34, range -0.67 .. +0.65
+  means over languages: G0 under the run key 0.4975; pu under the run key: unwatermarked 0.4967, watermarked 0.5007; other keys' pu on the watermarked text 0.5001
+  excess of the run key's pu on the watermarked text over its offset on the clean text: mean +0.0039, > 0 in 11/15 languages (min -0.0038, max +0.0119)
+  excess vs fertility: r +0.10 (p 0.72); per SD with S: fertility -0.0001 (p 0.96), S +0.0012 (p 0.42); r(excess, run key's cap minus the other keys' mean) -0.55
+
+=== 1.5B 4-bit (q15_4bit_B,q15_4bit_ext_B; 15 languages, 1420 on-language prompts; run key + 20 other keys)
+  check: pu under the run key vs sample_level.csv (wm), max |difference| 0.0e+00 (should be 0)
+  pu : run key mean z +0.65 (z > 0 in 11/15 languages), rank 21 of 21 from the lowest; other keys' mean z: median +0.03, SD 0.31, range -0.70 .. +0.39
+  cap: run key mean z -0.29 (z > 0 in 8/15 languages), rank 4 of 21 from the lowest; other keys' mean z: median +0.03, SD 0.33, range -0.66 .. +0.58
+  means over languages: G0 under the run key 0.4974; pu under the run key: unwatermarked 0.4970, watermarked 0.5049; other keys' pu on the watermarked text 0.5004
+  excess of the run key's pu on the watermarked text over its offset on the clean text: mean +0.0075, > 0 in 14/15 languages (min -0.0003, max +0.0168)
+  excess vs fertility: r +0.44 (p 0.11); per SD with S: fertility +0.0012 (p 0.39), S +0.0023 (p 0.12); r(excess, run key's cap minus the other keys' mean) -0.20
+
+=== EuroLLM-1.7B (euro_B; 15 languages, 1389 on-language prompts; run key + 20 other keys)
+  check: pu under the run key vs sample_level.csv (wm), max |difference| 0.0e+00 (should be 0)
+  pu : run key mean z -0.04 (z > 0 in 8/15 languages), rank 10 of 21 from the lowest; other keys' mean z: median +0.06, SD 0.63, range -1.37 .. +1.43
+  cap: run key mean z +0.42 (z > 0 in 12/15 languages), rank 18 of 21 from the lowest; other keys' mean z: median -0.04, SD 0.62, range -1.53 .. +1.22
+  means over languages: G0 under the run key 0.4947; pu under the run key: unwatermarked 0.4957, watermarked 0.5013; other keys' pu on the watermarked text 0.5023
+  excess of the run key's pu on the watermarked text over its offset on the clean text: mean +0.0033, > 0 in 12/15 languages (min -0.0051, max +0.0101)
+  excess vs fertility: r -0.13 (p 0.64); per SD with S: fertility -0.0006 (p 0.63), S -0.0003 (p 0.79); r(excess, run key's cap minus the other keys' mean) +0.25

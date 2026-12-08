@@ -1,0 +1,62 @@
+KGW, language level: the fertility test on the same languages, models, prompts and seeds under two machines' keys
+joint OLS per SD; p = regression p (n = languages); nSE = sampling-noise SE of the fertility coefficient; diff = 1660 minus laptop, z = diff / noise SE
+
+=== 0.5B: 1660 q05_B, laptop lap_q05_B; 15 languages in both
+  1660: r(fertility, H) +0.31, r(fertility, S) +0.46, r(fertility, G0) -0.06
+  laptop: r(fertility, H) +0.31, r(fertility, S) +0.46, r(fertility, G0) +0.60
+  with H:
+    G     : 1660 +0.0060 (p 0.14, nSE 0.0009)   laptop +0.0094 (p 0.021, nSE 0.0009)   diff -0.0034, z = -2.6
+    G - pu: 1660 +0.0072 (p 0.0072, nSE 0.0008)   laptop +0.0036 (p 0.22, nSE 0.0009)   diff +0.0036, z = +3.0
+    cap   : 1660 +0.0069 (p 0.0075, nSE 0.0006)   laptop +0.0034 (p 0.24, nSE 0.0006)   diff +0.0035, z = +4.1
+  with S:
+    G     : 1660 +0.0011 (p 0.62, nSE 0.0010)   laptop +0.0048 (p 0.031, nSE 0.0010)   diff -0.0037, z = -2.6
+    G - pu: 1660 +0.0042 (p 0.021, nSE 0.0009)   laptop -0.0007 (p 0.51, nSE 0.0009)   diff +0.0049, z = +3.8
+    cap   : 1660 +0.0038 (p 0.0095, nSE 0.0006)   laptop -0.0009 (p 0.42, nSE 0.0007)   diff +0.0047, z = +5.1
+  with H + G0:
+    G     : 1660 +0.0069 (p 0.036, nSE 0.0009)   laptop +0.0046 (p 0.29, nSE 0.0012)   diff +0.0023, z = +1.5
+    G - pu: 1660 +0.0073 (p 0.0082, nSE 0.0008)   laptop +0.0029 (p 0.45, nSE 0.0011)   diff +0.0044, z = +3.2
+    cap   : 1660 +0.0072 (p 0.0074, nSE 0.0006)   laptop +0.0027 (p 0.49, nSE 0.0007)   diff +0.0045, z = +4.7
+  with S + G0:
+    G     : 1660 +0.0022 (p 0.24, nSE 0.0010)   laptop +0.0014 (p 0.45, nSE 0.0012)   diff +0.0008, z = +0.5
+    G - pu: 1660 +0.0039 (p 0.036, nSE 0.0009)   laptop -0.0001 (p 0.96, nSE 0.0012)   diff +0.0040, z = +2.7
+    cap   : 1660 +0.0036 (p 0.017, nSE 0.0006)   laptop -0.0003 (p 0.83, nSE 0.0008)   diff +0.0039, z = +3.9
+
+=== 1.5B: 1660 main_B + ext_B, laptop lap_q15_B; 15 languages in both
+  1660: r(fertility, H) +0.37, r(fertility, S) +0.45, r(fertility, G0) -0.40
+  laptop: r(fertility, H) +0.36, r(fertility, S) +0.44, r(fertility, G0) +0.57
+  with H:
+    G     : 1660 +0.0009 (p 0.81, nSE 0.0010)   laptop +0.0075 (p 0.074, nSE 0.0010)   diff -0.0066, z = -4.6
+    G - pu: 1660 +0.0044 (p 0.081, nSE 0.0009)   laptop +0.0005 (p 0.87, nSE 0.0009)   diff +0.0039, z = +2.9
+    cap   : 1660 +0.0043 (p 0.085, nSE 0.0007)   laptop +0.0005 (p 0.87, nSE 0.0007)   diff +0.0038, z = +4.0
+  with S:
+    G     : 1660 -0.0021 (p 0.45, nSE 0.0011)   laptop +0.0044 (p 0.1, nSE 0.0011)   diff -0.0065, z = -4.3
+    G - pu: 1660 +0.0021 (p 0.14, nSE 0.0010)   laptop -0.0024 (p 0.17, nSE 0.0010)   diff +0.0045, z = +3.3
+    cap   : 1660 +0.0019 (p 0.13, nSE 0.0007)   laptop -0.0026 (p 0.068, nSE 0.0007)   diff +0.0044, z = +4.5
+  with H + G0:
+    G     : 1660 +0.0057 (p 0.078, nSE 0.0011)   laptop +0.0014 (p 0.74, nSE 0.0013)   diff +0.0043, z = +2.5
+    G - pu: 1660 +0.0056 (p 0.054, nSE 0.0010)   laptop -0.0013 (p 0.75, nSE 0.0012)   diff +0.0069, z = +4.3
+    cap   : 1660 +0.0057 (p 0.041, nSE 0.0007)   laptop -0.0014 (p 0.73, nSE 0.0009)   diff +0.0071, z = +6.2
+  with S + G0:
+    G     : 1660 +0.0019 (p 0.38, nSE 0.0012)   laptop +0.0008 (p 0.76, nSE 0.0013)   diff +0.0011, z = +0.6
+    G - pu: 1660 +0.0019 (p 0.25, nSE 0.0011)   laptop -0.0019 (p 0.38, nSE 0.0012)   diff +0.0038, z = +2.3
+    cap   : 1660 +0.0021 (p 0.18, nSE 0.0008)   laptop -0.0020 (p 0.25, nSE 0.0009)   diff +0.0040, z = +3.4
+
+=== 1.5B 4-bit: 1660 q15_4bit_B + q15_4bit_ext_B, laptop lap_q15_4bit_B; 15 languages in both
+  1660: r(fertility, H) +0.35, r(fertility, S) +0.45, r(fertility, G0) -0.38
+  laptop: r(fertility, H) +0.37, r(fertility, S) +0.47, r(fertility, G0) +0.49
+  with H:
+    G     : 1660 +0.0033 (p 0.29, nSE 0.0010)   laptop +0.0090 (p 0.021, nSE 0.0010)   diff -0.0058, z = -4.0
+    G - pu: 1660 +0.0066 (p 0.0076, nSE 0.0009)   laptop +0.0024 (p 0.44, nSE 0.0009)   diff +0.0041, z = +3.2
+    cap   : 1660 +0.0064 (p 0.018, nSE 0.0007)   laptop +0.0022 (p 0.46, nSE 0.0007)   diff +0.0042, z = +4.4
+  with S:
+    G     : 1660 +0.0002 (p 0.93, nSE 0.0011)   laptop +0.0055 (p 0.022, nSE 0.0011)   diff -0.0053, z = -3.5
+    G - pu: 1660 +0.0040 (p 0.0062, nSE 0.0010)   laptop -0.0009 (p 0.66, nSE 0.0010)   diff +0.0049, z = +3.6
+    cap   : 1660 +0.0036 (p 0.0069, nSE 0.0007)   laptop -0.0013 (p 0.46, nSE 0.0007)   diff +0.0048, z = +4.8
+  with H + G0:
+    G     : 1660 +0.0057 (p 0.045, nSE 0.0011)   laptop +0.0047 (p 0.24, nSE 0.0013)   diff +0.0010, z = +0.6
+    G - pu: 1660 +0.0068 (p 0.013, nSE 0.0010)   laptop +0.0024 (p 0.56, nSE 0.0012)   diff +0.0044, z = +2.9
+    cap   : 1660 +0.0069 (p 0.022, nSE 0.0007)   laptop +0.0020 (p 0.6, nSE 0.0009)   diff +0.0048, z = +4.2
+  with S + G0:
+    G     : 1660 +0.0018 (p 0.43, nSE 0.0012)   laptop +0.0025 (p 0.24, nSE 0.0014)   diff -0.0006, z = -0.3
+    G - pu: 1660 +0.0033 (p 0.022, nSE 0.0010)   laptop +0.0002 (p 0.95, nSE 0.0012)   diff +0.0032, z = +2.0
+    cap   : 1660 +0.0031 (p 0.023, nSE 0.0007)   laptop -0.0002 (p 0.92, nSE 0.0009)   diff +0.0033, z = +2.8

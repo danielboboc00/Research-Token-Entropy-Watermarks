@@ -1,0 +1,175 @@
+A = main_B + ext_B  [Qwen/Qwen2.5-1.5B-Instruct (none)]
+B = pod_q7_B  [Qwen/Qwen2.5-7B-Instruct (none)]
+3000 pairs (same seed and prompt ids); every difference below is B minus A.
+slope source = main_B + ext_B  [Qwen/Qwen2.5-1.5B-Instruct (none)]
+G = watermarked G/T on the generated ids; H = mean next-token entropy of the unwatermarked branch (nats, each model's own); G0 = unwatermarked G/T; pw = model-implied P(green) with the bias.
+
+######## on-language pairs (target share >= 0.9 in both branches of both runs)
+
+=== KGW: per language
+            n     G_a     G_b      dG     H_a     H_b      dH     dG0     dpw    pred
+language                                                                             
+English    95  0.7722  0.6907 -0.0815  1.7440  1.1187 -0.6254 -0.0139 -0.0772 -0.0330
+German     85  0.7800  0.7033 -0.0766  2.4697  1.3303 -1.1395  0.0213 -0.0788 -0.0601
+Romanian   72  0.7912  0.6840 -0.1071  2.5941  1.3426 -1.2516 -0.0081 -0.1159 -0.0661
+Hungarian  95  0.8051  0.7180 -0.0871  2.6009  1.7435 -0.8573 -0.0081 -0.0899 -0.0452
+Finnish    87  0.8117  0.7137 -0.0980  2.4779  1.5203 -0.9575 -0.0103 -0.0994 -0.0505
+Turkish    76  0.7856  0.7156 -0.0700  2.6116  1.7129 -0.8987  0.0109 -0.0674 -0.0474
+Spanish    94  0.7438  0.6821 -0.0617  1.8992  1.0902 -0.8090  0.0096 -0.0640 -0.0427
+French     82  0.7538  0.6762 -0.0776  1.8147  1.0030 -0.8118  0.0208 -0.0817 -0.0428
+Dutch      81  0.7931  0.7053 -0.0878  2.6672  1.5040 -1.1632  0.0173 -0.0871 -0.0614
+Swedish    89  0.8302  0.7334 -0.0968  3.0864  1.7456 -1.3408 -0.0150 -0.1039 -0.0708
+Polish     79  0.7799  0.6996 -0.0803  2.6348  1.5461 -1.0888  0.0161 -0.0811 -0.0575
+Czech      93  0.7821  0.6856 -0.0965  2.4301  1.3005 -1.1296 -0.0029 -0.1000 -0.0596
+Bulgarian  63  0.8089  0.7128 -0.0961  2.5800  1.4808 -1.0992  0.0062 -0.0980 -0.0580
+Russian    79  0.7462  0.6623 -0.0839  1.8608  1.0897 -0.7712 -0.0012 -0.0845 -0.0407
+Ukrainian  87  0.7734  0.6686 -0.1048  2.3327  1.2745 -1.0582 -0.0046 -0.1101 -0.0559
+language level (n = 15 languages):
+  dG     mean -0.0870 (SE 0.0033, t-test p = 2.7e-13), > 0 in 0/15
+  dH     mean -1.0001 (SE 0.0517, t-test p = 1.7e-11), > 0 in 0/15  [nats]
+  dG0    mean +0.0025 (SE 0.0033, t-test p = 0.45), > 0 in 7/15  (unwatermarked baseline)
+  dpw    mean -0.0893 (SE 0.0039, t-test p = 1.6e-12), > 0 in 0/15  (model-implied P(green))
+  r(dH, dG) = +0.56 (p = 0.029);  dG = -0.0509 + 0.0362 dH  (intercept p = 0.0049)
+  cross-language slope of G on H in the slope source (15 languages): 0.0528 per nat (SE 0.0089)
+  dG predicted by that slope: mean -0.0528 vs observed -0.0870 (61% of the shift)
+  prompt level (1257 pairs), language fixed effects: dG on dH slope 0.0128 per nat (SE 0.0044, p = 0.0041)
+
+=== Unigram: per language
+            n     G_a     G_b      dG     H_a     H_b      dH     dG0     dpw    pred
+language                                                                             
+English    97  0.7585  0.7224 -0.0362  1.7510  1.1133 -0.6377  0.0214 -0.0392 -0.0334
+German     88  0.7477  0.7088 -0.0390  2.4869  1.3286 -1.1583  0.0478 -0.0438 -0.0606
+Romanian   79  0.7648  0.7666  0.0018  2.6219  1.3282 -1.2938  0.1161  0.0008 -0.0677
+Hungarian  93  0.7549  0.7316 -0.0233  2.6088  1.7447 -0.8641  0.0809 -0.0251 -0.0452
+Finnish    89  0.7825  0.7195 -0.0630  2.4850  1.5132 -0.9718  0.0527 -0.0611 -0.0509
+Turkish    76  0.7934  0.7186 -0.0748  2.6108  1.7022 -0.9085 -0.0027 -0.0794 -0.0476
+Spanish    91  0.7463  0.7192 -0.0271  1.9082  1.0838 -0.8244  0.0614 -0.0318 -0.0431
+French     86  0.7363  0.7279 -0.0084  1.7929  0.9932 -0.7997  0.0856 -0.0095 -0.0419
+Dutch      89  0.8026  0.7374 -0.0652  2.6592  1.5007 -1.1585  0.0265 -0.0691 -0.0606
+Swedish    86  0.8265  0.7359 -0.0906  3.1081  1.7246 -1.3835  0.0130 -0.0933 -0.0724
+Polish     83  0.7741  0.7138 -0.0603  2.6277  1.5468 -1.0810  0.0400 -0.0603 -0.0566
+Czech      87  0.7140  0.7056 -0.0084  2.4508  1.3007 -1.1501  0.1155 -0.0059 -0.0602
+Bulgarian  64  0.8095  0.6826 -0.1270  2.6262  1.4515 -1.1748 -0.0059 -0.1375 -0.0615
+Russian    72  0.7330  0.6753 -0.0577  1.8651  1.0935 -0.7716  0.0314 -0.0631 -0.0404
+Ukrainian  86  0.8202  0.7532 -0.0670  2.3455  1.2885 -1.0571  0.0504 -0.0745 -0.0553
+language level (n = 15 languages):
+  dG     mean -0.0497 (SE 0.0089, t-test p = 6.9e-05), > 0 in 1/15
+  dH     mean -1.0156 (SE 0.0545, t-test p = 2.8e-11), > 0 in 0/15  [nats]
+  dG0    mean +0.0489 (SE 0.0098, t-test p = 0.00019), > 0 in 13/15  (unwatermarked baseline)
+  dpw    mean -0.0529 (SE 0.0095, t-test p = 6.9e-05), > 0 in 1/15  (model-implied P(green))
+  r(dH, dG) = +0.26 (p = 0.35);  dG = -0.0064 + 0.0427 dH  (intercept p = 0.89)
+  cross-language slope of G on H in the slope source (15 languages): 0.0523 per nat (SE 0.0195)
+  dG predicted by that slope: mean -0.0532 vs observed -0.0497 (107% of the shift)
+  prompt level (1266 pairs), language fixed effects: dG on dH slope 0.0179 per nat (SE 0.0047, p = 0.00016)
+
+=== KGW token level (462251 tokens; word-initial and continuation), pooled entropy 10-quantile bins of both sides
+            raw_a   raw_b  gap_raw   std_a   std_b  gap_std
+language                                                   
+English    0.7817  0.6975  -0.0842  0.7501  0.7389  -0.0112
+German     0.7841  0.7095  -0.0746  0.7438  0.7517   0.0079
+Romanian   0.7901  0.6825  -0.1076  0.7405  0.7315  -0.0090
+Hungarian  0.8062  0.7204  -0.0858  0.7445  0.7329  -0.0117
+Finnish    0.8137  0.7156  -0.0982  0.7751  0.7406  -0.0345
+Turkish    0.7907  0.7175  -0.0733  0.7348  0.7348  -0.0001
+Spanish    0.7437  0.6809  -0.0628  0.7355  0.7323  -0.0033
+French     0.7550  0.6805  -0.0746  0.7470  0.7492   0.0022
+Dutch      0.7932  0.7080  -0.0851  0.7350  0.7389   0.0039
+Swedish    0.8322  0.7361  -0.0961  0.7593  0.7447  -0.0146
+Polish     0.7803  0.7015  -0.0788  0.7370  0.7343  -0.0027
+Czech      0.7819  0.6854  -0.0965  0.7442  0.7353  -0.0089
+Bulgarian  0.8065  0.7151  -0.0914  0.7491  0.7448  -0.0044
+Russian    0.7490  0.6625  -0.0865  0.7464  0.7364  -0.0101
+Ukrainian  0.7727  0.6693  -0.1033  0.7187  0.7207   0.0020
+  gap raw:          mean -0.0866 (SE 0.0032, t-test p = 1.8e-13), > 0 in 0/15
+  gap standardised: mean -0.0063 (SE 0.0026, t-test p = 0.031), > 0 in 4/15
+  share of the mean gap left after standardising: 7%
+
+=== KGW token level (462251 tokens; word-initial and continuation), pooled entropy 50-quantile bins of both sides
+  gap raw:          mean -0.0866 (SE 0.0032, t-test p = 1.8e-13), > 0 in 0/15
+  gap standardised: mean -0.0047 (SE 0.0034, t-test p = 0.19), > 0 in 6/15
+  share of the mean gap left after standardising: 5%
+
+=== Unigram token level (469192 tokens; word-initial and continuation), pooled entropy 10-quantile bins of both sides
+            raw_a   raw_b  gap_raw   std_a   std_b  gap_std
+language                                                   
+English    0.8077  0.7037  -0.1040  0.7872  0.7409  -0.0463
+German     0.7871  0.6952  -0.0919  0.7425  0.7390  -0.0035
+Romanian   0.7844  0.7603  -0.0241  0.7189  0.7920   0.0731
+Hungarian  0.7746  0.7195  -0.0552  0.7079  0.7343   0.0264
+Finnish    0.8034  0.7104  -0.0931  0.7403  0.7433   0.0030
+Turkish    0.8218  0.7073  -0.1146  0.7605  0.7310  -0.0295
+Spanish    0.7764  0.7048  -0.0716  0.7688  0.7673  -0.0015
+French     0.7694  0.7211  -0.0483  0.7619  0.7731   0.0111
+Dutch      0.8256  0.7284  -0.0972  0.7602  0.7563  -0.0039
+Swedish    0.8460  0.7275  -0.1185  0.7718  0.7379  -0.0339
+Polish     0.8008  0.6998  -0.1011  0.7565  0.7352  -0.0213
+Czech      0.7292  0.6935  -0.0357  0.6686  0.7440   0.0754
+Bulgarian  0.8257  0.6741  -0.1516  0.7704  0.7125  -0.0579
+Russian    0.7663  0.6580  -0.1082  0.7666  0.7243  -0.0423
+Ukrainian  0.8422  0.7483  -0.0939  0.8202  0.7846  -0.0356
+  gap raw:          mean -0.0873 (SE 0.0088, t-test p = 1.1e-07), > 0 in 0/15
+  gap standardised: mean -0.0058 (SE 0.0103, t-test p = 0.58), > 0 in 5/15
+  share of the mean gap left after standardising: 7%
+
+=== Unigram token level (469192 tokens; word-initial and continuation), pooled entropy 50-quantile bins of both sides
+  gap raw:          mean -0.0873 (SE 0.0088, t-test p = 1.1e-07), > 0 in 0/15
+  gap standardised: mean -0.0051 (SE 0.0107, t-test p = 0.64), > 0 in 4/15
+  share of the mean gap left after standardising: 6%
+
+######## all rows
+
+=== KGW: per language
+             n     G_a     G_b      dG     H_a     H_b      dH     dG0     dpw    pred
+language                                                                              
+English    100  0.7719  0.6902 -0.0817  1.7377  1.1210 -0.6167 -0.0152 -0.0782 -0.0325
+German     100  0.7802  0.7058 -0.0745  2.4794  1.3372 -1.1421  0.0169 -0.0787 -0.0603
+Romanian   100  0.7839  0.6896 -0.0942  2.4876  1.3431 -1.1446 -0.0094 -0.1003 -0.0604
+Hungarian  100  0.8049  0.7183 -0.0866  2.6047  1.7445 -0.8602 -0.0082 -0.0884 -0.0454
+Finnish    100  0.8093  0.7134 -0.0959  2.4861  1.5121 -0.9740 -0.0083 -0.0989 -0.0514
+Turkish    100  0.7835  0.7177 -0.0658  2.5867  1.7027 -0.8840  0.0102 -0.0650 -0.0467
+Spanish    100  0.7428  0.6839 -0.0589  1.9040  1.0947 -0.8094  0.0104 -0.0625 -0.0427
+French     100  0.7564  0.6783 -0.0781  1.7903  1.0121 -0.7783  0.0171 -0.0809 -0.0411
+Dutch      100  0.7891  0.7093 -0.0798  2.6384  1.4937 -1.1448  0.0152 -0.0796 -0.0604
+Swedish    100  0.8286  0.7320 -0.0966  3.0906  1.7314 -1.3592 -0.0136 -0.1036 -0.0717
+Polish     100  0.7802  0.7011 -0.0791  2.6076  1.5270 -1.0807  0.0142 -0.0808 -0.0570
+Czech      100  0.7833  0.6851 -0.0982  2.4340  1.3069 -1.1272 -0.0026 -0.1003 -0.0595
+Bulgarian  100  0.8108  0.7132 -0.0976  2.6294  1.4484 -1.1810  0.0038 -0.1031 -0.0623
+Russian    100  0.7508  0.6677 -0.0831  1.8807  1.0865 -0.7942 -0.0004 -0.0832 -0.0419
+Ukrainian  100  0.7763  0.6700 -0.1063  2.3420  1.2874 -1.0546 -0.0070 -0.1105 -0.0557
+language level (n = 15 languages):
+  dG     mean -0.0851 (SE 0.0034, t-test p = 4.8e-13), > 0 in 0/15
+  dH     mean -0.9967 (SE 0.0515, t-test p = 1.7e-11), > 0 in 0/15  [nats]
+  dG0    mean +0.0015 (SE 0.0030, t-test p = 0.62), > 0 in 7/15  (unwatermarked baseline)
+  dpw    mean -0.0876 (SE 0.0038, t-test p = 1.3e-12), > 0 in 0/15  (model-implied P(green))
+  r(dH, dG) = +0.49 (p = 0.067);  dG = -0.0533 + 0.0319 dH  (intercept p = 0.0059)
+  cross-language slope of G on H in the slope source (15 languages): 0.0528 per nat (SE 0.0089)
+  dG predicted by that slope: mean -0.0526 vs observed -0.0851 (62% of the shift)
+  prompt level (1500 pairs), language fixed effects: dG on dH slope 0.0163 per nat (SE 0.0038, p = 2e-05)
+
+=== Unigram: per language
+             n     G_a     G_b      dG     H_a     H_b      dH     dG0     dpw    pred
+language                                                                              
+English    100  0.7597  0.7209 -0.0388  1.7440  1.1189 -0.6251  0.0184 -0.0419 -0.0327
+German     100  0.7457  0.7106 -0.0351  2.4885  1.3335 -1.1550  0.0478 -0.0402 -0.0605
+Romanian   100  0.7702  0.7644 -0.0058  2.4975  1.3404 -1.1571  0.1144 -0.0067 -0.0606
+Hungarian  100  0.7538  0.7290 -0.0248  2.6083  1.7389 -0.8693  0.0821 -0.0267 -0.0455
+Finnish    100  0.7844  0.7187 -0.0657  2.4872  1.5068 -0.9804  0.0531 -0.0636 -0.0513
+Turkish    100  0.7895  0.7182 -0.0713  2.5985  1.6987 -0.8997 -0.0050 -0.0767 -0.0471
+Spanish    100  0.7479  0.7166 -0.0312  1.9138  1.0949 -0.8189  0.0550 -0.0350 -0.0429
+French     100  0.7392  0.7235 -0.0156  1.7977  1.0099 -0.7877  0.0821 -0.0159 -0.0412
+Dutch      100  0.8003  0.7370 -0.0633  2.6448  1.4932 -1.1516  0.0274 -0.0672 -0.0603
+Swedish    100  0.8260  0.7406 -0.0853  3.0977  1.7276 -1.3702  0.0119 -0.0892 -0.0717
+Polish     100  0.7760  0.7109 -0.0650  2.6167  1.5257 -1.0911  0.0405 -0.0654 -0.0571
+Czech      100  0.7127  0.7049 -0.0078  2.4446  1.3070 -1.1376  0.1145 -0.0079 -0.0595
+Bulgarian  100  0.8137  0.6814 -0.1323  2.6335  1.4438 -1.1896 -0.0108 -0.1390 -0.0623
+Russian    100  0.7285  0.6773 -0.0512  1.8879  1.0843 -0.8035  0.0309 -0.0580 -0.0421
+Ukrainian  100  0.8198  0.7488 -0.0711  2.3501  1.2859 -1.0643  0.0457 -0.0789 -0.0557
+language level (n = 15 languages):
+  dG     mean -0.0510 (SE 0.0087, t-test p = 4.1e-05), > 0 in 0/15
+  dH     mean -1.0068 (SE 0.0516, t-test p = 1.5e-11), > 0 in 0/15  [nats]
+  dG0    mean +0.0472 (SE 0.0099, t-test p = 0.00029), > 0 in 13/15  (unwatermarked baseline)
+  dpw    mean -0.0541 (SE 0.0091, t-test p = 3.4e-05), > 0 in 0/15  (model-implied P(green))
+  r(dH, dG) = +0.36 (p = 0.19);  dG = +0.0097 + 0.0603 dH  (intercept p = 0.83)
+  cross-language slope of G on H in the slope source (15 languages): 0.0523 per nat (SE 0.0195)
+  dG predicted by that slope: mean -0.0527 vs observed -0.0510 (103% of the shift)
+  prompt level (1500 pairs), language fixed effects: dG on dH slope 0.0173 per nat (SE 0.0043, p = 5.9e-05)

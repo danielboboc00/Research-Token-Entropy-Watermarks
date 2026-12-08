@@ -1,0 +1,215 @@
+{
+  "backend": "ollama",
+  "tactic": "paraphrase",
+  "rewrite_level": null,
+  "style": null,
+  "target_margin": 0.0,
+  "selection": "min-divergence",
+  "noop_lex_floor": 0.05,
+  "noop": false,
+  "model": "llama3.2:3b",
+  "base_url": "http://127.0.0.1:11500",
+  "temperature": 0.9,
+  "prompt_chars": 795,
+  "input_chars": 407,
+  "reasoning_effort": "none",
+  "markllm": {
+    "scheme": "kgw",
+    "before": {
+      "detector": "markllm",
+      "scheme": "kgw",
+      "vendor": "open-llm",
+      "available": true,
+      "is_watermarked": true,
+      "score": 10.758304548174356,
+      "threshold": 4.0,
+      "note": "detected via resident MarkLLM serve worker"
+    },
+    "after": {
+      "detector": "markllm",
+      "scheme": "kgw",
+      "vendor": "open-llm",
+      "available": true,
+      "is_watermarked": false,
+      "score": 1.9700731252448171,
+      "threshold": 4.0,
+      "note": "detected via resident MarkLLM serve worker"
+    },
+    "cleared": true,
+    "score_after": 1.9701,
+    "margin": 2.0299,
+    "note": "MarkLLM detection is only valid against the SAME scheme config + keys used at generation; it does not certify a vendor detector."
+  },
+  "candidates": 1,
+  "max_loops": 10,
+  "evaluator": "markllm",
+  "chunked": false,
+  "chunk_shuffle": false,
+  "mlm": false,
+  "attempts_made": 5,
+  "passed": true,
+  "candidate_scores": [
+    {
+      "loop": 0,
+      "lexical_divergence": 0.931,
+      "selection_score": 0.931,
+      "score_after": 4.8219,
+      "threshold": 4.0,
+      "margin": -0.8219,
+      "raw_margin": -0.821927041355651,
+      "selected": false,
+      "passed": false,
+      "evaluation": {
+        "detector": "markllm",
+        "scheme": "kgw",
+        "vendor": "open-llm",
+        "available": true,
+        "is_watermarked": true,
+        "score": 4.821927041355651,
+        "threshold": 4.0,
+        "note": "detected via resident MarkLLM serve worker"
+      },
+      "layer_a_after": {
+        "input_length": 525,
+        "output_length": 525,
+        "removed": {},
+        "replaced": {},
+        "removed_count": 0,
+        "replaced_count": 0,
+        "nfkc_changed": false
+      }
+    },
+    {
+      "loop": 1,
+      "lexical_divergence": 0.8091,
+      "selection_score": 0.8091,
+      "score_after": 7.6026,
+      "threshold": 4.0,
+      "margin": -3.6026,
+      "raw_margin": -3.6026311234992843,
+      "selected": false,
+      "passed": false,
+      "evaluation": {
+        "detector": "markllm",
+        "scheme": "kgw",
+        "vendor": "open-llm",
+        "available": true,
+        "is_watermarked": true,
+        "score": 7.602631123499284,
+        "threshold": 4.0,
+        "note": "detected via resident MarkLLM serve worker"
+      },
+      "layer_a_after": {
+        "input_length": 516,
+        "output_length": 516,
+        "removed": {},
+        "replaced": {},
+        "removed_count": 0,
+        "replaced_count": 0,
+        "nfkc_changed": false
+      }
+    },
+    {
+      "loop": 2,
+      "lexical_divergence": 0.7521,
+      "selection_score": 0.7521,
+      "score_after": 8.692,
+      "threshold": 4.0,
+      "margin": -4.692,
+      "raw_margin": -4.691982616052153,
+      "selected": false,
+      "passed": false,
+      "evaluation": {
+        "detector": "markllm",
+        "scheme": "kgw",
+        "vendor": "open-llm",
+        "available": true,
+        "is_watermarked": true,
+        "score": 8.691982616052153,
+        "threshold": 4.0,
+        "note": "detected via resident MarkLLM serve worker"
+      },
+      "layer_a_after": {
+        "input_length": 714,
+        "output_length": 714,
+        "removed": {},
+        "replaced": {},
+        "removed_count": 0,
+        "replaced_count": 0,
+        "nfkc_changed": false
+      }
+    },
+    {
+      "loop": 3,
+      "lexical_divergence": 0.9429,
+      "selection_score": 0.9429,
+      "score_after": 4.0403,
+      "threshold": 4.0,
+      "margin": -0.0403,
+      "raw_margin": -0.04025201734203243,
+      "selected": false,
+      "passed": false,
+      "evaluation": {
+        "detector": "markllm",
+        "scheme": "kgw",
+        "vendor": "open-llm",
+        "available": true,
+        "is_watermarked": true,
+        "score": 4.040252017342032,
+        "threshold": 4.0,
+        "note": "detected via resident MarkLLM serve worker"
+      },
+      "layer_a_after": {
+        "input_length": 616,
+        "output_length": 616,
+        "removed": {},
+        "replaced": {},
+        "removed_count": 0,
+        "replaced_count": 0,
+        "nfkc_changed": false
+      }
+    },
+    {
+      "loop": 4,
+      "lexical_divergence": 0.9835,
+      "selection_score": 0.9835,
+      "score_after": 1.9701,
+      "threshold": 4.0,
+      "margin": 2.0299,
+      "raw_margin": 2.0299268747551826,
+      "selected": true,
+      "passed": true,
+      "evaluation": {
+        "detector": "markllm",
+        "scheme": "kgw",
+        "vendor": "open-llm",
+        "available": true,
+        "is_watermarked": false,
+        "score": 1.9700731252448171,
+        "threshold": 4.0,
+        "note": "detected via resident MarkLLM serve worker"
+      },
+      "layer_a_after": {
+        "input_length": 451,
+        "output_length": 451,
+        "removed": {},
+        "replaced": {},
+        "removed_count": 0,
+        "replaced_count": 0,
+        "nfkc_changed": false
+      }
+    }
+  ],
+  "layer_a_after": {
+    "input_length": 451,
+    "output_length": 451,
+    "removed": {},
+    "replaced": {},
+    "removed_count": 0,
+    "replaced_count": 0,
+    "nfkc_changed": false
+  },
+  "output_chars": 451,
+  "mode": "rewritten",
+  "note": "Layer B is best-effort against statistical token-sampling watermarks; cannot certify removal against a vendor detector. Cross-model hygiene: rewrite with a model that is neither the generator nor itself watermarked, or the rewritten text can be re-stamped."
+}

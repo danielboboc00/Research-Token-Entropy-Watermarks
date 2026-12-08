@@ -1,0 +1,44 @@
+THEORY CHECK, KGW (gamma 0.5, delta 2.0): Shannon entropy H vs spike entropy S; Kirchenbauer et al.'s lower bound
+bound: G >= gamma alpha S / (1 + (alpha - 1) gamma) = 0.8808 S; spike modulus z = 0.7616
+H, S: unwatermarked branch (pre-treatment); Sw: S on the watermarked path (for the bound). Language level, n = languages; joint OLS per SD.
+
+=== 0.5B  (q05_B; 15 languages)   r(H, S) = +0.90
+  G     : r(H) +0.85 (p = 6.6e-05), r(S) +0.96 (p = 9.7e-09) | joint: fertility +0.0011 (p = 0.62), S +0.0240 (p = 1.5e-07)
+  G - pu: r(H) +0.85 (p = 6.9e-05), r(S) +0.95 (p = 1.1e-07) | joint: fertility +0.0042 (p = 0.021), S +0.0158 (p = 3.6e-07)
+  cap   : r(H) +0.86 (p = 4.8e-05), r(S) +0.96 (p = 9.9e-09) | joint: fertility +0.0038 (p = 0.0095), S +0.0163 (p = 1.7e-08)
+  bound: mean G 0.8104, mean bound 0.7429; G - bound +0.0527 (Spanish) .. +0.0814 (Finnish); G / bound 1.073 .. 1.107; violated in 0/15
+
+=== 1.5B  (main_B,ext_B; 15 languages)   r(H, S) = +0.95
+  G     : r(H) +0.85 (p = 4.9e-05), r(S) +0.93 (p = 4.3e-07) | joint: fertility -0.0021 (p = 0.45), S +0.0225 (p = 2e-06)
+  G - pu: r(H) +0.91 (p = 2.7e-06), r(S) +0.98 (p = 5.5e-10) | joint: fertility +0.0021 (p = 0.14), S +0.0190 (p = 5.5e-09)
+  cap   : r(H) +0.92 (p = 1.7e-06), r(S) +0.98 (p = 1.1e-10) | joint: fertility +0.0019 (p = 0.13), S +0.0195 (p = 1.2e-09)
+  bound: mean G 0.7841, mean bound 0.7227; G - bound +0.0457 (Ukrainian) .. +0.0756 (Finnish); G / bound 1.063 .. 1.103; violated in 0/15
+
+=== 1.5B 4-bit  (q15_4bit_B; 15 languages)   r(H, S) = +0.95
+  G     : r(H) +0.91 (p = 3.2e-06), r(S) +0.93 (p = 3.6e-07) | joint: fertility +0.0012 (p = 0.66), S +0.0219 (p = 3.4e-06)
+  G - pu: r(H) +0.87 (p = 2.5e-05), r(S) +0.93 (p = 7.7e-07) | joint: fertility +0.0048 (p = 0.058), S +0.0183 (p = 3.5e-06)
+  cap   : r(H) +0.88 (p = 1.4e-05), r(S) +0.96 (p = 1.2e-08) | joint: fertility +0.0040 (p = 0.026), S +0.0197 (p = 3.2e-08)
+  bound: mean G 0.8036, mean bound 0.7407; G - bound +0.0490 (Bulgarian) .. +0.0740 (Romanian); G / bound 1.064 .. 1.100; violated in 0/15
+
+=== 3B 4-bit  (q3b4_B; 15 languages)   r(H, S) = +0.93
+  G     : r(H) +0.76 (p = 0.0011), r(S) +0.90 (p = 4.5e-06) | joint: fertility -0.0008 (p = 0.77), S +0.0189 (p = 1.5e-05)
+  G - pu: r(H) +0.86 (p = 3.2e-05), r(S) +0.98 (p = 2.1e-10) | joint: fertility +0.0008 (p = 0.46), S +0.0178 (p = 1.7e-09)
+  cap   : r(H) +0.89 (p = 8.3e-06), r(S) +0.99 (p = 1.6e-12) | joint: fertility +0.0011 (p = 0.15), S +0.0187 (p = 8.8e-12)
+  bound: mean G 0.7468, mean bound 0.6852; G - bound +0.0424 (Ukrainian) .. +0.0794 (Finnish); G / bound 1.063 .. 1.114; violated in 0/15
+
+=== EuroLLM-1.7B  (euro_B; 15 languages)   r(H, S) = +0.81
+  G     : r(H) +0.73 (p = 0.0022), r(S) +0.85 (p = 6.1e-05) | joint: fertility +0.0000 (p = 0.99), S +0.0120 (p = 0.00013)
+  G - pu: r(H) +0.74 (p = 0.0015), r(S) +0.95 (p = 5.7e-08) | joint: fertility +0.0011 (p = 0.26), S +0.0107 (p = 9.9e-08)
+  cap   : r(H) +0.67 (p = 0.0065), r(S) +0.93 (p = 5.1e-07) | joint: fertility +0.0009 (p = 0.41), S +0.0099 (p = 1e-06)
+  bound: mean G 0.7629, mean bound 0.7060; G - bound +0.0393 (French) .. +0.0700 (Dutch); G / bound 1.056 .. 1.097; violated in 0/15
+
+pooled over 75 (model, language) points; model dummies with reference 0.5B; offset of EuroLLM-1.7B at equal predictor against all other points:
+  G      on H: R^2 0.856;  model dummies F = 0.91, p = 0.46;  EuroLLM-1.7B offset -0.0038 (SE 0.0037, p = 0.31)
+  G      on S: R^2 0.927;  model dummies F = 2.06, p = 0.096;  EuroLLM-1.7B offset -0.0068 (SE 0.0025, p = 0.0089)
+  G - pu on H: R^2 0.877;  model dummies F = 2.49, p = 0.051;  EuroLLM-1.7B offset -0.0046 (SE 0.0031, p = 0.14)
+  G - pu on S: R^2 0.950;  model dummies F = 4.60, p = 0.0024;  EuroLLM-1.7B offset -0.0072 (SE 0.0018, p = 0.00011)
+  cap    on H: R^2 0.879;  model dummies F = 2.90, p = 0.028;  EuroLLM-1.7B offset -0.0011 (SE 0.0031, p = 0.71)
+  cap    on S: R^2 0.968;  model dummies F = 2.79, p = 0.033;  EuroLLM-1.7B offset -0.0037 (SE 0.0015, p = 0.016)
+  bound over all points: violated in 0/75; G - bound +0.0393 .. +0.0814; S (watermarked path) 0.739 .. 0.889
+
+Caveat: generation samples from the top-k 50 after the bias (transformers' order) while S is computed on the full vocabulary, and the green lists come from a fixed key, not drawn at random; the bound is used as an empirical reference, not as a guarantee.

@@ -1,0 +1,31 @@
+{
+  "design": "B",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "quant": "none",
+  "algorithms": [
+    "KGW",
+    "Unigram"
+  ],
+  "langs": [
+    "arb_Arab",
+    "hin_Deva",
+    "kor_Hang",
+    "vie_Latn",
+    "ind_Latn"
+  ],
+  "gen": {
+    "max_new_tokens": 200,
+    "min_new_tokens": 180,
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "no_repeat_ngram_size": 4
+  },
+  "base_seed": 20260816,
+  "batch_size": 8,
+  "prompt_rule": "same text as A, chat template + native instruction",
+  "git_commit": "950d144",
+  "created": "2026-11-11 17:10:35"
+}

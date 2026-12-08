@@ -1,0 +1,25 @@
+{
+  "backend": "ollama",
+  "tactic": "strategy",
+  "mode": "strategy",
+  "strategy": [
+    "paraphrase@0.8",
+    "mlm@0.2"
+  ],
+  "steps": [
+    {
+      "tactic": "paraphrase",
+      "intensity": 0.8,
+      "in_chars": 513,
+      "out_chars": 694
+    },
+    {
+      "tactic": "mlm",
+      "intensity": 0.2,
+      "in_chars": 694,
+      "out_chars": 689
+    }
+  ],
+  "input_chars": 513,
+  "output_chars": 689
+}

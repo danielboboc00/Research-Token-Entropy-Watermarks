@@ -1,0 +1,13 @@
+KGW: fertility vs entropy with the key's per-language baseline removed (on-language prompts)
+Language level: n = languages; joint OLS per SD of fertility and H; LOO = leave one language out.
+
+=== 1.5B 4-bit laptop, 20 languages  (lap_q15_4bit_B; 20 languages, 1808 prompts)
+  unwatermarked G0: 0.484 (Dutch) .. 0.523 (Ukrainian), SD 0.0095;  r(fertility, G0) = +0.16 (p = 0.5);  r(H, G0) = +0.03
+  model-implied baseline on the watermarked path pu: 0.499 .. 0.538;  r(pu, G0) = +0.88
+  G     : r(fert) +0.47 (p = 0.035), r(H) +0.78 (p = 5.4e-05) | joint: fert +0.0108 (p = 0.00068), H +0.0184 (p = 1.9e-06) | LOO: fert min p 4.9e-05, H max p 2.1e-05
+  G - G0: r(fert) +0.43 (p = 0.059), r(H) +0.80 (p = 2.6e-05) | joint: fert +0.0093 (p = 0.0019), H +0.0182 (p = 1.6e-06) | LOO: fert min p 0.00045, H max p 2e-05
+  G - pu: r(fert) +0.46 (p = 0.043), r(H) +0.74 (p = 0.00017) | joint: fert +0.0093 (p = 0.0029), H +0.0156 (p = 1.8e-05) | LOO: fert min p 0.00096, H max p 0.0002
+  cap   : r(fert) +0.40 (p = 0.081), r(H) +0.81 (p = 1.5e-05) | joint: fert +0.0081 (p = 0.0037), H +0.0175 (p = 1.4e-06) | LOO: fert min p 0.00097, H max p 1.8e-05
+  token level (332744 watermarked word-initial and continuation tokens), pooled entropy deciles:
+    green  SD across languages raw 0.0243 -> standardised 0.0133 (70% of the variance removed);  r(fertility, standardised) = +0.79 (p = 3.7e-05)
+    cap    SD across languages raw 0.0221 -> standardised 0.0045 (96% of the variance removed);  r(fertility, standardised) = +0.08 (p = 0.75)

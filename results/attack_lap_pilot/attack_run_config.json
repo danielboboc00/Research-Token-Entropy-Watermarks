@@ -1,0 +1,23 @@
+{
+  "tool": "/home/daniel/Work/attack/watermarks-remover",
+  "tool_commit": "5a62be6338d2812372b1da440e55c82922f97d53",
+  "tool_dirty": false,
+  "tool_python": "/home/daniel/Work/attack/venv-attack/bin/python",
+  "tool_env": "Python 3.10.12; torch 2.10.0+cpu (CUDA False), transformers 4.57.6",
+  "configs": [
+    "A",
+    "S",
+    "L"
+  ],
+  "ollama_url": "http://127.0.0.1:11500",
+  "ollama_version": "0.40.12",
+  "ollama_model": "llama3.2:3b",
+  "ollama_model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "temperature": "tool default (0.9); Ollama sets no seed",
+  "strategy": "paraphrase@0.8,mlm@0.2",
+  "candidates": 1,
+  "max_loops": 10,
+  "evaluator": "attack_detector.py serve on 127.0.0.1:18731 (V 151936, cuda, z threshold 4.0)",
+  "created": "2026-11-12 17:36:07",
+  "git_commit": "f56b424"
+}

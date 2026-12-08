@@ -1,0 +1,71 @@
+KGW remedy: per-language delta that equalises the expected green fraction (reference runs: lap_q15_B, lap_q15_noneu_B)
+gamma 0.5, run delta 2.0; delta grid 0.5, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.5, 4, 5; contexts: wm branch; on-language prompts (lid_bcms.csv, fallback lid.csv); 1879 prompts, 20 languages
+target G* = 0.7812 (mean of G_L(run delta))
+
+1. per language (sorted by G at the run delta). G_obs = observed G/T on the ids at the run delta;
+   G_hat = predicted from pw; delta_L solves G_hat(delta_L) = G*; other = delta_L from the other branch;
+   KL and dlogp = per-token cost (nats) at the run delta and at delta_L; tok/wrd@z4 = expected tokens and
+   words to z = 4 at G (words = tokens / text fertility), at the run delta and at G*.
+   language     n  fert     H  G_obs  G_hat delta_L  other   KL@2   KL@L   dlp@2   dlp@L  tok@2  wrd@2 wrd@G*
+   French      94  1.71  1.79  0.739  0.739    2.53   2.58  0.272  0.367  -0.194  -0.285   69.8   43.7   31.6
+   Russian     98  2.51  1.86  0.748  0.740    2.54   2.81  0.301  0.394  -0.201  -0.295   69.3   28.8   21.0
+   Spanish     98  1.62  1.93  0.748  0.745    2.44   2.57  0.308  0.388  -0.208  -0.283   66.5   38.9   29.6
+   Indonesian  97  2.18  1.99  0.755  0.753    2.36   2.67  0.322  0.385  -0.203  -0.263   62.6   30.0   24.2
+   Korean      90  3.09  2.00  0.760  0.754    2.30   2.48  0.325  0.383  -0.236  -0.295   61.9   23.2   19.0
+   Vietnamese  91  1.29  1.86  0.764  0.760    2.24   2.47  0.305  0.350  -0.219  -0.263   59.0   48.3   41.4
+   Hindi       77  4.75  1.53  0.766  0.766    2.16   2.31  0.245  0.279  -0.142  -0.163   56.7   11.2   10.0
+   English     99  1.28  1.75  0.773  0.767    2.15   2.31  0.289  0.319  -0.197  -0.223   56.0   46.3   41.8
+   Arabic      97  2.30  2.29  0.779  0.776    2.05   2.26  0.359  0.369  -0.245  -0.255   52.4   23.3   22.5
+   German      98  1.95  2.45  0.789  0.787    1.94   2.16  0.404  0.393  -0.221  -0.212   48.6   25.2   26.2
+   Czech       99  2.89  2.41  0.790  0.789    1.93   2.06  0.373  0.359  -0.225  -0.212   48.0   15.7   16.5
+   Turkish     93  2.53  2.60  0.794  0.792    1.90   2.06  0.420  0.400  -0.226  -0.207   47.0   19.4   20.9
+   Romanian    87  2.14  2.59  0.795  0.793    1.88   2.09  0.438  0.416  -0.251  -0.228   46.5   21.5   23.3
+   Dutch       92  1.87  2.70  0.796  0.794    1.88   1.96  0.445  0.422  -0.258  -0.235   46.3   24.5   26.8
+   Polish      99  2.52  2.71  0.797  0.795    1.86   2.02  0.433  0.407  -0.231  -0.206   46.0   18.5   20.4
+   Finnish     98  3.35  2.46  0.802  0.803    1.79   1.89  0.393  0.353  -0.230  -0.193   43.7   12.8   14.8
+   Ukrainian   97  3.68  2.32  0.813  0.810    1.71   1.90  0.351  0.298  -0.196  -0.149   41.5   10.9   13.2
+   Bulgarian   81  2.88  2.54  0.817  0.816    1.68   1.88  0.386  0.323  -0.196  -0.145   40.0   13.3   16.8
+   Hungarian   99  3.03  2.59  0.824  0.819    1.65   1.73  0.400  0.333  -0.220  -0.161   39.4   12.4   15.9
+   Swedish     95  2.08  2.95  0.827  0.826    1.61   1.83  0.501  0.422  -0.254  -0.181   37.6   17.5   23.6
+
+2. summary
+   prediction check at the run delta: G_hat - G_obs mean -0.0025, max |.| 0.0078 (sampling SE of G_obs 0.0029..0.0048)
+   at the run delta: G spread 0.087, SD 0.0270; r(H, G) = +0.84 (p = 3.5e-06)
+   delta_L 1.61 (Swedish) .. 2.54 (Russian); r(H, delta_L) = -0.83 (p = 7.2e-06)
+   delta_L from the other branch's contexts: mean difference +0.171, max |.| 0.309
+   cost, mean over languages: KL 0.3636 -> 0.3679 nats/token; dlogp -0.2176 -> -0.2227
+   cost range at delta_L: KL 0.2786 (Hindi) .. 0.4217 (Swedish)
+   words to z = 4: at the run delta 10.9..48.3 (SD 11.8); at G* 10.0..41.8 (SD 8.4): equal G leaves the fertility differences
+
+generate.py --kgw-delta arb_Arab=2.05,bul_Cyrl=1.68,ces_Latn=1.93,deu_Latn=1.94,eng_Latn=2.15,fin_Latn=1.79,fra_Latn=2.53,hin_Deva=2.16,hun_Latn=1.65,ind_Latn=2.36,kor_Hang=2.30,nld_Latn=1.88,pol_Latn=1.86,ron_Latn=1.88,rus_Cyrl=2.54,spa_Latn=2.44,swe_Latn=1.61,tur_Latn=1.90,ukr_Cyrl=1.71,vie_Latn=2.24
+
+3. validation run lap_q15_rem_B (640 KGW rows; 640 paired with the reference by code and prompt)
+   seed equal in 640/640 pairs; unwatermarked ids identical in 640/640; watermarked ids identical in 45/640 (expected only where delta_L equals the run delta)
+   per language (on-language in both branches of both runs; G = observed G/T on the ids):
+   language     n on_ref on_val delta_L  G_ref  G_val     SE G_hat_L G_val-G* G_val-hat
+   French      32   1.00   1.00    2.53  0.747  0.787 0.0059   0.788  +0.0061   -0.0012
+   Indonesian  31   0.97   0.97    2.36  0.753  0.799 0.0062   0.783  +0.0174   +0.0159
+   Spanish     31   0.97   1.00    2.44  0.756  0.797 0.0062   0.786  +0.0153   +0.0102
+   Russian     30   0.97   0.94    2.54  0.756  0.785 0.0068   0.791  +0.0041   -0.0052
+   Vietnamese  28   0.94   0.91    2.24  0.764  0.789 0.0065   0.785  +0.0082   +0.0041
+   Korean      28   0.88   0.94    2.30  0.768  0.792 0.0073   0.782  +0.0111   +0.0107
+   Hindi       23   0.78   0.84    2.16  0.771  0.800 0.0073   0.781  +0.0186   +0.0190
+   English     32   1.00   1.00    2.15  0.774  0.785 0.0075   0.782  +0.0036   +0.0025
+   Arabic      30   0.94   0.94    2.05  0.785  0.784 0.0070   0.789  +0.0025   -0.0053
+   Dutch       29   0.91   0.91    1.88  0.792  0.784 0.0064   0.781  +0.0023   +0.0026
+   Czech       32   1.00   1.00    1.93  0.793  0.780 0.0060   0.784  -0.0015   -0.0041
+   German      31   0.97   0.97    1.94  0.794  0.787 0.0062   0.787  +0.0059   +0.0001
+   Turkish     31   0.97   0.97    1.90  0.794  0.786 0.0056   0.783  +0.0047   +0.0028
+   Romanian    27   0.88   0.84    1.88  0.800  0.782 0.0061   0.787  +0.0007   -0.0053
+   Finnish     30   0.94   0.97    1.79  0.806  0.786 0.0061   0.784  +0.0047   +0.0019
+   Polish      31   0.97   0.97    1.86  0.806  0.793 0.0059   0.787  +0.0114   +0.0056
+   Ukrainian   29   0.97   0.94    1.71  0.817  0.781 0.0058   0.787  -0.0003   -0.0056
+   Hungarian   31   0.97   0.97    1.65  0.823  0.771 0.0060   0.782  -0.0104   -0.0115
+   Bulgarian   26   0.81   0.91    1.68  0.824  0.777 0.0073   0.783  -0.0039   -0.0059
+   Swedish     27   0.91   0.91    1.61  0.832  0.777 0.0068   0.787  -0.0040   -0.0099
+   across languages (n = 20): G spread 0.086 -> 0.029; SD 0.0258 -> 0.0074 (SD expected from sampling noise alone ~0.0065)
+   r(H, G): +0.82 (p = 8.1e-06) -> -0.62 (p = 0.0035)
+   mean G: 0.7877 -> 0.7861 (target 0.7812)
+   prediction: G_val - G_hat(delta_L) mean +0.0011, max |.| 0.0190; at the run delta on the same prompts G_ref - G_hat +0.0025
+   G moved in the direction of delta_L - 2 in 19/20 languages
+   on-language share (KGW, both branches): reference 0.936, validation 0.944

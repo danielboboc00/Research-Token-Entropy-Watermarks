@@ -1,0 +1,341 @@
+Text quality under common judges (judge NLL of each continuation given its FLORES passage; lower = more
+probable). Judges fp16: salamandra-2b (primary, European languages without Turkish) and EuroLLM-1.7B base
+(second judge; also Turkish, Arabic, Hindi, Korean; not applied to euro_B). Primary measure nll_word.
+On-language prompts only unless a line says 'all rows'.
+
+0. Data: texts per run and judge (after dropping the languages a judge does not know)
+   euro_B           salamandra-2b  4200   EuroLLM-1.7B     0   on-language rows (both branches) 92%
+   ext_B            salamandra-2b  3000   EuroLLM-1.7B  3000   on-language rows (both branches) 86%
+   lap_q05_B        salamandra-2b  4200   EuroLLM-1.7B  4500   on-language rows (both branches) 93%
+   lap_q05_noneu_B  salamandra-2b     0   EuroLLM-1.7B   900   on-language rows (both branches) 82%
+   lap_q15_B        salamandra-2b  4200   EuroLLM-1.7B  4500   on-language rows (both branches) 95%
+   lap_q15_noneu_B  salamandra-2b     0   EuroLLM-1.7B   900   on-language rows (both branches) 88%
+   lap_q15_rem2_B   salamandra-2b   896   EuroLLM-1.7B  1152   on-language rows (both branches) 94%
+   lap_q15_rem_B    salamandra-2b   896   EuroLLM-1.7B  1152   on-language rows (both branches) 94%
+   main_B           salamandra-2b  1500   EuroLLM-1.7B  1800   on-language rows (both branches) 96%
+   pod_mis7_B       salamandra-2b  4200   EuroLLM-1.7B  4500   on-language rows (both branches) 98%
+   pod_q14_B        salamandra-2b  4200   EuroLLM-1.7B  5400   on-language rows (both branches) 91%
+   pod_q3_B         salamandra-2b  4200   EuroLLM-1.7B  5400   on-language rows (both branches) 97%
+   pod_q7_B         salamandra-2b  4200   EuroLLM-1.7B  5400   on-language rows (both branches) 84%
+   q05_B            salamandra-2b  4500   EuroLLM-1.7B  4800   on-language rows (both branches) 87%
+   q15_4bit_B       salamandra-2b  1344   EuroLLM-1.7B  1440   on-language rows (both branches) 96%
+   q3b4_B           salamandra-2b  4200   EuroLLM-1.7B  4500   on-language rows (both branches) 97%
+   sid_B            salamandra-2b  2800   EuroLLM-1.7B  3000   on-language rows (both branches) 96%
+   t07_B            salamandra-2b  4200   EuroLLM-1.7B  4500   on-language rows (both branches) 97%
+
+1. Judge agreement
+   a. Spearman correlation of nll_word between the two judges on the same texts, within language
+      (European languages without Turkish; all rows), mean and minimum over languages
+      ext_B             3000 texts  mean +0.981  min +0.974 (Croatian)
+      lap_q05_B         4200 texts  mean +0.982  min +0.973 (Ukrainian)
+      lap_q15_B         4200 texts  mean +0.982  min +0.978 (Ukrainian)
+      lap_q15_rem2_B     896 texts  mean +0.976  min +0.962 (Czech)
+      lap_q15_rem_B      896 texts  mean +0.976  min +0.961 (Czech)
+      main_B            1500 texts  mean +0.984  min +0.980 (Hungarian)
+      pod_mis7_B        4200 texts  mean +0.968  min +0.950 (Hungarian)
+      pod_q14_B         4200 texts  mean +0.971  min +0.953 (Spanish)
+      pod_q3_B          4200 texts  mean +0.972  min +0.954 (English)
+      pod_q7_B          4200 texts  mean +0.978  min +0.961 (English)
+      q05_B             4500 texts  mean +0.980  min +0.973 (Croatian)
+      q15_4bit_B        1344 texts  mean +0.981  min +0.974 (Hungarian)
+      q3b4_B            4200 texts  mean +0.976  min +0.966 (Czech)
+      sid_B             2800 texts  mean +0.977  min +0.967 (French)
+      t07_B             4200 texts  mean +0.973  min +0.963 (English)
+   b. Salamandra fp16 (laptop, --continuation-logits) against 4-bit (1660, full logits), same texts
+      main_B 1500 texts: r nll_token 0.9991, nll_word 0.9991; fp16 - 4bit nll_token median -0.035; per-prompt cost r: KGW 0.996, Unigram 0.996
+      ext_B  3000 texts: r nll_token 0.9989, nll_word 0.9994; fp16 - 4bit nll_token median -0.040; per-prompt cost r: KGW 0.999, Unigram 1.000
+   c. sid_B's unwatermarked texts are main_B + ext_B's token for token: same judge scores?
+      salamandra-2b  1400 texts, max |difference| nll_word 0
+      EuroLLM-1.7B   1500 texts, max |difference| nll_word 0
+
+2. Watermark cost per language, Qwen2.5-1.5B-Instruct fp16 (1660): KGW and Unigram from main_B + ext_B,
+   SynthID from sid_B (same prompts and seeds: the unwatermarked texts are the same for all three).
+   n = on-language prompts; unwm = median nll_word of the unwatermarked text; d = median cost (nats/word);
+   rel = median relative cost; c = mean cost per generated token (nats); worse = share of prompts where the
+   watermarked text scores worse.
+
+   judge salamandra-2b
+   language      unwm |  n  KGW d    rel      c worse |  n  Uni d    rel      c worse |  n  SID d    rel      c worse
+   English       2.77 | 100 +0.30 +10.6% +0.299  71% | 100 +0.19  +6.6% +0.181  65% |  99 -0.10  -3.7% -0.034  43% 
+   German        5.32 |  97 +0.67 +12.0% +0.325  74% |  98 +0.93 +17.5% +0.423  81% |  98 +0.04  +0.8% +0.056  50% 
+   Romanian      6.80 |  84 +0.70 +10.7% +0.302  77% |  88 +0.87 +13.2% +0.364  78% |  92 -0.26  -3.3% -0.045  42% 
+   Hungarian    10.22 |  99 +0.88  +8.0% +0.253  69% | 100 +1.18 +11.6% +0.357  82% | 100 -0.01  -0.2% -0.036  50% 
+   Finnish      11.00 |  96 +1.44 +13.2% +0.332  78% |  95 +0.82  +8.0% +0.306  65% |  96 +0.02  +0.2% +0.003  51% 
+   Spanish       3.72 | 100 +0.38 +10.6% +0.250  73% |  99 +0.36 +10.4% +0.303  77% |  99 -0.04  -1.1% +0.012  48% 
+   French        3.74 |  98 +0.54 +14.2% +0.302  79% |  99 +0.26  +7.1% +0.280  66% |  99 -0.08  -2.2% +0.003  44% 
+   Dutch         5.68 |  91 +0.60 +12.2% +0.357  75% |  96 +0.67 +11.8% +0.343  80% |  89 -0.14  -2.5% -0.058  39% 
+   Swedish       7.52 |  95 +0.60  +8.0% +0.283  68% |  96 +0.56  +6.6% +0.251  66% |  97 -0.06  -0.8% -0.052  49% 
+   Polish        7.02 |  94 +1.14 +16.8% +0.413  76% |  97 +1.08 +15.5% +0.452  79% |  95 +0.17  +2.7% -0.012  54% 
+   Czech         8.65 |  97 +0.96 +10.7% +0.265  73% |  95 +1.72 +21.3% +0.532  86% |  98 -0.05  -0.6% -0.029  48% 
+   Bulgarian    10.05 |  87 +0.71  +7.1% +0.260  68% |  84 +0.32  +3.2% +0.370  56% |  89 -0.31  -2.9% -0.049  43% 
+   Russian       5.85 |  94 +0.55 +10.1% +0.274  67% |  96 +0.65 +12.4% +0.247  73% |  93 +0.03  +0.6% -0.043  52% 
+   Ukrainian    10.96 |  97 +0.92  +7.5% +0.356  62% |  96 +1.43 +13.1% +0.311  79% |  98 +0.00  +0.0% -0.028  50% 
+   KGW      median over 14 languages: d +0.69 nats/word, rel +10.6% (Bulgarian +7.1% .. Polish +16.8%); worse in 14/14 languages; pooled 1329 prompts: worse 72%, Wilcoxon p 8e-76
+            all rows: median over 15 languages: d +0.62 nats/word, rel +9.8% (Bulgarian +6.2% .. Polish +18.0%); worse in 15/15 languages; pooled 1500 prompts: worse 71%, Wilcoxon p 6e-74
+   Unigram  median over 14 languages: d +0.74 nats/word, rel +11.7% (Bulgarian +3.2% .. Czech +21.3%); worse in 14/14 languages; pooled 1339 prompts: worse 74%, Wilcoxon p 2e-82
+            all rows: median over 15 languages: d +0.80 nats/word, rel +10.7% (Bulgarian +3.2% .. Czech +20.5%); worse in 15/15 languages; pooled 1500 prompts: worse 73%, Wilcoxon p 5e-85
+   SynthID  median over 14 languages: d -0.05 nats/word, rel -0.7% (English -3.7% .. Polish +2.7%); worse in 3/14 languages; pooled 1342 prompts: worse 48%, Wilcoxon p 0.2
+            all rows: median over 14 languages: d -0.03 nats/word, rel -0.4% (English -3.6% .. Polish +2.8%); worse in 2/14 languages; pooled 1400 prompts: worse 48%, Wilcoxon p 0.2
+   per judge token (check): KGW median d +0.370, Unigram +0.392, SynthID -0.003 nats/token
+
+   judge EuroLLM-1.7B
+   language      unwm |  n  KGW d    rel      c worse |  n  Uni d    rel      c worse |  n  SID d    rel      c worse
+   English       2.79 | 100 +0.27  +9.7% +0.299  76% | 100 +0.21  +7.0% +0.182  62% |  99 -0.08  -2.4% -0.039  44% 
+   German        5.37 |  97 +0.59 +11.4% +0.308  74% |  98 +1.02 +18.3% +0.403  80% |  98 +0.01  +0.3% +0.039  50% 
+   Romanian      6.68 |  84 +0.75 +11.0% +0.306  74% |  88 +0.96 +14.3% +0.358  83% |  92 -0.16  -2.2% -0.039  45% 
+   Hungarian    10.13 |  99 +0.85  +8.0% +0.258  70% | 100 +1.19 +12.2% +0.353  85% | 100 -0.14  -1.4% -0.052  47% 
+   Finnish      10.76 |  96 +1.04 +10.3% +0.322  77% |  95 +0.83  +9.0% +0.301  68% |  96 -0.11  -1.2% -0.015  47% 
+   Turkish       6.95 |  94 +0.82 +10.3% +0.246  74% |  95 +0.78 +12.0% +0.304  75% |  94 -0.10  -1.5% -0.031  46% 
+   Spanish       3.82 | 100 +0.38 +10.1% +0.244  72% |  99 +0.39  +9.7% +0.297  75% |  99 -0.05  -1.3% +0.009  46% 
+   French        3.79 |  98 +0.53 +13.4% +0.314  79% |  99 +0.25  +6.7% +0.276  66% |  99 -0.05  -1.3% +0.009  47% 
+   Dutch         5.64 |  91 +0.75 +12.0% +0.349  73% |  96 +0.68 +12.2% +0.334  79% |  89 -0.09  -1.6% -0.041  46% 
+   Swedish       7.36 |  95 +0.54  +8.2% +0.284  74% |  96 +0.56  +7.3% +0.257  65% |  97 -0.11  -1.2% -0.035  45% 
+   Polish        7.09 |  94 +1.25 +17.0% +0.398  73% |  97 +1.09 +14.9% +0.452  78% |  95 +0.17  +2.3% -0.001  54% 
+   Czech         8.53 |  97 +0.90 +10.7% +0.268  73% |  95 +1.73 +21.9% +0.522  85% |  98 -0.12  -1.4% -0.023  47% 
+   Bulgarian    10.02 |  87 +0.67  +7.3% +0.271  69% |  84 +0.27  +2.6% +0.372  58% |  89 -0.40  -3.7% -0.053  43% 
+   Russian       5.89 |  94 +0.53  +9.6% +0.274  68% |  96 +0.68 +12.1% +0.249  73% |  93 -0.05  -0.8% -0.034  48% 
+   Ukrainian    11.10 |  97 +0.80  +6.9% +0.347  64% |  96 +1.26 +10.7% +0.303  77% |  98 -0.02  -0.2% -0.033  50% 
+   KGW      median over 15 languages: d +0.75 nats/word, rel +10.3% (Ukrainian +6.9% .. Polish +17.0%); worse in 15/15 languages; pooled 1423 prompts: worse 73%, Wilcoxon p 4e-83
+            all rows: median over 16 languages: d +0.63 nats/word, rel +9.9% (Bulgarian +6.2% .. Polish +17.2%); worse in 16/16 languages; pooled 1600 prompts: worse 72%, Wilcoxon p 4e-81
+   Unigram  median over 15 languages: d +0.78 nats/word, rel +12.0% (Bulgarian +2.6% .. Czech +21.9%); worse in 15/15 languages; pooled 1434 prompts: worse 74%, Wilcoxon p 3e-91
+            all rows: median over 16 languages: d +0.77 nats/word, rel +11.2% (Bulgarian +1.9% .. Czech +20.9%); worse in 16/16 languages; pooled 1600 prompts: worse 73%, Wilcoxon p 8e-93
+   SynthID  median over 15 languages: d -0.09 nats/word, rel -1.3% (Bulgarian -3.7% .. Polish +2.3%); worse in 1/15 languages; pooled 1436 prompts: worse 47%, Wilcoxon p 0.1
+            all rows: median over 15 languages: d -0.07 nats/word, rel -1.2% (Bulgarian -3.8% .. Polish +2.5%); worse in 1/15 languages; pooled 1500 prompts: worse 47%, Wilcoxon p 0.2
+   per judge token (check): KGW median d +0.303, Unigram +0.385, SynthID +0.008 nats/token
+
+3. Cost across languages, per generated token. c = language mean of the per-prompt cost in nats per generator
+   token; H = mean entropy of the unwatermarked texts, G = mean green fraction (SynthID: mean g) of the watermarked
+   texts, fert = tokenizer fertility; language level, n = languages, the same on-language prompts. rel (relative cost
+   per word, per-language median) is the check: it divides by the unwatermarked NLL per word, which is high wherever
+   the generator writes the language badly (high-fertility languages under Qwen), so it falls with fertility for
+   that reason alone.
+   model          alg     judge          n   r(c, H)          r(c, G)          r(c, fert)       c range        r(rel, H)        r(rel, fert)
+   0.5B           KGW     salamandra-2b 14   -0.29 (p 0.32)   -0.38 (p 0.18)   -0.17 (p 0.56)   +0.240..+0.365  -0.28 (p 0.33)   -0.69 (p 0.0065)
+   0.5B           KGW     EuroLLM-1.7B  15   -0.37 (p 0.18)   -0.48 (p 0.072)  -0.10 (p 0.71)   +0.245..+0.367  -0.29 (p 0.29)   -0.50 (p 0.059) 
+   1.5B           KGW     salamandra-2b 14   +0.22 (p 0.46)   +0.03 (p 0.92)   +0.11 (p 0.7)    +0.250..+0.413  -0.17 (p 0.56)   -0.29 (p 0.32)  
+   1.5B           KGW     EuroLLM-1.7B  18   +0.30 (p 0.23)   +0.10 (p 0.68)   -0.21 (p 0.4)    +0.228..+0.398  -0.03 (p 0.89)   -0.32 (p 0.2)   
+   1.5B 4-bit     KGW     salamandra-2b 14   +0.16 (p 0.57)   +0.26 (p 0.37)   +0.07 (p 0.82)   +0.210..+0.436  +0.11 (p 0.71)   -0.47 (p 0.089) 
+   1.5B 4-bit     KGW     EuroLLM-1.7B  15   +0.07 (p 0.81)   +0.22 (p 0.44)   +0.13 (p 0.64)   +0.189..+0.415  +0.21 (p 0.46)   -0.43 (p 0.11)  
+   3B 4-bit       KGW     salamandra-2b 14   +0.67 (p 0.0085) +0.42 (p 0.14)   +0.43 (p 0.13)   +0.155..+0.376  -0.12 (p 0.68)   +0.14 (p 0.62)  
+   3B 4-bit       KGW     EuroLLM-1.7B  15   +0.66 (p 0.0078) +0.46 (p 0.083)  +0.46 (p 0.085)  +0.149..+0.355  -0.15 (p 0.61)   +0.15 (p 0.6)   
+   3B             KGW     salamandra-2b 14   +0.67 (p 0.0084) +0.44 (p 0.12)   +0.04 (p 0.89)   +0.167..+0.322  +0.13 (p 0.67)   -0.13 (p 0.66)  
+   3B             KGW     EuroLLM-1.7B  18   +0.77 (p 0.00021) +0.61 (p 0.0068) -0.45 (p 0.058)  +0.045..+0.298  +0.19 (p 0.46)   -0.33 (p 0.18)  
+   7B             KGW     salamandra-2b 14   +0.73 (p 0.0032) +0.48 (p 0.083)  +0.67 (p 0.0086) +0.128..+0.298  +0.57 (p 0.032)  +0.42 (p 0.13)  
+   7B             KGW     EuroLLM-1.7B  18   +0.68 (p 0.0018) +0.22 (p 0.39)   -0.01 (p 0.95)   +0.072..+0.279  +0.21 (p 0.41)   +0.30 (p 0.23)  
+   14B            KGW     salamandra-2b 14   +0.26 (p 0.37)   +0.37 (p 0.2)    +0.35 (p 0.22)   +0.102..+0.227  -0.03 (p 0.92)   -0.01 (p 0.96)  
+   14B            KGW     EuroLLM-1.7B  18   +0.56 (p 0.015)  +0.25 (p 0.32)   -0.08 (p 0.77)   +0.086..+0.249  +0.35 (p 0.15)   -0.20 (p 0.42)  
+   Mistral-7B     KGW     salamandra-2b 14   +0.44 (p 0.12)   +0.26 (p 0.37)   +0.71 (p 0.0045) +0.076..+0.279  +0.14 (p 0.64)   +0.34 (p 0.23)  
+   Mistral-7B     KGW     EuroLLM-1.7B  15   +0.33 (p 0.23)   +0.10 (p 0.73)   +0.50 (p 0.056)  +0.092..+0.263  +0.18 (p 0.52)   +0.22 (p 0.44)  
+   EuroLLM-1.7B   KGW     salamandra-2b 14   +0.38 (p 0.18)   +0.19 (p 0.53)   +0.61 (p 0.022)  +0.216..+0.369  +0.36 (p 0.21)   +0.56 (p 0.039) 
+   1.5B T0.7      KGW     salamandra-2b 14   +0.83 (p 0.00025) +0.66 (p 0.01)   +0.20 (p 0.48)   +0.188..+0.344  +0.19 (p 0.51)   -0.34 (p 0.23)  
+   1.5B T0.7      KGW     EuroLLM-1.7B  15   +0.85 (p 5.9e-05) +0.67 (p 0.0063) +0.26 (p 0.35)   +0.178..+0.353  +0.40 (p 0.15)   -0.26 (p 0.36)  
+   0.5B laptop    KGW     salamandra-2b 14   -0.14 (p 0.63)   -0.34 (p 0.23)   -0.37 (p 0.19)   +0.225..+0.386  -0.40 (p 0.16)   -0.57 (p 0.032) 
+   0.5B laptop    KGW     EuroLLM-1.7B  18   +0.20 (p 0.42)   -0.20 (p 0.44)   -0.55 (p 0.019)  +0.174..+0.397  -0.18 (p 0.47)   -0.58 (p 0.012) 
+   1.5B laptop    KGW     salamandra-2b 14   +0.69 (p 0.006)  +0.49 (p 0.074)  -0.12 (p 0.69)   +0.234..+0.451  +0.32 (p 0.26)   -0.64 (p 0.013) 
+   1.5B laptop    KGW     EuroLLM-1.7B  18   +0.69 (p 0.0014) +0.48 (p 0.045)  -0.28 (p 0.26)   +0.228..+0.426  +0.37 (p 0.13)   -0.45 (p 0.06)  
+   1.5B           Unigram salamandra-2b 14   +0.43 (p 0.13)   -0.25 (p 0.39)   +0.34 (p 0.23)   +0.181..+0.532  +0.10 (p 0.74)   +0.18 (p 0.54)  
+   1.5B           Unigram EuroLLM-1.7B  18   +0.48 (p 0.043)  -0.29 (p 0.25)   +0.03 (p 0.91)   +0.182..+0.522  +0.19 (p 0.45)   -0.05 (p 0.84)  
+   1.5B           SynthID salamandra-2b 14   -0.28 (p 0.33)   -0.33 (p 0.25)   -0.15 (p 0.62)   -0.058..+0.056  +0.20 (p 0.48)   +0.44 (p 0.12)  
+   1.5B           SynthID EuroLLM-1.7B  15   -0.26 (p 0.34)   -0.39 (p 0.15)   -0.31 (p 0.26)   -0.053..+0.039  +0.09 (p 0.75)   +0.13 (p 0.65)  
+   Noise check: the same model (Qwen 1.5B fp16) and prompts on two machines (main_B + ext_B on the 1660, lap_q15_B
+   on the laptop; different KGW keys, the same Unigram list). Per-language difference of c (laptop - 1660) against
+   its sampling SE: heterogeneity sum z^2 on n languages; se1 = median SE of one run's language mean; pooled r =
+   the cross-language test on both machines together (about 200 prompts per language)
+      KGW      salamandra-2b 14 languages: |dc| median 0.037, max 0.168 (Swedish); sum z^2 22.8, p 0.063; se1 0.038; pooled r(c, H) +0.65 (p 0.012)
+      KGW      EuroLLM-1.7B  15 languages: |dc| median 0.046, max 0.142 (Swedish); sum z^2 24.5, p 0.057; se1 0.037; pooled r(c, H) +0.63 (p 0.012)
+      Unigram  salamandra-2b 14 languages: |dc| median 0.069, max 0.159 (Swedish); sum z^2 23.1, p 0.058; se1 0.039; pooled r(c, H) +0.54 (p 0.045)
+      Unigram  EuroLLM-1.7B  15 languages: |dc| median 0.058, max 0.138 (Swedish); sum z^2 23.3, p 0.079; se1 0.037; pooled r(c, H) +0.51 (p 0.05)
+   The generator's own prediction (laptop 1.5B, laptop key; delta_sweep on the watermarked texts' contexts at
+   delta = 2): -dlogp = expected increase of the generator's own NLL per token under the bias, KL = KL(p_wm || p).
+      salamandra-2b 14 languages: r(c, -dlogp) +0.86 (p 7.1e-05), r(c, KL) +0.81 (p 0.00043); c / -dlogp 1.37 (mean over languages); -dlogp 0.194..0.258
+                    within language, 1334 prompts (language means removed): Spearman(c, -dlogp) +0.18 (p 4e-11)
+      EuroLLM-1.7B  18 languages: r(c, -dlogp) +0.78 (p 0.00014), r(c, KL) +0.79 (p 8.5e-05); c / -dlogp 1.37 (mean over languages); -dlogp 0.142..0.258
+                    within language, 1691 prompts (language means removed): Spearman(c, -dlogp) +0.17 (p 1e-12)
+
+4. KGW and Unigram cost by generator: rel = median over languages of the per-language median (range over
+   languages); d = the same for nats/word; c = mean over languages of the per-token cost (nats per generator
+   token; compare only within the Qwen family, whose tokenizer is shared); worse = languages where most
+   watermarked texts score worse
+   model          judge          n   KGW rel (range)                 d      c  worse | Unigram rel (range)             d      c  worse
+   0.5B           salamandra-2b 14    +12.1% (+5.1% .. +15.5%)     +0.84 +0.321 14/14 |   +8.6% (-3.9% .. +15.9%)     +0.63 +0.306 13/14
+   0.5B           EuroLLM-1.7B  15     +9.9% (+4.8% .. +15.3%)     +0.75 +0.313 15/15 |   +9.8% (-3.7% .. +14.6%)     +0.73 +0.294 14/15
+   1.5B           salamandra-2b 14    +10.6% (+7.1% .. +16.8%)     +0.69 +0.305 14/14 |  +11.7% (+3.2% .. +21.3%)     +0.74 +0.337 14/14
+   1.5B           EuroLLM-1.7B  18    +10.3% (+6.9% .. +17.0%)     +0.78 +0.297 18/18 |  +12.1% (+2.6% .. +21.9%)     +0.83 +0.328 18/18
+   1.5B 4-bit     salamandra-2b 14    +11.0% (+2.0% .. +19.6%)     +0.88 +0.327 14/14 |  +11.2% (+4.6% .. +17.7%)     +0.74 +0.344 14/14
+   1.5B 4-bit     EuroLLM-1.7B  15    +12.8% (+0.7% .. +18.6%)     +0.96 +0.323 15/15 |  +10.4% (+2.7% .. +16.4%)     +0.70 +0.325 15/15
+   3B 4-bit       salamandra-2b 14    +10.4% (+5.8% .. +15.3%)     +0.78 +0.274 14/14 |  +10.6% (+4.1% .. +15.0%)     +0.72 +0.295 14/14
+   3B 4-bit       EuroLLM-1.7B  15    +10.2% (+6.3% .. +15.3%)     +0.73 +0.265 15/15 |   +9.7% (+3.8% .. +13.9%)     +0.72 +0.284 15/15
+   3B             salamandra-2b 14     +9.3% (+5.8% .. +16.0%)     +0.62 +0.237 14/14 |   +7.4% (+2.3% .. +12.9%)     +0.58 +0.251 14/14
+   3B             EuroLLM-1.7B  18     +8.2% (+5.0% .. +15.8%)     +0.58 +0.221 18/18 |   +8.5% (+1.5% .. +13.8%)     +0.54 +0.242 18/18
+   7B             salamandra-2b 14     +9.2% (+5.3% .. +13.3%)     +0.54 +0.226 14/14 |  +10.7% (+5.5% .. +21.3%)     +0.70 +0.210 14/14
+   7B             EuroLLM-1.7B  18     +9.3% (+4.4% .. +13.9%)     +0.58 +0.200 18/18 |  +11.6% (+3.2% .. +21.6%)     +0.71 +0.211 18/18
+   14B            salamandra-2b 14     +7.9% (+1.9% .. +12.6%)     +0.36 +0.163 14/14 |   +8.2% (+5.8% .. +18.6%)     +0.41 +0.147 14/14
+   14B            EuroLLM-1.7B  18     +9.2% (+3.1% .. +14.0%)     +0.42 +0.162 18/18 |   +8.7% (+2.6% .. +18.8%)     +0.44 +0.150 18/18
+   Mistral-7B     salamandra-2b 14     +9.6% (+2.2% .. +13.3%)     +0.54 +0.181 14/14 |  +10.1% (+3.6% .. +15.1%)     +0.47 +0.197 14/14
+   Mistral-7B     EuroLLM-1.7B  15    +10.5% (+4.6% .. +12.9%)     +0.54 +0.181 15/15 |   +9.6% (+4.1% .. +14.1%)     +0.51 +0.180 15/15
+   EuroLLM-1.7B   salamandra-2b 14    +13.7% (+8.8% .. +16.5%)     +0.53 +0.290 14/14 |  +15.1% (+5.1% .. +19.1%)     +0.57 +0.271 14/14
+   1.5B T0.7      salamandra-2b 14     +9.9% (+7.0% .. +16.1%)     +0.66 +0.256 14/14 |  +11.6% (+0.4% .. +16.5%)     +0.52 +0.259 14/14
+   1.5B T0.7      EuroLLM-1.7B  15     +9.7% (+7.0% .. +14.1%)     +0.63 +0.252 15/15 |  +12.5% (+1.0% .. +16.1%)     +0.58 +0.251 15/15
+   0.5B laptop    salamandra-2b 14     +8.9% (+5.3% .. +15.8%)     +0.69 +0.292 14/14 |   +8.3% (-5.2% .. +13.8%)     +0.61 +0.305 13/14
+   0.5B laptop    EuroLLM-1.7B  18     +9.5% (+4.4% .. +16.9%)     +0.74 +0.288 18/18 |   +9.7% (-6.2% .. +14.3%)     +0.83 +0.296 17/18
+   1.5B laptop    salamandra-2b 14     +9.5% (+4.7% .. +18.6%)     +0.68 +0.304 14/14 |  +11.6% (+6.0% .. +18.2%)     +0.79 +0.360 14/14
+   1.5B laptop    EuroLLM-1.7B  18     +9.6% (+4.9% .. +16.3%)     +0.82 +0.299 18/18 |  +11.6% (+3.7% .. +18.0%)     +0.84 +0.342 18/18
+
+5. Generator quality: unwatermarked texts against Qwen 1.5B fp16 (main_B + ext_B; for EuroLLM also the
+   laptop's Arabic, Hindi, Korean), paired by language and prompt (the same FLORES passage), both texts
+   on-language. rel = nll_word(model) / nll_word(1.5B) - 1; negative = more probable under the judge.
+   model          judge          n  pairs  median rel (range over languages)   better in  Wilcoxon p
+   0.5B           salamandra-2b 14  1325   +19.8% (+9.2% .. +28.9%)            0/14      6e-146
+   0.5B           EuroLLM-1.7B  15  1416   +19.1% (+8.7% .. +27.2%)            0/15      5e-159
+   1.5B 4-bit     salamandra-2b 14   433    +9.8% (-3.1% .. +16.8%)            1/14      8e-23
+   1.5B 4-bit     EuroLLM-1.7B  15   464   +10.4% (-0.2% .. +14.1%)            1/15      2e-24
+   3B 4-bit       salamandra-2b 14  1350    -1.0% (-6.7% .. +6.2%)             9/14      0.006
+   3B 4-bit       EuroLLM-1.7B  15  1446    -1.4% (-7.8% .. +8.7%)            10/15      0.1
+   3B             salamandra-2b 14  1351    -9.0% (-14.1% .. +0.3%)           13/14      2e-72
+   3B             EuroLLM-1.7B  18  1722    -7.6% (-14.4% .. +2.7%)           17/18      5e-67
+   7B             salamandra-2b 14  1289   -15.4% (-23.2% .. -5.6%)           14/14      1e-104
+   7B             EuroLLM-1.7B  18  1621   -13.7% (-22.9% .. -3.2%)           18/18      4e-115
+   14B            salamandra-2b 14  1317   -27.3% (-36.5% .. -6.6%)           14/14      4e-172
+   14B            EuroLLM-1.7B  18  1660   -25.9% (-35.8% .. -7.6%)           18/18      5e-205
+   Mistral-7B     salamandra-2b 14  1360   -23.3% (-46.6% .. +0.9%)           13/14      5e-169
+   Mistral-7B     EuroLLM-1.7B  15  1457   -21.8% (-45.0% .. +19.6%)          13/15      2e-139
+   EuroLLM-1.7B   salamandra-2b 14  1332   -42.5% (-57.4% .. +4.8%)           13/14      2e-209
+   1.5B T0.7      salamandra-2b 14  1350   -21.0% (-27.5% .. -16.1%)          14/14      3e-198
+   1.5B T0.7      EuroLLM-1.7B  15  1447   -20.4% (-26.2% .. -16.7%)          15/15      2e-211
+   0.5B laptop    salamandra-2b 14  1321   +21.2% (+10.9% .. +31.1%)           0/14      1e-144
+   0.5B laptop    EuroLLM-1.7B  18  1676   +20.3% (+10.1% .. +29.8%)           0/18      2e-182
+   1.5B laptop    salamandra-2b 14  1331    +0.1% (-4.7% .. +4.1%)             7/14      0.7
+   1.5B laptop    EuroLLM-1.7B  15  1426    +0.0% (-5.3% .. +3.9%)             7/15      0.9
+   Median nll_word of the unwatermarked texts per language and generator (salamandra-2b; on-language)
+   language            0.5B         1.5B   1.5B 4-bit     3B 4-bit           3B           7B          14B   Mistral-7B EuroLLM-1.7B    1.5B T0.7
+   English             3.09         2.77         2.95         2.88         2.86         2.67         2.62         2.68         2.94         2.20
+   German              6.35         5.32         5.54         5.41         5.08         4.54         3.89         4.41         3.65         4.05
+   Romanian            8.23         6.85         7.19         6.69         6.01         5.44         4.77         4.63         3.68         5.35
+   Hungarian          11.50        10.23        11.66        10.51         9.33         8.94         7.72         6.94         5.18         8.60
+   Finnish            12.36        11.00        13.52        10.93        10.26         9.54         7.97        11.15         5.78         9.05
+   Spanish             4.38         3.72         4.05         3.50         3.37         3.06         2.92         3.05         2.95         2.97
+   French              4.51         3.72         4.05         3.93         3.72         3.19         2.77         3.47         3.10         3.01
+   Dutch               6.98         5.69         6.45         5.65         5.22         4.83         4.07         4.42         3.49         4.53
+   Swedish             8.21         7.52         8.04         7.28         6.60         6.02         5.27         4.65         4.03         5.50
+   Polish              9.34         7.02         8.13         7.55         6.78         6.46         5.59         5.51         4.24         5.73
+   Czech              10.38         8.64         9.79         8.36         7.40         6.77         5.68         5.59         4.42         6.99
+   Bulgarian          11.95        10.06        11.20         9.42         8.55         7.68         6.53         5.37         4.22         7.60
+   Russian             7.25         5.87         6.69         5.42         5.08         5.01         4.12         4.95         4.09         4.45
+   Ukrainian          13.59        10.93        12.56        10.44         9.93         8.79         7.66         5.93         4.99         8.90
+
+6. Temperature 0.7 against 1.0 (Qwen 1.5B fp16, same prompts and seeds; t07_B vs main_B + ext_B)
+   salamandra-2b: unwatermarked text rel -21.0% (-27.5% .. -16.1%), more probable in 14/14 languages
+      KGW      cost at T = 1: rel +10.6%, d +0.69, c +0.305; at T = 0.7: rel +9.9%, d +0.66, c +0.256; rel larger at T = 0.7 in 5/14 languages
+      Unigram  cost at T = 1: rel +11.7%, d +0.74, c +0.337; at T = 0.7: rel +11.6%, d +0.52, c +0.259; rel larger at T = 0.7 in 5/14 languages
+   EuroLLM-1.7B: unwatermarked text rel -20.4% (-26.2% .. -16.7%), more probable in 15/15 languages
+      KGW      cost at T = 1: rel +10.3%, d +0.75, c +0.299; at T = 0.7: rel +9.7%, d +0.63, c +0.252; rel larger at T = 0.7 in 7/15 languages
+      Unigram  cost at T = 1: rel +12.0%, d +0.78, c +0.331; at T = 0.7: rel +12.5%, d +0.58, c +0.251; rel larger at T = 0.7 in 8/15 languages
+
+7. Remedy: per-language delta (lap_q15_rem2_B, final; lap_q15_rem_B, step 1) against delta = 2 (lap_q15_B +
+   lap_q15_noneu_B), same prompts 0-31, laptop key; the unwatermarked texts are identical, so the two watermarked
+   texts of a prompt are scored against the same unwatermarked text. Both watermarked texts on-language.
+   c@2, c@L = mean per-token cost at delta = 2 and at delta_L; change = their difference (paired means);
+   rel@2, rel@L = median relative cost per word.
+   final, salamandra-2b: 14 languages, 420 prompts (unwatermarked texts: max |d nll_word| 0)
+      c, mean over languages: delta = 2 +0.316 (SD over languages 0.082); delta_L +0.280 (SD 0.051); change -0.036 nats/token (-11.5%), pooled prompts Wilcoxon p 0.02
+      r(change, delta_L - 2) = +0.76 (p 0.0014); rel, median over languages: +9.0% -> +9.2%
+      language   delta_L   n     c@2     c@L  change    rel@2   rel@L
+      English      2.16  32  +0.230  +0.229  -0.001  +12.3%   +9.3%
+      German       1.90  31  +0.380  +0.310  -0.070   +7.2%   +7.2%
+      Romanian     1.88  27  +0.418  +0.303  -0.115  +15.1%  +12.5%
+      Hungarian    1.71  31  +0.366  +0.259  -0.107  +11.5%   +5.5%
+      Finnish      1.78  30  +0.261  +0.244  -0.017   +5.9%   +6.3%
+      Spanish      2.29  31  +0.227  +0.345  +0.118  +13.6%  +15.6%
+      French       2.43  32  +0.188  +0.331  +0.144   +3.7%  +12.4%
+      Dutch        1.85  29  +0.402  +0.335  -0.067  +21.3%  +18.1%
+      Swedish      1.66  28  +0.449  +0.300  -0.149  +14.5%   +6.5%
+      Polish       1.79  31  +0.316  +0.312  -0.004   +7.4%   +9.1%
+      Czech        1.91  32  +0.324  +0.293  -0.031   +9.0%   +9.4%
+      Bulgarian    1.70  26  +0.228  +0.164  -0.064   +6.7%   +4.8%
+      Russian      2.47  31  +0.289  +0.270  -0.019   +6.1%  +16.0%
+      Ukrainian    1.73  29  +0.352  +0.225  -0.127   +9.1%   +5.9%
+   final, EuroLLM-1.7B: 18 languages, 533 prompts (unwatermarked texts: max |d nll_word| 0)
+      c, mean over languages: delta = 2 +0.302 (SD over languages 0.078); delta_L +0.276 (SD 0.051); change -0.026 nats/token (-8.6%), pooled prompts Wilcoxon p 0.037
+      r(change, delta_L - 2) = +0.76 (p 0.00027); rel, median over languages: +9.0% -> +9.0%
+      language   delta_L   n     c@2     c@L  change    rel@2   rel@L
+      English      2.16  32  +0.207  +0.208  +0.002   +8.4%   +6.9%
+      German       1.90  31  +0.389  +0.318  -0.071  +10.0%   +9.3%
+      Romanian     1.88  27  +0.410  +0.295  -0.115  +12.9%  +13.2%
+      Hungarian    1.71  31  +0.351  +0.244  -0.107   +9.1%   +5.4%
+      Finnish      1.78  30  +0.262  +0.275  +0.013   +6.5%   +7.0%
+      Turkish      1.92  31  +0.285  +0.275  -0.010  +12.7%  +12.7%
+      Spanish      2.29  31  +0.234  +0.343  +0.109  +14.4%  +15.2%
+      French       2.43  32  +0.195  +0.334  +0.139   +7.1%  +15.6%
+      Dutch        1.85  29  +0.400  +0.319  -0.081  +21.5%  +20.5%
+      Swedish      1.66  28  +0.443  +0.310  -0.133  +14.6%   +7.6%
+      Polish       1.79  31  +0.299  +0.290  -0.008   +8.4%   +8.8%
+      Czech        1.91  32  +0.322  +0.261  -0.060   +7.7%   +7.3%
+      Bulgarian    1.70  26  +0.216  +0.162  -0.054   +8.8%   +5.1%
+      Russian      2.47  31  +0.266  +0.252  -0.014   +5.7%  +19.1%
+      Ukrainian    1.73  29  +0.355  +0.222  -0.133   +6.8%   +4.1%
+      Arabic       2.01  30  +0.342  +0.346  +0.004  +13.9%  +13.4%
+      Hindi        2.00  25  +0.217  +0.217  +0.000   +7.9%   +7.9%
+      Korean       2.21  27  +0.238  +0.291  +0.053  +12.7%   +9.2%
+   step 1, salamandra-2b: 14 languages, 418 prompts (unwatermarked texts: max |d nll_word| 0)
+      c, mean over languages: delta = 2 +0.318 (SD over languages 0.085); delta_L +0.291 (SD 0.060); change -0.027 nats/token (-8.4%), pooled prompts Wilcoxon p 0.058
+      r(change, delta_L - 2) = +0.83 (p 0.00021); rel, median over languages: +9.0% -> +10.4%
+   step 1, EuroLLM-1.7B: 18 languages, 530 prompts (unwatermarked texts: max |d nll_word| 0)
+      c, mean over languages: delta = 2 +0.302 (SD over languages 0.081); delta_L +0.298 (SD 0.063); change -0.004 nats/token (-1.4%), pooled prompts Wilcoxon p 0.38
+      r(change, delta_L - 2) = +0.74 (p 0.00048); rel, median over languages: +9.0% -> +12.4%
+
+8. ZWJ degeneration (euro_B, EuroLLM generator): salamandra-2b cost without the prompts whose watermarked or
+   unwatermarked text has >= 5 U+200D
+   KGW      13 prompts dropped: median rel +13.7% -> +13.5%; largest per-language change 0.9 pp
+   Unigram  12 prompts dropped: median rel +15.1% -> +15.1%; largest per-language change 1.1 pp
+
+9. Runs judged later (11-14/15; sections 0-8 do not use them): the 4-bit control at 100 prompts per language on
+   the 1660 (q15_4bit_B + q15_4bit_ext_B) and on the laptop (lap_q15_4bit_B), KGW at gamma 0.25 (lap_q15_g25_B)
+   and KGW with context width 2 (lap_q15_p2_B); the last two are KGW only, on the laptop's fp16 prompts and seeds.
+   a. Data: texts per run and judge; judge agreement (Spearman of nll_word within language, as in 1a)
+      q15_4bit_ext_B   salamandra-2b  2856   EuroLLM-1.7B  3060   on-language rows (both branches) 94%;  agreement mean +0.985  min +0.978 (Spanish)
+      lap_q15_4bit_B   salamandra-2b  4200   EuroLLM-1.7B  5400   on-language rows (both branches) 91%;  agreement mean +0.984  min +0.976 (English)
+      lap_q15_g25_B    salamandra-2b  2800   EuroLLM-1.7B  3600   on-language rows (both branches) 93%;  agreement mean +0.982  min +0.976 (Czech)
+      lap_q15_p2_B     salamandra-2b  2800   EuroLLM-1.7B  3600   on-language rows (both branches) 92%;  agreement mean +0.982  min +0.974 (Bulgarian)
+   b. The unwatermarked texts of the gamma 0.25 and prefix 2 runs are lap_q15_B + lap_q15_noneu_B's token for
+      token: same judge scores?
+      lap_q15_g25_B  salamandra-2b  1400 texts, max |difference| nll_word 0
+      lap_q15_g25_B  EuroLLM-1.7B   1800 texts, max |difference| nll_word 0
+      lap_q15_p2_B   salamandra-2b  1400 texts, max |difference| nll_word 0
+      lap_q15_p2_B   EuroLLM-1.7B   1800 texts, max |difference| nll_word 0
+   c. Watermark cost by set (columns as in section 4; the fp16 rows are the reference of each machine)
+   set                      judge          n   KGW rel (range)                 d      c  worse | Unigram rel (range)             d      c  worse
+   1.5B fp16, 1660          salamandra-2b 14    +10.6% (+7.1% .. +16.8%)     +0.69 +0.305 14/14 |  +11.7% (+3.2% .. +21.3%)     +0.74 +0.337 14/14
+   1.5B fp16, 1660          EuroLLM-1.7B  15    +10.3% (+6.9% .. +17.0%)     +0.75 +0.299 15/15 |  +12.0% (+2.6% .. +21.9%)     +0.78 +0.331 15/15
+   1.5B 4-bit n100, 1660    salamandra-2b 14    +11.8% (+5.1% .. +18.0%)     +0.90 +0.339 14/14 |  +10.1% (+3.4% .. +19.7%)     +0.81 +0.336 14/14
+   1.5B 4-bit n100, 1660    EuroLLM-1.7B  15    +11.2% (+4.8% .. +18.4%)     +0.86 +0.332 15/15 |   +9.5% (+2.7% .. +18.6%)     +0.81 +0.320 15/15
+   1.5B fp16, laptop        salamandra-2b 14     +9.5% (+4.7% .. +18.6%)     +0.68 +0.304 14/14 |  +11.6% (+6.0% .. +18.2%)     +0.79 +0.360 14/14
+   1.5B fp16, laptop        EuroLLM-1.7B  18     +9.6% (+4.9% .. +16.3%)     +0.82 +0.299 18/18 |  +11.6% (+3.7% .. +18.0%)     +0.84 +0.342 18/18
+   1.5B 4-bit, laptop       salamandra-2b 14    +12.3% (+3.6% .. +18.6%)     +0.93 +0.336 14/14 |   +9.9% (+4.1% .. +25.1%)     +0.76 +0.351 14/14
+   1.5B 4-bit, laptop       EuroLLM-1.7B  18    +12.2% (+5.0% .. +18.7%)     +0.82 +0.331 18/18 |   +9.2% (+2.7% .. +23.3%)     +0.84 +0.337 18/18
+   1.5B gamma 0.25, laptop  salamandra-2b 14    +15.9% (+7.3% .. +23.6%)     +0.89 +0.382 14/14 | (KGW only)
+   1.5B gamma 0.25, laptop  EuroLLM-1.7B  18    +15.6% (+7.1% .. +21.7%)     +0.90 +0.372 18/18 | (KGW only)
+   1.5B prefix 2, laptop    salamandra-2b 14    +11.7% (+7.7% .. +15.1%)     +0.81 +0.322 14/14 | (KGW only)
+   1.5B prefix 2, laptop    EuroLLM-1.7B  18    +11.2% (+6.8% .. +15.0%)     +0.73 +0.307 18/18 | (KGW only)
+   d. gamma 0.25 and prefix 2 against the default KGW (gamma 0.5, prefix 1; lap_q15_B + lap_q15_noneu_B), paired
+      by prompt: the unwatermarked text is the same, so both watermarked texts are scored against it. Both
+      watermarked texts on-language. c = mean per-token cost (nats per generator token), mean over languages;
+      rel = median relative cost per word, median over languages.
+      gamma 0.25 salamandra-2b 14 languages, 1313 prompts (unwatermarked texts: max |d nll_word| 0): c +0.305 -> +0.384, change +0.078 (+25.7%; larger in 13/14 languages; pooled prompts Wilcoxon p 8.2e-11); rel +9.6% -> +16.0%
+      gamma 0.25 EuroLLM-1.7B  18 languages, 1650 prompts (unwatermarked texts: max |d nll_word| 0): c +0.302 -> +0.374, change +0.072 (+23.8%; larger in 17/18 languages; pooled prompts Wilcoxon p 1.8e-12); rel +10.0% -> +15.8%
+      prefix 2   salamandra-2b 14 languages, 1303 prompts (unwatermarked texts: max |d nll_word| 0): c +0.305 -> +0.323, change +0.018 (+5.9%; larger in 11/14 languages; pooled prompts Wilcoxon p 0.1); rel +9.5% -> +12.0%
+      prefix 2   EuroLLM-1.7B  18 languages, 1641 prompts (unwatermarked texts: max |d nll_word| 0): c +0.298 -> +0.308, change +0.009 (+3.1%; larger in 11/18 languages; pooled prompts Wilcoxon p 0.36); rel +9.6% -> +11.4%
+   e. 4-bit against fp16 on each machine, same prompts and seeds (the texts differ, since the model does).
+      Unwatermarked text: rel = nll_word(4-bit) / nll_word(fp16) - 1, paired by prompt, both on-language (as in
+      section 5). Watermark cost: per-language tables of each model on the languages both have (as in section 6).
+      1660   salamandra-2b unwatermarked text: 14 languages, 1333 pairs, rel +9.9% (+0.3% .. +18.1%), more probable at 4-bit in 0/14 languages, Wilcoxon p 1e-74
+                           KGW      cost at fp16: rel +10.6%, d +0.69, c +0.305; at 4-bit: rel +11.8%, d +0.90, c +0.339; c larger at 4-bit in 11/14 languages
+                           Unigram  cost at fp16: rel +11.7%, d +0.74, c +0.337; at 4-bit: rel +10.1%, d +0.81, c +0.336; c larger at 4-bit in 7/14 languages
+      1660   EuroLLM-1.7B  unwatermarked text: 15 languages, 1430 pairs, rel +9.2% (+1.9% .. +19.1%), more probable at 4-bit in 0/15 languages, Wilcoxon p 4e-81
+                           KGW      cost at fp16: rel +10.3%, d +0.75, c +0.299; at 4-bit: rel +11.2%, d +0.86, c +0.332; c larger at 4-bit in 12/15 languages
+                           Unigram  cost at fp16: rel +12.0%, d +0.78, c +0.331; at 4-bit: rel +9.5%, d +0.81, c +0.320; c larger at 4-bit in 7/15 languages
+      laptop salamandra-2b unwatermarked text: 14 languages, 1323 pairs, rel +9.7% (+5.8% .. +18.2%), more probable at 4-bit in 0/14 languages, Wilcoxon p 1e-68
+                           KGW      cost at fp16: rel +9.5%, d +0.68, c +0.304; at 4-bit: rel +12.3%, d +0.93, c +0.336; c larger at 4-bit in 10/14 languages
+                           Unigram  cost at fp16: rel +11.6%, d +0.79, c +0.360; at 4-bit: rel +9.9%, d +0.76, c +0.351; c larger at 4-bit in 5/14 languages
+      laptop EuroLLM-1.7B  unwatermarked text: 18 languages, 1675 pairs, rel +9.8% (+6.5% .. +19.2%), more probable at 4-bit in 0/18 languages, Wilcoxon p 3e-91
+                           KGW      cost at fp16: rel +9.6%, d +0.82, c +0.299; at 4-bit: rel +12.2%, d +0.82, c +0.331; c larger at 4-bit in 13/18 languages
+                           Unigram  cost at fp16: rel +11.6%, d +0.84, c +0.342; at 4-bit: rel +9.2%, d +0.84, c +0.337; c larger at 4-bit in 9/18 languages

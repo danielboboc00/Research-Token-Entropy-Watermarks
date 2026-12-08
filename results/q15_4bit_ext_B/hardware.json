@@ -1,0 +1,23 @@
+[
+  {
+    "time": "2026-11-12 23:57:57",
+    "python": "3.10.12",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.6",
+    "cuda": "12.8",
+    "hip": null,
+    "device": "cuda",
+    "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+    "ram_gib": 7.7,
+    "gpu": "NVIDIA GeForce GTX 1660 SUPER",
+    "gpu_capability": "7.5",
+    "gpu_memory_gib": 6.0,
+    "nvidia_driver": "610.88",
+    "vocab_size": 151936,
+    "fingerprints": {
+      "KGW": "3222e6da287e98b2",
+      "Unigram": "9ba3461be4aacb8f"
+    }
+  }
+]

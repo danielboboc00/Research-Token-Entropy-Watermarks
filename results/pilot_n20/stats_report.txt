@@ -1,0 +1,61 @@
+A. PER-LANGUAGE (pilot, n = 20 each; gap = G/T watermarked - unwatermarked)
+            fert          gap [95% CI]  T_gen  T_prm    ppl  H_unwm  cont%  diacr  EN wm  drifted
+English     1.40   0.304 [0.274, 0.334]  198.2   16.0   9.47    2.32   6.9%  0.000  0.295     0/20
+German      1.94   0.292 [0.253, 0.331]  197.0   22.4  11.57    2.46  31.4%  0.014  0.102     6/20
+Romanian    2.15   0.248 [0.218, 0.278]  196.1   25.1  10.75    2.23  25.2%  0.027  0.148    11/20
+Turkish     2.59   0.255 [0.220, 0.290]  197.7   28.4  11.58    2.46  31.7%  0.035  0.166    13/20
+Hungarian   2.88   0.300 [0.268, 0.331]  194.8   32.5  15.30    2.84  50.2%  0.112  0.116     8/20
+Finnish     3.36   0.271 [0.234, 0.308]  197.3   36.3  11.06    2.13  27.5%  0.008  0.180    12/20
+  EN wm = English function-word share of the watermarked text (English itself ~0.30);
+  drifted = non-English rows with EN wm > 0.1 (model switched to English)
+
+B. MEASUREMENT TRAP - same data, prompt included vs stripped, at MATCHED levels
+  6 language means     prompt included  r = -0.582  95% CI [-0.95, +0.43]  p = 0.226
+  6 language means     prompt stripped  r = -0.308  95% CI [-0.90, +0.67]  p = 0.553
+  120 samples pooled*  prompt included  r = -0.194  95% CI [-0.36, -0.02]  p = 0.033
+  120 samples pooled*  prompt stripped  r = -0.090  95% CI [-0.27, +0.09]  p = 0.326
+  * pooled tests are pseudo-replicated: fertility takes only 6 distinct values.
+    Only the doubly wrong analysis (prompt included + pooled) reaches p < 0.05.
+
+C. LANGUAGE DIFFERENCES
+  one-way ANOVA F(5,114) = 2.15, p = 0.064, eta^2 = 0.086, omega^2 = 0.046;  Kruskal-Wallis H = 11.76, p = 0.038
+  Welch t vs English (Holm-adjusted):
+    German     diff = -0.011  p = 0.631  p_holm = 1.000  Hedges g = -0.15 [-0.77, +0.47]
+    Romanian   diff = -0.056  p = 0.009  p_holm = 0.047  Hedges g = -0.85 [-1.50, -0.20]
+    Turkish    diff = -0.049  p = 0.032  p_holm = 0.130  Hedges g = -0.69 [-1.33, -0.05]
+    Hungarian  diff = -0.004  p = 0.839  p_holm = 1.000  Hedges g = -0.06 [-0.68, +0.56]
+    Finnish    diff = -0.033  p = 0.161  p_holm = 0.484  Hedges g = -0.44 [-1.07, +0.18]
+  DRIFT CHECK: non-English rows, gap vs English share of watermarked text: r = -0.521, p = 2.7e-08; drifted rows 50/100; mean gap drifted 0.236 vs on-language 0.310
+  on-language rows only: ANOVA F = 1.88, p = 0.109; means Eng 0.304 (n=20), Ger 0.324 (n=14), Rom 0.261 (n=9), Tur 0.310 (n=7), Hun 0.330 (n=12), Fin 0.310 (n=8)
+
+D. PREDICTORS OF THE GAP
+  between languages (n = 6 means):
+    fertility  r = -0.308  95% CI [-0.90, +0.67]  p = 0.553
+    ppl        r = +0.232  95% CI [-0.71, +0.88]  p = 0.659
+    H_unwm     r = +0.474  95% CI [-0.55, +0.93]  p = 0.342
+    cont_unwm  r = -0.010  95% CI [-0.82, +0.81]  p = 0.985
+  within languages (language fixed effects, n = 120):
+    perplexity r = +0.152  p = 0.105   (clean: unwatermarked text)
+    H_unwm     r = +0.135  p = 0.151   (clean: unwatermarked text)
+    cap_unwm   r = +0.191  p = 0.0413   (clean: capacity of unwatermarked text)
+    cont_unwm  r = +0.074  p = 0.43   (clean: fragmentation of unwatermarked text)
+    H_wm       r = +0.639  p = 1.47e-14   (POST-TREATMENT - mediator, not a predictor)
+    cont_wm    r = +0.454  p = 3.5e-07   (POST-TREATMENT - mediator, not a predictor)
+
+E. MECHANISM (token level)
+  calibration: observed G/T 0.779 vs model-implied 0.782 (top-k 50); per-sample r = 0.918; theory lower bound 0.716
+  counterfactual capacity on UNWATERMARKED text (clean), by token class:
+    English    initial 0.301 (H 2.65)   continuation 0.119 (H 0.79)   penalty +0.182
+    German     initial 0.315 (H 3.16)   continuation 0.212 (H 1.60)   penalty +0.103
+    Romanian   initial 0.275 (H 2.62)   continuation 0.202 (H 1.56)   penalty +0.073
+    Turkish    initial 0.285 (H 2.97)   continuation 0.236 (H 1.84)   penalty +0.049
+    Hungarian  initial 0.340 (H 3.67)   continuation 0.280 (H 2.30)   penalty +0.060
+    Finnish    initial 0.242 (H 2.16)   continuation 0.279 (H 2.24)   penalty -0.037
+  continuation share vs penalty, 6 languages: r = -0.51 [-0.93, +0.52], p = 0.304
+  initial - continuation green rate (watermarked): raw +0.062, at matched entropy +0.013  -> 79% explained by entropy
+
+F. POWER (80%, alpha = 0.05)
+  language differences (omega^2 -> f = 0.22): n = 46 per language
+  within-language perplexity effect (r = 0.15): ~338 samples in total; n = 100/language gives power 0.96
+  language-level fertility effect r = 0.3: ~85 LANGUAGES (more samples per language do not help)
+  language-level fertility effect r = 0.5: ~29 LANGUAGES (more samples per language do not help)

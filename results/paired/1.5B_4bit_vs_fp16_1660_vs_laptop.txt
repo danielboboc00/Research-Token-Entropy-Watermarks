@@ -1,0 +1,60 @@
+=== paired comparison on two machines: 1660 = results/paired/1.5B_4bit_vs_fp16_n100.txt, laptop = results/paired/lap_1.5B_4bit_vs_fp16_20.txt
+  1660: A = main_B + ext_B; B = q15_4bit_B + q15_4bit_ext_B (every difference is B minus A)
+  laptop: A = lap_q15_B + lap_q15_noneu_B; B = lap_q15_4bit_B (every difference is B minus A)
+  on-language pairs; per-language mean ± SE rebuilt from the runs' files; token-level gaps (10 bins) from the reports
+  check 1660: rebuilt means against the report's tables, max |diff| 5.0e-05 (report rounds to 1e-4)
+  check laptop: rebuilt means against the report's tables, max |diff| 5.0e-05 (report rounds to 1e-4)
+
+--- KGW: 15 languages in both
+           n_1660  n_laptop  dG_1660  dG_laptop    z_dG  dH_1660  dH_laptop  dpw_1660  dpw_laptop  std_1660  std_laptop
+English       100        98   0.0087     0.0091 -0.0530   0.1440     0.1437    0.0111      0.0127   -0.0030     -0.0086
+German         96        98   0.0192     0.0135  0.8535   0.2044     0.2492    0.0188      0.0145    0.0022     -0.0023
+Romanian       81        78   0.0205     0.0156  0.6472   0.2545     0.2521    0.0176      0.0144    0.0080      0.0044
+Hungarian      97        97   0.0257     0.0179  1.1943   0.3471     0.3111    0.0262      0.0210    0.0024     -0.0021
+Finnish        91        90   0.0294     0.0368 -1.1487   0.4482     0.5565    0.0298      0.0355   -0.0001      0.0108
+Turkish        93        81   0.0205     0.0132  0.9648   0.3065     0.2563    0.0234      0.0168   -0.0033     -0.0024
+Spanish        99        95   0.0220     0.0242 -0.3194   0.2855     0.3201    0.0231      0.0238    0.0010      0.0016
+French         95        92   0.0121     0.0253 -1.7956   0.3024     0.2741    0.0113      0.0251   -0.0018      0.0033
+Dutch          85        88   0.0256     0.0229  0.3863   0.4410     0.2798    0.0294      0.0240   -0.0008      0.0037
+Swedish        94        89   0.0163     0.0135  0.4585   0.2793     0.3861    0.0141      0.0179    0.0013      0.0050
+Polish         91        97   0.0290     0.0113  2.2950   0.3223     0.2046    0.0292      0.0157    0.0019     -0.0058
+Czech          94        92   0.0314     0.0234  1.1287   0.3360     0.3314    0.0286      0.0266    0.0068      0.0031
+Bulgarian      70        65   0.0126     0.0189 -0.8071   0.2551     0.2717    0.0196      0.0222   -0.0174      0.0022
+Russian        89        95   0.0211     0.0226 -0.1782   0.2708     0.1899    0.0216      0.0246   -0.0032     -0.0053
+Ukrainian      89        83   0.0173     0.0119  0.7544   0.1172     0.1454    0.0161      0.0140    0.0031      0.0006
+  dG   mean 1660 +0.0208, laptop +0.0187; difference +0.0021 (paired t over languages p = 0.3); r = +0.42 (p = 0.12), Spearman +0.36; heterogeneity Q = 16.3, df 15, p = 0.36
+  dH   mean 1660 +0.2876, laptop +0.2781; difference +0.0095 (paired t over languages p = 0.63); r = +0.71 (p = 0.003), Spearman +0.69; heterogeneity Q = 23.0, df 15, p = 0.085
+  dpw  mean 1660 +0.0213, laptop +0.0206; difference +0.0007 (paired t over languages p = 0.66); r = +0.50 (p = 0.056), Spearman +0.51; heterogeneity Q = 19.7, df 15, p = 0.18
+  dG0  within each machine only (other keys): 1660 +0.0001, laptop -0.0027
+  r(dH, dG) across these languages, 1660: +0.69 (p = 0.0048)
+  r(dH, dG) across these languages, laptop: +0.74 (p = 0.0018)
+  token level, 1660: gap raw +0.0204 -> standardised -0.0002 (t-test p = 0.9; -1% left)
+  token level, laptop: gap raw +0.0189 -> standardised +0.0005 (t-test p = 0.68; 3% left)
+  standardised gap, 1660 minus laptop: -0.0007 (paired t p = 0.7); r = +0.12
+
+--- Unigram: 15 languages in both
+           n_1660  n_laptop  dG_1660  dG_laptop    z_dG  dH_1660  dH_laptop  dpw_1660  dpw_laptop  std_1660  std_laptop
+English        98        99   0.0237     0.0184  0.7077   0.1464     0.1481    0.0258      0.0166    0.0037      0.0070
+German         96        98   0.0280     0.0150  1.6698   0.2004     0.2489    0.0279      0.0184    0.0050     -0.0062
+Romanian       83        73   0.0314     0.0266  0.5204   0.2287     0.2326    0.0330      0.0284    0.0066      0.0079
+Hungarian      99        96   0.0291     0.0374 -1.2208   0.3588     0.3122    0.0302      0.0380    0.0037      0.0070
+Finnish        89        92   0.0381     0.0366  0.1910   0.4630     0.5597    0.0435      0.0407    0.0006     -0.0015
+Turkish        91        79   0.0257     0.0202  0.7145   0.3250     0.2392    0.0248      0.0231    0.0122      0.0038
+Spanish        98        96   0.0321     0.0251  0.8305   0.2826     0.3014    0.0257      0.0315    0.0087      0.0030
+French         96        95   0.0351     0.0128  2.5136   0.3071     0.2825    0.0327      0.0155    0.0023     -0.0026
+Dutch          89        90   0.0355     0.0307  0.6463   0.4323     0.2892    0.0317      0.0346    0.0147      0.0042
+Swedish        94        91   0.0356     0.0345  0.1621   0.2878     0.3629    0.0335      0.0343    0.0228      0.0280
+Polish         92        92   0.0263     0.0222  0.5200   0.3332     0.2425    0.0266      0.0273    0.0034      0.0030
+Czech          89        94   0.0285     0.0344 -0.6625   0.3202     0.3327    0.0257      0.0405    0.0003     -0.0082
+Bulgarian      72        63   0.0364     0.0301  0.7564   0.2241     0.2901    0.0313      0.0284    0.0262      0.0192
+Russian        92        93   0.0287     0.0343 -0.5880   0.2762     0.1761    0.0241      0.0336    0.0045      0.0081
+Ukrainian      87        83   0.0268     0.0294 -0.3180   0.0978     0.1279    0.0233      0.0244    0.0180      0.0194
+  dG   mean 1660 +0.0307, laptop +0.0272; difference +0.0036 (paired t over languages p = 0.096); r = +0.34 (p = 0.22), Spearman +0.49; heterogeneity Q = 14.8, df 15, p = 0.47
+  dH   mean 1660 +0.2856, laptop +0.2764; difference +0.0092 (paired t over languages p = 0.63); r = +0.75 (p = 0.0013), Spearman +0.60; heterogeneity Q = 20.9, df 15, p = 0.14
+  dpw  mean 1660 +0.0293, laptop +0.0290; difference +0.0003 (paired t over languages p = 0.89); r = +0.34 (p = 0.22), Spearman +0.25; heterogeneity Q = 20.9, df 15, p = 0.14
+  dG0  mean 1660 +0.0038, laptop +0.0047; difference -0.0009 (paired t over languages p = 0.74); r = +0.17 (p = 0.56), Spearman +0.16; heterogeneity Q = 19.5, df 15, p = 0.19
+  r(dH, dG) across these languages, 1660: +0.50 (p = 0.056)
+  r(dH, dG) across these languages, laptop: +0.43 (p = 0.11)
+  token level, 1660: gap raw +0.0278 -> standardised +0.0088 (t-test p = 0.00089; 32% left)
+  token level, laptop: gap raw +0.0246 -> standardised +0.0061 (t-test p = 0.03; 25% left)
+  standardised gap, 1660 minus laptop: +0.0027 (paired t p = 0.084); r = +0.82

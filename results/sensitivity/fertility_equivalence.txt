@@ -1,0 +1,38 @@
+Equivalence test for the fertility effect at equal spike entropy S, on KGW cap averaged over 21 keys (key-free). Margin fixed in advance: 10% of the entropy effect (the S coefficient of the same set's language-level fit). Per SD of fertility; 90% CI; TOST p (pass when p < .05, i.e. the CI is inside the margin).
+Language level: exact OLS of the language means (n = languages) on z(fertility) + z(S). Token level: the slope of the S-decile-standardised cap on z(fertility), SE recovered from the reports' rounded slope and p.
+
+1660   0.5B                       15 languages, 1388 prompts, 21 keys: entropy effect S +0.0195 per SD; margin 0.0020  reproduces the report
+1660   1.5B                       15 languages, 1423 prompts, 21 keys: entropy effect S +0.0210 per SD; margin 0.0021  reproduces the report
+1660   1.5B 4-bit                 15 languages, 1420 prompts, 21 keys: entropy effect S +0.0213 per SD; margin 0.0021  reproduces the report
+1660   EuroLLM-1.7B               15 languages, 1389 prompts, 21 keys: entropy effect S +0.0105 per SD; margin 0.0010  reproduces the report
+laptop 0.5B                       15 languages, 1411 prompts, 21 keys: entropy effect S +0.0211 per SD; margin 0.0021  reproduces the report
+laptop 1.5B                       15 languages, 1427 prompts, 21 keys: entropy effect S +0.0242 per SD; margin 0.0024  reproduces the report
+laptop 1.5B 4-bit                 15 languages, 1388 prompts, 21 keys: entropy effect S +0.0226 per SD; margin 0.0023
+laptop 0.5B, 20 languages         20 languages, 1822 prompts, 21 keys: entropy effect S +0.0206 per SD; margin 0.0021  reproduces the report
+laptop 1.5B, 20 languages         20 languages, 1862 prompts, 21 keys: entropy effect S +0.0227 per SD; margin 0.0023  reproduces the report
+laptop 1.5B 4-bit, 20 languages   20 languages, 1808 prompts, 21 keys: entropy effect S +0.0210 per SD; margin 0.0021  reproduces the report
+
+machine                      set    level  languages fertility     SE CI90 low CI90 high margin  TOST p  equivalent max effect, % of entropy
+   1660                     0.5B language         15   +0.0023 0.0011  +0.0004   +0.0042 0.0020    0.62       False                      22%
+   1660                     0.5B    token         15   +0.0011 0.0003  +0.0005   +0.0017 0.0020   0.012        True                       9%
+   1660                     1.5B language         15   +0.0004 0.0013  -0.0019   +0.0026 0.0021   0.099       False                      13%
+   1660                     1.5B    token         15   +0.0007 0.0003  +0.0001   +0.0013 0.0021 0.00042        True                       6%
+   1660               1.5B 4-bit language         15   +0.0023 0.0011  +0.0004   +0.0043 0.0021    0.57       False                      20%
+   1660               1.5B 4-bit    token         15   +0.0011 0.0003  +0.0005   +0.0017 0.0021  0.0045        True                       8%
+   1660             EuroLLM-1.7B language         15   +0.0005 0.0011  -0.0015   +0.0024 0.0010     0.3       False                      23%
+   1660             EuroLLM-1.7B    token         15   +0.0004 0.0002  +0.0001   +0.0007 0.0010  0.0028        True                       7%
+ laptop                     0.5B language         15   +0.0005 0.0009  -0.0010   +0.0020 0.0021   0.042        True                      10%
+ laptop                     0.5B    token         15   +0.0005 0.0004  -0.0003   +0.0013 0.0021  0.0015        True                       6%
+ laptop                     1.5B language         15   -0.0014 0.0011  -0.0034   +0.0006 0.0024    0.19       False                      14%
+ laptop                     1.5B    token         15   +0.0002 0.0005  -0.0006   +0.0010 0.0024 0.00022        True                       4%
+ laptop               1.5B 4-bit language         15   +0.0004 0.0014  -0.0021   +0.0028 0.0023   0.098       False                      13%
+ laptop       0.5B, 20 languages language         20   +0.0005 0.0008  -0.0008   +0.0019 0.0021   0.031        True                       9%
+ laptop       0.5B, 20 languages    token         20   +0.0005 0.0003  -0.0001   +0.0011 0.0021 8.8e-05        True                       5%
+ laptop       1.5B, 20 languages language         20   -0.0007 0.0009  -0.0023   +0.0008 0.0023   0.049        True                      10%
+ laptop       1.5B, 20 languages    token         20   -0.0005 0.0005  -0.0013   +0.0003 0.0023 0.00057        True                       6%
+ laptop 1.5B 4-bit, 20 languages language         20   +0.0011 0.0011  -0.0008   +0.0030 0.0021    0.18       False                      14%
+ laptop 1.5B 4-bit, 20 languages    token         20   -0.0004 0.0005  -0.0013   +0.0005 0.0021  0.0024        True                       6%
+
+language level: equivalent within 10% of the entropy effect in 3 of 10 sets; the 90% intervals allow at most 9% to 23% of the entropy effect (median 13%).
+
+token level: equivalent within 10% of the entropy effect in 9 of 9 sets; the 90% intervals allow at most 4% to 9% of the entropy effect (median 6%).

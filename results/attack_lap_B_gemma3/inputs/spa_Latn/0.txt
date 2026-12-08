@@ -1,0 +1,5 @@
+desconocidos. Este logro tiene enormes implicaciones para la salud pública y la salud financiera, ya que la deteccion precoz del cuadro enfermo permite una terapia con efectos más rápidos e inequívocos.
+
+Los chips diseñados pueden detectar hasta 10.000 tipos diferentes de células y pueden ser utilizados con software pre-establecido o incluso con software que aprenda a analizar los datos. Esto significa que cualquier médico puede tener acceso a un chip que puede diagnosticar cuál es la situación de su paciente y ofrecer un tratamiento adecuado sin necesidad de realizar análisis in vitro prolongados, a costa de su dinero.
+
+Además, los científistas creen que en muchas ocasiones los métodos actuales de diagnósticos se han visto limitados porque dependen de procesos largos, altos costos y que pueden ofrecer resultados confusos. Este nuevo desarrollo puede

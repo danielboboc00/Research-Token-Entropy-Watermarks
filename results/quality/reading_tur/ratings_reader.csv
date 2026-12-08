@@ -1,0 +1,16 @@
+text,fluency,invented_words,other_script,on_topic,note,rater
+1A,4,1,no,yes,"it didnt quote what the person said in the story, just that",independent reader of Turkish (a friend of the user); blind; received 11-16
+1B,1,1,yes,no,"went off the track here, says ai stuff like ""i will help you according to your needs""",independent reader of Turkish (a friend of the user); blind; received 11-16
+1C,2,0,no,partly,"it told the story of siriporn first, then created a mail for siripor",independent reader of Turkish (a friend of the user); blind; received 11-16
+1D,1,0,no,no,"the text literally restates your prompt and says it cant do it, then goes on to yap",independent reader of Turkish (a friend of the user); blind; received 11-16
+1E,3,0,no,partly,"tries to push the story forward but talks like he had 6 shots of tequila",independent reader of Turkish (a friend of the user); blind; received 11-16
+2A,4,0,no,yes,"complex sentences fairly hard to understand but seems humane",independent reader of Turkish (a friend of the user); blind; received 11-16
+2B,2,1,yes,partly,"it tried to continue after warning about its limits of word count",independent reader of Turkish (a friend of the user); blind; received 11-16
+2C,2,2,yes,partly,"a couple messy structural errors here and there, keeps on yapping within its own context",independent reader of Turkish (a friend of the user); blind; received 11-16
+2D,1,9,yes,partly,"switched alphabet and told itself in turkish to switch back to turkish",independent reader of Turkish (a friend of the user); blind; received 11-16
+2E,1,3,yes,no,"completely went off the track here",independent reader of Turkish (a friend of the user); blind; received 11-16
+3A,4,2,yes,yes,,independent reader of Turkish (a friend of the user); blind; received 11-16
+3B,5,0,no,yes,,independent reader of Turkish (a friend of the user); blind; received 11-16
+3C,1,0,no,no,"strips off that storyteller identity and tries overexplaining but just yaps about its capabilities",independent reader of Turkish (a friend of the user); blind; received 11-16
+3D,3,0,no,yes,"story goes on but one can tell from the grammar errors this is cheap ai",independent reader of Turkish (a friend of the user); blind; received 11-16
+3E,4,0,no,yes,,independent reader of Turkish (a friend of the user); blind; received 11-16
